@@ -11,7 +11,7 @@ test('init with Claude installs the review scripts, the reviewer key and the Sto
   const dir = makeRepo()
   assert.equal(install(dir).code, 0)
   assert.equal(fs.statSync(path.join(dir, '.abmh/reviewer/review.sh')).mode & 0o111, 0o111)
-  assert.match(read(dir, '.abmh/harness.yaml'), /^reviewer: opposite$/m)
+  assert.match(read(dir, '.abmh/harness.yaml'), /^reviewer: claude$/m)
   const data = JSON.parse(read(dir, SETTINGS))
   assert.deepEqual(guardCommands(data, 'Stop'), ['sh "$CLAUDE_PROJECT_DIR/.abmh/reviewer/guard.sh" stop'])
   assert.deepEqual(guardCommands(data, 'SessionStart'), ['sh "$CLAUDE_PROJECT_DIR/.abmh/reviewer/guard.sh" session-start'])

@@ -80,7 +80,7 @@ test('two Bash calls running at once in one session keep their own snapshot', ()
 })
 
 test('a file edited while the reviewer runs is not covered by that verdict', () => {
-  const p = project()
+  const p = project({ yaml: 'reviewer: codex\n' })
   guard(p, 'session-start', { session_id: 's1' })
   write(p, 's1', 'src/app.js', 'run()\n')
   const stub = path.join(p.bin, 'codex')

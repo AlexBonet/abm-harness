@@ -8,7 +8,7 @@ test('init writes harness.yaml with exactly version, profile, docsDir, packs, th
   const dir = makeRepo()
   assert.equal(install(dir).code, 0)
   const version = manifestOf(dir).harnessVersion
-  assert.equal(read(dir, '.abmh/harness.yaml'), `version: ${version}\nprofile: universal\ndocsDir: 00-docs\nreviewer: opposite\npacks: code,comms,security,deploy\nstack: pending\n`)
+  assert.equal(read(dir, '.abmh/harness.yaml'), `version: ${version}\nprofile: universal\ndocsDir: 00-docs\nreviewer: claude\npacks: code,comms,security,deploy\nstack: pending\n`)
 })
 
 test('harness.yaml is tracked in the manifest like any installed file', () => {
@@ -38,5 +38,5 @@ test('a hand-edited harness.yaml survives update', () => {
 })
 
 test('formatSettings writes exactly the keys it is given', () => {
-  assert.equal(formatSettings({ version: 'abc', profile: 'universal', docsDir: 'x/y', packs: ['code'], pending: false }), 'version: abc\nprofile: universal\ndocsDir: x/y\nreviewer: opposite\npacks: code\n')
+  assert.equal(formatSettings({ version: 'abc', profile: 'universal', docsDir: 'x/y', packs: ['code'], pending: false }), 'version: abc\nprofile: universal\ndocsDir: x/y\nreviewer: claude\npacks: code\n')
 })

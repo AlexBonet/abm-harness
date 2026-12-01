@@ -6,25 +6,34 @@ import { test } from 'node:test'
 import { tempDir } from './helpers.mjs'
 import { HARNESS, calls, change, guard, project, review } from './reviewhelpers.mjs'
 
-test('opposite is the default: Claude codes, Codex reviews with the cheap model on a small task', () => {
+test('claude is the default: Claude codes, Claude Sonnet reviews even a small task', () => {
   const p = project()
   change(p)
   const result = review(p, ['--coder', 'claude', '--size', 'small', '--task', 'fix a'])
   assert.equal(result.status, 0, result.stderr)
-  assert.match(calls(p), /^codex exec -m gpt-6-luna -s read-only/m)
+  assert.match(calls(p), /^claude -p --model sonnet/m)
+  assert.doesNotMatch(calls(p), /codex exec/)
+  assert.doesNotMatch(result.stdout, /not available/)
   assert.match(result.stdout, /Verdict: APPROVED/)
-  assert.match(result.stdout, /Reviewer: codex gpt-6-luna/)
+  assert.match(result.stdout, /Reviewer: claude sonnet/)
+})
+
+test('opposite: Claude codes, Codex reviews with the cheap model on a small task', () => {
+  const p = project({ yaml: 'reviewer: opposite\n' })
+  change(p)
+  assert.equal(review(p, ['--coder', 'claude', '--size', 'small']).status, 0)
+  assert.match(calls(p), /^codex exec -m gpt-6-luna -s read-only/m)
 })
 
 test('opposite: Codex codes, Claude reviews with Sonnet on a large task', () => {
-  const p = project()
+  const p = project({ yaml: 'reviewer: opposite\n' })
   change(p)
   const result = review(p, ['--coder', 'codex', '--size', 'large'])
   assert.equal(result.status, 0, result.stderr)
   assert.match(calls(p), /^claude -p --model sonnet/m)
 })
 
-test('reviewer: claude in harness.yaml wins over opposite, and models can be overridden', () => {
+test('reviewer: claude in harness.yaml uses Claude, and models can be overridden', () => {
   const p = project({ yaml: 'reviewer: claude\nreviewer_claude_small: haiku-next\n' })
   change(p)
   assert.equal(review(p, ['--coder', 'claude', '--size', 'small']).status, 0)
@@ -32,7 +41,7 @@ test('reviewer: claude in harness.yaml wins over opposite, and models can be ove
 })
 
 test('a change over 150 lines is reviewed as large even if the coder said small', () => {
-  const p = project()
+  const p = project({ yaml: 'reviewer: codex\n' })
   change(p, Array.from({ length: 160 }, (_, i) => `line ${i}`).join('\n'))
   const result = review(p, ['--coder', 'claude', '--size', 'small'])
   assert.match(calls(p), /-m gpt-6\.1-sol/)
@@ -40,11 +49,11 @@ test('a change over 150 lines is reviewed as large even if the coder said small'
 })
 
 test('when the chosen family is not installed the other one reviews and says so', () => {
-  const p = project({ stubs: ['claude'] })
+  const p = project({ yaml: 'reviewer: codex\n', stubs: ['claude'] })
   change(p)
   const result = review(p, ['--coder', 'claude', '--size', 'small'])
   assert.equal(result.status, 0, result.stderr)
-  assert.match(calls(p), /^claude -p --model haiku/m)
+  assert.match(calls(p), /^claude -p --model sonnet/m)
   assert.match(result.stdout, /codex is not available/)
 })
 
@@ -80,12 +89,12 @@ test('APPROVED resets the count of rounds', () => {
 })
 
 test('a family that runs but gives no verdict hands the review to the other one', () => {
-  const p = project()
+  const p = project({ yaml: 'reviewer: codex\n' })
   fs.writeFileSync(path.join(p.bin, 'codex'), '#!/bin/sh\nexit 1\n', { mode: 0o755 })
   change(p)
   const result = review(p, ['--coder', 'claude', '--size', 'small'])
   assert.equal(result.status, 0, result.stderr)
-  assert.match(result.stdout, /Reviewer: claude haiku/)
+  assert.match(result.stdout, /Reviewer: claude sonnet/)
   assert.match(result.stdout, /codex gpt-6-luna gave no valid verdict/)
 })
 
@@ -181,7 +190,7 @@ test('an untracked nested repository does not break the fingerprint', () => {
 })
 
 test('only an exact verdict with every field counts; anything else is no verdict and nothing is recorded', () => {
-  const p = project({ stubs: ['codex'] })
+  const p = project({ yaml: 'reviewer: codex\n', stubs: ['codex'] })
   change(p)
   for (const answer of ['APPROVED? Review could not be completed.', 'APPROVED', '**APPROVED**', '  APPROVED  ', 'APPROVED\nRound: 1\nTier: medio', '## VERDICT: APPROVED', 'APPROVED#\nTier: medio', 'APPROVED\nTier: medio\nDiff: x\nReviewer: codex\nRound: 1', 'APPROVED\nTier: medio\nDiff: 000000000000\nReviewer: codex gpt-6-luna\nRound: 1']) {
     const result = review(p, ['--coder', 'claude', '--size', 'small'], answer, true)
@@ -193,7 +202,7 @@ test('only an exact verdict with every field counts; anything else is no verdict
 })
 
 test('round 2 is narrower: the reviewer gets the round-1 findings and blocks only on open ones or new severe defects', () => {
-  const p = project()
+  const p = project({ yaml: 'reviewer: codex\n' })
   change(p)
   review(p, ['--coder', 'claude', '--size', 'small'], 'REJECTED\n1. a.txt:1 wrong')
   assert.match(calls(p), /Round 1: a full review/)
@@ -211,6 +220,7 @@ test('a shared harness folder outside the repo reviews the repo the command runs
   const p = project()
   const shared = tempDir()
   fs.mkdirSync(path.join(shared, '_system/reviewer'), { recursive: true })
+  fs.writeFileSync(path.join(shared, '_system/harness.yaml'), 'reviewer: codex\n')
   for (const name of fs.readdirSync(path.join(HARNESS, 'reviewer'))) fs.copyFileSync(path.join(HARNESS, 'reviewer', name), path.join(shared, '_system/reviewer', name))
   change(p)
   const env = { PATH: `${p.bin}:/usr/bin:/bin`, STUB_LOG: p.log, STUB_VERDICT: 'APPROVED', HOME: p.bin }

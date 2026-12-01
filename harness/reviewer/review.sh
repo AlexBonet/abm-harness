@@ -55,7 +55,8 @@ other() { if [ "$1" = claude ]; then echo codex; else echo claude; fi; }
 available() { command -v "$1" > /dev/null 2>&1; }
 
 choice=$(cfg reviewer)
-case ${choice:-opposite} in
+choice=${choice:-claude}
+case $choice in
   opposite) family=$(other "$coder") ;;
   claude|codex) family=$choice ;;
   *) usage "reviewer: in harness.yaml must be opposite, claude or codex (found $choice)" ;;
@@ -78,7 +79,7 @@ fi
 
 default_model() {
   case "$1-$2" in
-    claude-small) echo haiku ;;
+    claude-small) echo sonnet ;;
     claude-large) echo sonnet ;;
     codex-small) echo gpt-6-luna ;;
     codex-large) echo gpt-6.1-sol ;;
