@@ -31,4 +31,4 @@
 ## Worn when
 
 - At the end of every whole task that leaves a change, in any lane, docs included (`{{ABMH}}gates/review.md`), and the Seguridad gate at tier `alto`.
-- Model by size: Haiku or the cheaper Codex model for small tasks; Sonnet or the stronger Codex model for large ones.
+- Model: Claude Sonnet by default for any size; with Codex, the cheaper model for small tasks and the stronger one for large ones.
