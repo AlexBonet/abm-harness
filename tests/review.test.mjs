@@ -88,14 +88,26 @@ test('APPROVED resets the count of rounds', () => {
   assert.match(review(p, ['--coder', 'claude', '--size', 'small'], 'REJECTED\n1. x').stdout, /Round: 1/)
 })
 
-test('a family that runs but gives no verdict hands the review to the other one', () => {
-  const p = project({ yaml: 'reviewer: codex\n' })
+test('with reviewer_fallback: other, a family that gives no verdict hands the review to the other one', () => {
+  const p = project({ yaml: 'reviewer: codex\nreviewer_fallback: other\n' })
   fs.writeFileSync(path.join(p.bin, 'codex'), '#!/bin/sh\nexit 1\n', { mode: 0o755 })
   change(p)
   const result = review(p, ['--coder', 'claude', '--size', 'small'])
   assert.equal(result.status, 0, result.stderr)
   assert.match(result.stdout, /Reviewer: claude sonnet/)
   assert.match(result.stdout, /codex gpt-6-luna gave no valid verdict/)
+})
+
+test('by default a family that gives no verdict is asked once more and the other family is never called', () => {
+  const p = project()
+  const flaky = path.join(p.bin, 'claude')
+  fs.writeFileSync(flaky, `#!/bin/sh\nif [ ! -f "$STUB_LOG.first" ]; then : > "$STUB_LOG.first"; printf 'claude first\\n' >> "$STUB_LOG"; echo 'Here is my review'; exit 0; fi\n${fs.readFileSync(path.join(p.bin, 'codex'), 'utf8').split('\n').slice(1).join('\n')}`, { mode: 0o755 })
+  change(p)
+  const result = review(p, ['--coder', 'claude', '--size', 'small'])
+  assert.equal(result.status, 0, result.stderr)
+  assert.match(result.stdout, /Reviewer: claude sonnet/)
+  assert.match(result.stdout, /asked again once/)
+  assert.doesNotMatch(calls(p), /codex exec/)
 })
 
 test('an answer without a verdict line is not recorded as a verdict', () => {

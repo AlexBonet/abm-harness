@@ -138,10 +138,17 @@ Reply with the first line exactly APPROVED or REJECTED, with nothing else on it.
   verdict=$first
 }
 
+fallback=$(cfg reviewer_fallback)
+fallback=${fallback:-same}
 run_family "$family"
-if [ -z "$verdict" ] && [ "$fallback_used" -eq 0 ] && available "$(other "$family")"; then
-  notes="$notes $family $model gave no valid verdict (log: $log), $(other "$family") reviewed instead."
-  run_family "$(other "$family")"
+if [ -z "$verdict" ] && [ "$fallback_used" -eq 0 ]; then
+  if [ "$fallback" = other ] && available "$(other "$family")"; then
+    notes="$notes $family $model gave no valid verdict (log: $log), $(other "$family") reviewed instead."
+    run_family "$(other "$family")"
+  elif [ "$fallback" = same ]; then
+    notes="$notes $family $model gave no valid verdict (log: $log), asked again once."
+    run_family "$family"
+  fi
 fi
 if [ -z "$verdict" ]; then
   echo "The reviewer ($family $model) gave no valid verdict (first line exactly APPROVED or REJECTED, then Tier, Diff, Reviewer and Round). Output: $out, log: $log. Tell the owner." >&2

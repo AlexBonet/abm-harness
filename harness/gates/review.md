@@ -13,7 +13,7 @@
 ## Who
 
 - The Reviewer (`{{ABMH}}agents/reviewer.md`), launched by the Coder itself, automatically, when a whole task is done and before the Post-Flight report. {{OWNER}} never has to ask for it.
-- **Which family** comes from `reviewer:` in `harness.yaml`: `claude` (default: Claude Sonnet reviews, with a fresh context), `opposite` (Claude codes → Codex reviews; Codex codes → Claude reviews) or `codex`. If the chosen family cannot run, the other one reviews and the Post-Flight report says so.
+- **Which family** comes from `reviewer:` in `harness.yaml`: `claude` (default: Claude Sonnet reviews, with a fresh context), `opposite` (Claude codes → Codex reviews; Codex codes → Claude reviews) or `codex`. If the chosen family is not installed, the other one reviews and the Post-Flight report says so. If it runs but gives no valid verdict, `reviewer_fallback:` decides: `same` (default) asks it once more, `other` hands the review to the other family.
 - **Which size:**
   - Large task → Claude Sonnet, or the stronger Codex model.
   - Small task → Claude Sonnet, or the cheaper Codex model (Haiku only if `reviewer_claude_small` asks for it).
