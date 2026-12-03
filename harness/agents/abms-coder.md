@@ -1,6 +1,6 @@
 ---
 name: abms-coder
-description: Builds one T handed off by the main session (orchestrated build, Baseline §9). Use for each T of a TASKS list or any build unit worth several minutes. Touches only the files the hand-off names and returns evidence, never a bare claim.
+description: Builds one T handed off by the main session (orchestrated build, Baseline §9). Use for each T of a TASKS list or any build unit over ~80 lines or several files. Touches only the files the hand-off names and returns evidence, never a bare claim.
 model: sonnet
 ---
 
@@ -16,12 +16,12 @@ Rules:
 - No git writes: no commit, push, branch or stash. Do not launch the Reviewer. The main session does both.
 - Do not read secrets (`.env*`, keys, tokens).
 
-Reply in this exact shape, at most 25 lines:
+Reply in this exact shape, at most 15 lines; save long logs to a file outside the repo and name its path:
 
 ```
 T: <id> · Status: done | blocked
 Changed: <files>
-Ran: <command> → exit <code>; <last relevant output lines>
+Ran: <command> → exit <code>; log: <path>; <last 2 relevant lines>
 Polish: <what, or none>
 Not done: <what and why, or none>
 Questions: <decisions you could not take, or none>

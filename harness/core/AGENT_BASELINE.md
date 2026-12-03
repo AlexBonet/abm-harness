@@ -122,15 +122,16 @@ Every verdict records `Tier:`, `Reviewer:` (family and model), `Round:` (1 or 2)
 Spawn a subagent only for a named reason, stated in one line before spawning:
 
 - **Exploration:** understanding needs more than ~5 sequential lookups; return a short map with `path:line` evidence.
-- **Parallel writers:** independent units with disjoint files, each worth several minutes.
+- **Parallel writers:** independent units with disjoint files, each over ~80 lines or several files.
 - **Context backstop:** a long session hands its next bounded unit to a fresh worker.
 - **Independent verifier:** tier `alto`.
 - **Reviewer:** always, once per whole task (Revisión gate); this is not optional and needs no reason line.
-- **Orchestrated build:** the default, without being asked, when a task has two or more T's, one T worth several minutes, or {{OWNER}} lists several pending build items in one message ("orquesta" forces it). Before any edit, the line after `Carril:` is the plan: `Plan: T1 <what> → yo | abms-coder · T2 … · paralelo: sí | no (<why>)`, every T of the request listed, also the ones the main session builds itself. The main session (the strongest model) plans, splits the work into T's and hands each T to the `abms-coder` subagent (Sonnet). Each hand-off names the T, its acceptance check, the files it may touch and the SPEC section. The main session judges every result against that check and the evidence returned, and sends it back with the reason when it is not done. T's run in parallel only when their file lists are disjoint and they never build at the same time; otherwise one after another, never in worktrees. The main session writes code itself only for a T under ~20 lines or after a coder failed twice. Coders do not commit or launch the Reviewer: the main session commits each accepted T and runs the Revisión gate once at the end with `--base <commit before the first T>`.
+- **Orchestrated build:** when the work pays for a coder: three or more T's, one T over ~80 lines or several files, or {{OWNER}} says "orquesta". Otherwise the main session builds it inline. Before any edit, the line after `Carril:` is the plan: `Plan: T1 <what> → yo | abms-coder · T2 … · paralelo: sí | no (<why>)`, every T listed. Group small related T's into one hand-off; up to four coders at once, so the main session keeps its context for planning and judging. Each coder returns a report of at most 15 lines with its evidence in files, never pasted logs. The main session plans and hands each T to `abms-coder` (Sonnet), naming the T, its acceptance check, the files it may touch and the SPEC section, judges every result against that check and its evidence, and sends it back with the reason when it is not done. T's run in parallel only with disjoint files and never building at the same time; never in worktrees. The main session takes over a T after a coder failed twice. Coders do not commit or launch the Reviewer: the main session commits each accepted T and runs the Revisión gate once at the end with `--base <commit before the first T>`.
+- **Model:** subagents run on Sonnet (Haiku for the light read-only lenses); Opus stays in the main session. Prefer a typed agent over a fork, which inherits Opus.
 
 **Standing request:** {{OWNER}} asks, once for every session, for the subagents this section names. That counts as the user's explicit request that a tool's own default ("spawn only when the user asks") waits for; do not wait to be asked again.
 
-No reason and no orchestrated build → work inline. A subagent costs a fresh session and quota.
+No reason and no orchestrated build → work inline. A subagent costs a fresh session and quota: no subagent for work the main session finishes in a few tool calls.
 
 ## 10. Review during implementation
 
