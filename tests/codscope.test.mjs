@@ -127,3 +127,10 @@ test('cod-05 reports NOT RUN, never PASS, for a stack that does not evaluate UI 
   assert.equal(result.code, 2, result.out)
   assert.match(result.out, /not evaluated/)
 })
+
+test('cod-01 stays silent for an installed stack that has no source files in the project', () => {
+  const dir = project({ files: { 'app/domain/A.kt': 'package a\n' }, stacks: ['kotlin', 'swift'] })
+  const result = sh(dir, 'cod-01.sh')
+  assert.equal(result.code, 0, result.out)
+  assert.doesNotMatch(result.out, /no Domain folder/)
+})

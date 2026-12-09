@@ -10,7 +10,8 @@ check_boundaries() {
   else
     folders=$(find_pruned -type d -name "$DOMAIN_NAME" -print | sed 's|^\./||')
   fi
-  [ -n "$folders" ] || { echo "no $DOMAIN_NAME folder found; set domain_dir in harness.yaml"; return 2; }
+  [ -n "$(src_files)" ] || return 2
+  [ -n "$folders" ] || { echo "$STACK: no $DOMAIN_NAME folder found; set domain_dir in harness.yaml"; return 2; }
   found=$(src_files | while IFS= read -r file; do
     echo "$folders" | while IFS= read -r folder; do
       case "$file" in
