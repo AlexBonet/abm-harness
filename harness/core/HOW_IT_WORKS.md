@@ -4,14 +4,14 @@
 
 ## 1. The idea behind the pieces
 
-This section explains the design; it adds no rule. The pieces below lean on four things, from most to least dependable:
+The trust order is a rule of `{{CORE}}AGENT_BASELINE.md` §1; this section explains it. The pieces below lean on four things, from most to least dependable:
 
 1. **The code itself:** architecture, types, lint, tests.
 2. **Automatic rules:** scripts that say the same thing every time (§6).
 3. **Verification with evidence:** real command output and screenshots (§5, §7).
 4. **Prose:** written rules and memories, for what needs judgement.
 
-That is why rule packs give each rule an id and a script, and why the gates ask for observed evidence.
+That is why rule packs give each rule an id and a script, why the gates ask for observed evidence, and why a correction that repeats becomes a check.
 
 ## 2. Who does what
 

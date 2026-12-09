@@ -33,6 +33,8 @@
 
 **Mechanical enforcement:** see `{{CORE}}templates/verify-template.sh.md` (Clean Architecture boundary check, file length, no `any`, lint, tests) and `tools/lint-harness.sh` (doc-level checks). Rule packs in `{{ABMH}}packs/` give each rule an id and a named check; `{{ABMH}}checks/check.sh <gate>` runs them.
 
+**Trust order:** rely first on the code itself (architecture, types, lint, tests), then on automatic rules, then on verification with observed evidence, and on prose last, only for what needs judgement. A correction that repeats becomes a check, not another line of text.
+
 ## 2. Style Contract
 
 - **En corto first:** every reply, report, document or artifact addressed to {{OWNER}} opens with `En corto:` (Spanish) — 1–3 lines, ≤ 60 words: what happened, what is needed from {{OWNER}} (or "nada que decidir"), next step. Nothing blocking may hide below it. A one-line answer is its own En corto.
@@ -90,6 +92,7 @@ Reached by pointer, loaded only when the branch applies:
 - A domain term appears that is not in the project's `shared-domain/GLOSSARY.md` → add it there first, then use it.
 - Scope of a PROPOSAL is unclear → `{{CORE}}protocols/GRILL.md`.
 - A step only the human can do (cloud console, DNS, credentials) → `{{CORE}}protocols/WIZARD.md`.
+- How lanes, gates, rules, roles and the evidence page fit together → `{{CORE}}HOW_IT_WORKS.md`.
 
 ## 7. Lanes
 
@@ -142,6 +145,6 @@ For work under a SPEC (lanes SDD and SPEC corta), review happens *while* buildin
 - **Log every decision:** the agent records each decision (accepted fix, rejected finding, trade-off) in §10 "Decision log" of the SPEC: what, risk, decided by, where. Decisions that touch the core, security or an earlier decision go to {{OWNER}} (SPEC §9), not just to the log.
 - **Mandatory check:** the Verify Gate (§3) includes this review check. If it fails (unverified finding, unlogged decision, or no Reviewer pass), the task cannot be marked DONE.
 
-**Version:** ABMH v2.1 (2026-11-24: ≤ 150 lines, checks named by id, no rule changed — SPEC-ABMS-018; 2026-10-24: §7 lanes, §8 review depth, §9 delegation, En corto — PROPOSAL-ABMS-001; 2026-11-03: §10 review during implementation; 2026-11-11: six lanes with risk first, gates and agent cards in `{{ABMH}}` — SPEC-ABMS-010). Previous: v1.2
+**Version:** ABMH v2.1 (2026-12-09: trust order in §1 and pointer to `HOW_IT_WORKS.md` in §6, owner's agreement of that day; 2026-11-24: ≤ 150 lines, checks named by id, no rule changed — SPEC-ABMS-018; 2026-10-24: §7 lanes, §8 review depth, §9 delegation, En corto — PROPOSAL-ABMS-001; 2026-11-03: §10 review during implementation; 2026-11-11: six lanes with risk first, gates and agent cards in `{{ABMH}}` — SPEC-ABMS-010). Previous: v1.2
 **Loaded by:** every `opencode.json` `instructions` array (first position); every project's `AGENTS.md` §"Re-anchor Checkpoint".
 **Do not duplicate:** project-specific `AGENT_*.md` files do NOT repeat these rules.
