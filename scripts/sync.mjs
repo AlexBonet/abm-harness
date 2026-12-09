@@ -9,6 +9,7 @@ const HARNESS = path.resolve(HERE, '../harness')
 
 export const MAPPINGS = [
   { from: 'core/AGENT_BASELINE.md', to: '_system/AGENT_BASELINE.md' },
+  { from: 'core/HOW_IT_WORKS.md', to: '_system/HOW_IT_WORKS.md' },
   { from: 'core/templates', to: '_system/templates', owns: () => true },
   { from: 'core/protocols', to: '_system/protocols', owns: () => true },
   { from: 'core/review', to: '_system/review', owns: (rel) => !rel.startsWith('fixtures/') },
