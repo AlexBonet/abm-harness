@@ -13,6 +13,7 @@ function checkEntry(entry, index, seen) {
   if (!isText(entry.name)) errors.push(problem('name', 'must be a non-empty text'))
   if (!isText(entry.path) || !entry.path.startsWith('/')) errors.push(problem('path', 'must be a text starting with /'))
   if (entry.waitFor !== undefined && !isText(entry.waitFor)) errors.push(problem('waitFor', 'must be a non-empty selector when present'))
+  if (entry.tap !== undefined && !isText(entry.tap)) errors.push(problem('tap', 'must be a non-empty selector when present'))
   if (typeof entry.capture !== 'boolean') errors.push(problem('capture', 'must be true or false'))
   else if (entry.capture === false && !isText(entry.reason)) errors.push(problem('reason', 'is required when capture is false'))
   return errors

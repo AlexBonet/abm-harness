@@ -103,3 +103,10 @@ test('FR-05 a reply that is not JSON is a failure and no screens means no call',
   const result = await describeScreens({ request: 'r', screens: [], outDir: '/x', env: {} })
   assert.equal(result.ok, false)
 })
+
+test('a reply that lost its closing brace is still read', () => {
+  const parsed = parseReply('{"asked":["a"],"screens":{"home":["b"]}')
+  assert.equal(parsed.ok, true)
+  assert.deepEqual(parsed.screens.home, ['b'])
+  assert.equal(parseReply('{"asked":[').ok, false)
+})

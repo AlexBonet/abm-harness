@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import { createRequire } from 'node:module'
 import path from 'node:path'
-import { isBlocked } from './capture-lib.mjs'
+import { VIEWPORT, clipFor, isBlocked } from './capture-lib.mjs'
 
 export const MISSING_PLAYWRIGHT = 'evidence: Playwright is missing in the project. Install it with: pnpm add -D playwright && pnpm exec playwright install chromium'
 
@@ -21,7 +21,12 @@ async function shootEntry(context, entry, base, file) {
     await page.goto(`${base}${entry.path}`, { waitUntil: 'load', timeout: 30000 })
     if (entry.waitFor) await page.waitForSelector(entry.waitFor, { timeout: 15000 })
     await page.addStyleTag({ content: STILL })
-    await page.screenshot({ path: file, fullPage: true, animations: 'disabled' })
+    if (entry.tap) {
+      await page.click(entry.tap, { timeout: 15000 })
+      await page.waitForTimeout(500)
+    }
+    const pageHeight = await page.evaluate(() => document.documentElement.scrollHeight)
+    await page.screenshot({ path: file, fullPage: true, clip: clipFor(pageHeight), animations: 'disabled' })
   } finally {
     await page.close()
   }
@@ -31,7 +36,7 @@ export async function shootAll({ playwright, url, entries, outDir, side, blocked
   const browser = await playwright.chromium.launch()
   const results = {}
   try {
-    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'es', reducedMotion: 'reduce' })
+    const context = await browser.newContext({ viewport: VIEWPORT, locale: 'es', reducedMotion: 'reduce' })
     await context.route('**/*', (route) => {
       const requested = route.request().url()
       if (!isBlocked(requested)) return route.continue()

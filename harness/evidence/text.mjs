@@ -1,4 +1,6 @@
 import { spawn } from 'node:child_process'
+import fs from 'node:fs'
+import path from 'node:path'
 
 export const CLAUDE_COMMAND_ENV = 'ABMH_EVIDENCE_CLAUDE'
 export const TEXT_TIMEOUT_MS = 60000
@@ -21,16 +23,23 @@ export function buildPrompt(request, screens) {
 
 const clip = (value, max) => (Array.isArray(value) ? value.filter((line) => typeof line === 'string' && line.trim() !== '').slice(0, max) : [])
 
+const parseLoose = (text) => {
+  for (const tail of ['', '}', '}}']) {
+    try {
+      return JSON.parse(text + tail)
+    } catch {
+      continue
+    }
+  }
+  return null
+}
+
 export function parseReply(raw) {
   const start = raw.indexOf('{')
   const end = raw.lastIndexOf('}')
   if (start < 0 || end < start) return { ok: false, error: 'the model reply has no JSON' }
-  let data
-  try {
-    data = JSON.parse(raw.slice(start, end + 1))
-  } catch {
-    return { ok: false, error: 'the model reply is not valid JSON' }
-  }
+  const data = parseLoose(raw.slice(start, end + 1))
+  if (data === null) return { ok: false, error: 'the model reply is not valid JSON' }
   const screens = {}
   for (const [id, value] of Object.entries(data.screens ?? {})) screens[id] = clip(value, 2)
   return { ok: true, asked: clip(data.asked, 3), screens }
@@ -70,5 +79,8 @@ export async function describeScreens({ request, screens, outDir, env = process.
   if (screens.length === 0) return { ok: false, error: 'no screens were captured' }
   const command = env[CLAUDE_COMMAND_ENV] || defaultCommand(outDir)
   const result = await runCommand(command, buildPrompt(request, screens), timeoutMs)
-  return result.ok ? parseReply(result.out) : result
+  if (!result.ok) return result
+  const parsed = parseReply(result.out)
+  if (!parsed.ok) fs.writeFileSync(path.join(outDir, 'model-reply.log'), result.out)
+  return parsed
 }

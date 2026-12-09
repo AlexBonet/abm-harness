@@ -5,7 +5,7 @@ import path from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from '../harness/evidence/args.mjs'
-import { archiveCommand, isBlocked, pickPort, sameLockfile } from '../harness/evidence/capture-lib.mjs'
+import { archiveCommand, clipFor, isBlocked, pickPort, sameLockfile } from '../harness/evidence/capture-lib.mjs'
 import { loadMap, validateMap } from '../harness/evidence/featuremap.mjs'
 import { slugOf } from '../harness/evidence/naming.mjs'
 import { makeRepo, tempDir } from './helpers.mjs'
@@ -65,6 +65,7 @@ const INVALID = [
   ['name', { id: 'a', name: '', path: '/', capture: true }],
   ['path', { id: 'a', name: 'n', path: 'x', capture: true }],
   ['waitFor', { id: 'a', name: 'n', path: '/', waitFor: 3, capture: true }],
+  ['tap', { id: 'a', name: 'n', path: '/', tap: '', capture: true }],
   ['capture', { id: 'a', name: 'n', path: '/', capture: 'yes' }],
   ['reason', { id: 'a', name: 'n', path: '/', capture: false }],
 ]
@@ -128,4 +129,10 @@ test('FR-01 an unknown base ref and an unknown --only id are refused before any 
   assert.match(evidence(dir, ['--request', path.join(dir, 'request.md')]).err, /base ref nope does not exist/)
   const ok = configured()
   assert.match(evidence(ok, ['--request', path.join(ok, 'request.md'), '--only', 'zzz']).err, /unknown ids: zzz/)
+})
+
+test('a capture is cut to three screens and never shorter than one', () => {
+  assert.deepEqual(clipFor(9000), { x: 0, y: 0, width: 390, height: 2532 })
+  assert.equal(clipFor(1272.4).height, 1273)
+  assert.equal(clipFor(300).height, 844)
 })

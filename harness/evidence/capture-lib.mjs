@@ -4,6 +4,11 @@ import path from 'node:path'
 
 const BLOCKED = /posthog|sentry|sponsor_events/i
 
+export const VIEWPORT = { width: 390, height: 844 }
+const MAX_SCREENS = 3
+
+export const clipFor = (pageHeight) => ({ x: 0, y: 0, width: VIEWPORT.width, height: Math.max(VIEWPORT.height, Math.min(Math.ceil(pageHeight), VIEWPORT.height * MAX_SCREENS)) })
+
 export const isBlocked = (url) => BLOCKED.test(url)
 
 export const archiveCommand = (project, ref) => ['git', ['-C', project, 'archive', '--format=tar', ref]]

@@ -36,6 +36,7 @@ async function build(opts, config, setup) {
   const { project, entries, outDir } = setup
   const playwright = loadPlaywright(project)
   fs.mkdirSync(outDir, { recursive: true })
+  for (const name of fs.readdirSync(outDir)) if (name.endsWith('.log')) fs.writeFileSync(path.join(outDir, name), '')
   const targets = entries.filter((entry) => entry.capture)
   const before = targets.length > 0 ? await captureSide({ side: 'before', project, ref: config.base, entries: targets, outDir, playwright }) : {}
   const after = targets.length > 0 ? await captureSide({ side: 'after', project, ref: config.base, entries: targets, outDir, playwright }) : {}
