@@ -63,9 +63,19 @@ web_syntax_enabled() {
   [ "$STACK" = astro-react ] && [ "$(cfg web_syntax)" = true ]
 }
 
+listed_src_files() {
+  if [ -n "${ABMH_FILES:-}" ]; then printf '%s\n' "$ABMH_FILES"; return 0; fi
+  set --
+  for ext in $EXT; do
+    [ $# -gt 0 ] && set -- "$@" -o
+    set -- "$@" -name "*.$ext"
+  done
+  find . \( -name node_modules -o -name .git -o -name build -o -name dist -o -name .gradle -o -name .abmh -o -name .astro \) -prune -o -type f \( "$@" \) -print | sed 's|^\./||' | sort
+}
+
 check_web_code() {
   EXT="$EXT mts cts cjs"
-  src_files | node "$HERE/web-code-check.mjs" "$1" "$(cfg generated_sources)" "$(docs_dir)"
+  listed_src_files | node "$HERE/web-code-check.mjs" "$1" "$(cfg generated_sources)" "$(docs_dir)"
 }
 
 each_stack() {

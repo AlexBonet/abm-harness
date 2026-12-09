@@ -134,3 +134,9 @@ test('cod-01 stays silent for an installed stack that has no source files in the
   assert.equal(result.code, 0, result.out)
   assert.doesNotMatch(result.out, /no Domain folder/)
 })
+
+test('cod-05 prints nothing for a stack that does not evaluate UI text and has no files in the project', () => {
+  const result = sh(project({ files: { 'app/a.kt': 'val a = 1\n' }, stacks: ['kotlin', 'swift'] }), 'cod-05.sh')
+  assert.equal(result.code, 0, result.out)
+  assert.equal(result.out.trim(), '')
+})
