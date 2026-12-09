@@ -1,6 +1,6 @@
 ABMH_DIR=${ABMH_DIR:-$(dirname "$HERE")}
 
-cd "$ABMH_DIR/.." || exit 2
+cd "${ABMH_ROOT:-$ABMH_DIR/..}" || exit 2
 
 cfg() {
   [ -f "$ABMH_DIR/harness.yaml" ] && sed -n "s/^$1: *//p" "$ABMH_DIR/harness.yaml" | head -n 1 | tr -d '\r' | sed -e 's/[[:space:]]*#.*$//' -e 's/[[:space:]]*$//' -e 's/^"\(.*\)"$/\1/' -e "s/^'\(.*\)'$/\1/"
@@ -20,6 +20,7 @@ lower() {
 }
 
 src_files() {
+  [ -n "${ABMH_FILES:-}" ] && { printf '%s\n' "$ABMH_FILES"; return; }
   set --
   for ext in $EXT; do
     [ $# -gt 0 ] && set -- "$@" -o
@@ -41,10 +42,12 @@ each_stack() {
   seen=0
   passed=0
   failed=0
-  for file in "$HERE"/stack/*.sh; do
+  check=$1
+  if [ -n "${ABMH_STACK:-}" ]; then set -- "$HERE/stack/$ABMH_STACK.sh"; else set -- "$HERE"/stack/*.sh; fi
+  for file in "$@"; do
     [ -f "$file" ] || continue
     seen=$((seen + 1))
-    ( . "$file"; "$@" )
+    ( . "$file"; "$check" )
     case $? in
       0) passed=$((passed + 1)) ;;
       2) ;;

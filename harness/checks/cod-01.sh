@@ -5,6 +5,8 @@ check_boundaries() {
   configured=$(cfg_or domain_dir "" | sed 's|^\./||; s|/*$||')
   if [ -n "$configured" ]; then
     folders=$configured
+  elif [ -n "${ABMH_FILES:-}" ]; then
+    folders=$(printf '%s\n' "$ABMH_FILES" | sed -n "s|^\(\(.*/\)\{0,1\}$DOMAIN_NAME\)/.*|\1|p")
   else
     folders=$(find . \( -name node_modules -o -name .git -o -name build -o -name dist -o -name .abmh \) -prune -o -type d -name "$DOMAIN_NAME" -print | sed 's|^\./||')
   fi
