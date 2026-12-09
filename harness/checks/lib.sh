@@ -19,14 +19,44 @@ lower() {
   echo "$1" | tr 'A-Z' 'a-z'
 }
 
+PRUNE_NAMES="node_modules build dist venv site-packages Pods DerivedData Vendor vendor"
+
+prune_expr() {
+  for name in $PRUNE_NAMES; do printf -- '-name %s -o ' "$name"; done
+  printf -- '-name .?*'
+}
+
+find_pruned() {
+  set -f
+  find . \( $(prune_expr) \) -prune -o "$@"
+  status=$?
+  set +f
+  return $status
+}
+
+is_pruned_path() {
+  case "/$1/" in
+    */.[!/]*) return 0 ;;
+  esac
+  for name in $PRUNE_NAMES; do
+    case "/$1/" in
+      *"/$name/"*) return 0 ;;
+    esac
+  done
+  return 1
+}
+
 src_files() {
-  [ -n "${ABMH_FILES:-}" ] && { printf '%s\n' "$ABMH_FILES"; return; }
+  if [ -n "${ABMH_FILES:-}" ]; then
+    is_pruned_path "$ABMH_FILES" || printf '%s\n' "$ABMH_FILES"
+    return 0
+  fi
   set --
   for ext in $EXT; do
     [ $# -gt 0 ] && set -- "$@" -o
     set -- "$@" -name "*.$ext"
   done
-  find . \( -name node_modules -o -name .git -o -name build -o -name dist -o -name .gradle -o -name .abmh -o -name .astro \) -prune -o -type f \( "$@" \) -print | sed 's|^\./||' | sort
+  find_pruned -type f \( "$@" \) -print | sed 's|^\./||' | sort
 }
 
 web_syntax_enabled() {

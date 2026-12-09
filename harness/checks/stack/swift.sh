@@ -1,0 +1,12 @@
+STACK=swift
+EXT="swift"
+TEST_RE='(^|/)[A-Za-z0-9_]*Tests?/|Tests?\.swift$'
+COMMENT_RE='^[[:space:]]*(//|/\*|\* |\*/|\*$)|([[:space:]]|;)//|[[:space:]]/\*'
+DIRECTIVE_RE='swiftlint:|swift-tools-version|sourcery:|SPDX'
+ANY_RE=': Any\??([^A-Za-z0-9_]|$)|as[?!]? Any\??([^A-Za-z0-9_]|$)|\[Any\??\]|<Any\??>'
+ANY_ALLOWED_RE='^$'
+DOMAIN_NAME=Domain
+DOMAIN_FORBIDDEN_RE='^[[:space:]]*(@testable )?import (SwiftUI|UIKit|AppKit|Cocoa|CoreData|SwiftData|WebKit|MapKit|AVKit|CloudKit|GRDB|SQLite|Firebase[A-Za-z]*|Supabase|Alamofire)([[:space:]]|\.|$)'
+UI_STRING_RE=''
+SIG_SED='s/^((public|internal|@MainActor|@discardableResult) )*func ([A-Za-z0-9_]+(<[^>]*>)?\(.*\)).*/\3/p'
+SIG_EXEMPT_RE='^main\('

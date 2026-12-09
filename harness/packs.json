@@ -47,6 +47,13 @@
         "checks/stack/astro-react.sh"
       ]
     },
+    "code-swift": {
+      "kind": "stack",
+      "files": [
+        "packs/code-swift.md",
+        "checks/stack/swift.sh"
+      ]
+    },
     "code-pnpm": {
       "kind": "profile",
       "profile": "abm-estricto",

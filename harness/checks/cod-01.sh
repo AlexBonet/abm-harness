@@ -8,7 +8,7 @@ check_boundaries() {
   elif [ -n "${ABMH_FILES:-}" ]; then
     folders=$(printf '%s\n' "$ABMH_FILES" | sed -n "s|^\(\(.*/\)\{0,1\}$DOMAIN_NAME\)/.*|\1|p")
   else
-    folders=$(find . \( -name node_modules -o -name .git -o -name build -o -name dist -o -name .abmh \) -prune -o -type d -name "$DOMAIN_NAME" -print | sed 's|^\./||')
+    folders=$(find_pruned -type d -name "$DOMAIN_NAME" -print | sed 's|^\./||')
   fi
   [ -n "$folders" ] || { echo "no $DOMAIN_NAME folder found; set domain_dir in harness.yaml"; return 2; }
   found=$(src_files | while IFS= read -r file; do

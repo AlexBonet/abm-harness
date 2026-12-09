@@ -78,7 +78,7 @@ test('an unknown pack, a non-stack pack and --packs on remove or migrate are usa
   const dir = makeRepo()
   const unknown = abmh(dir, ['init', '--packs', 'nope'])
   assert.equal(unknown.code, 2)
-  assert.match(unknown.err, /unknown pack nope\. Valid: code-kotlin, code-astro-react, data/)
+  assert.match(unknown.err, /unknown pack nope\. Valid: code-kotlin, code-astro-react, code-swift, data/)
   assert.equal(abmh(dir, ['init', '--packs', 'code']).code, 2)
   assert.equal(abmh(dir, ['remove', '--packs', 'code-kotlin']).code, 2)
   assert.equal(abmh(dir, ['migrate', '--packs', 'code-kotlin']).code, 2)

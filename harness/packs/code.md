@@ -1,7 +1,7 @@
 # Pack: code
 
 > **Summary:** rules every project's code follows, always strict. Each rule has an id and a named check; `{{ABMH}}checks/check.sh prueba` runs them and reports PASS, FAIL or NOT RUN per id.
-> The stack packs (`code-kotlin`, `code-astro-react`) give the checks their syntax; with no stack installed the stack-bound checks report NOT RUN.
+> The stack packs (`code-kotlin`, `code-swift`, `code-astro-react`) give the checks their syntax; with no stack installed the stack-bound checks report NOT RUN.
 
 | id | rule | check | type | gate |
 | --- | --- | --- | --- | --- |
@@ -18,6 +18,7 @@
 ## Settings
 
 - `edit_checks` in `{{ABMH}}harness.yaml`: `off`, `warn` (default) or `block`. `checks/edit-check.sh` is a `PostToolUse` hook for `Edit`, `Write`, `MultiEdit` and `NotebookEdit`; it runs COD-01 to COD-05 on the edited file only and tells the agent how to fix each break. `warn` returns the message as context; `block` exits 2 only for breaks the edit introduced. The project is the nearest folder with `.abmh/harness.yaml`, else the git top level; a file with no installed stack, or a failure of the hook itself, ends silently. Every hit is logged in `.git/abmh-reviews/edit-checks.log`; `sh {{ABMH}}checks/edit-stats.sh [project...]` prints counts per project and rule. `ABMH_EDIT_BUDGET` sets the time limit in seconds (default 2).
+- The code rules (COD-01 to COD-06) skip hidden folders (any name starting with `.`), `node_modules`, `build`, `dist`, `venv`, `site-packages`, `Pods`, `DerivedData`, `Vendor` and `vendor`, also for the edit hook. The other packs keep scanning them.
 - `domain_dir` in `{{ABMH}}harness.yaml`: the domain folder when it is not called `domain`.
 - `ui-allowlist.txt` in the docs folder: files COD-05 skips, one path per line.
 - `ABMH_BASE`: the git revision COD-07 and COD-10 compare against (default `HEAD`, so it sees uncommitted work only). After committing, or in CI, set it to the branch base, for example the merge-base with the main branch.
