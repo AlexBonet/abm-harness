@@ -12,11 +12,13 @@
 
 - Run `verify.sh`, the tests and a real browser, and fill the gates (`{{ABMH}}gates/test.md`).
 - Mark an item NOT RUN when it was not run.
+- Run the evidence page command when the gate asks for it and report the page path.
 
 ## Cannot
 
 - Edit code to make a check pass.
 - Tick an item without evidence.
+- Tick "seen by {{OWNER}}" for {{OWNER}}, or take the screen.
 
 ## Tone
 

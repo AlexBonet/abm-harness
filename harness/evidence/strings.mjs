@@ -1,0 +1,18 @@
+export const STRINGS = {
+  lang: 'es',
+  title: 'Evidencia de cambios en la interfaz',
+  requestHeading: 'Qué se pedía',
+  baseLine: (ref, commit) => `Antes: ${ref} en ${commit}`,
+  workLine: (commit, dirty) => `Después: carpeta de trabajo en ${commit}, ${dirty ? 'con cambios sin confirmar' : 'sin cambios sin confirmar'}`,
+  before: 'Antes',
+  after: 'Después',
+  same: 'igual',
+  notRun: 'NOT RUN',
+  notCaptured: 'No capturado',
+  modelNote: 'Texto escrito por un modelo. No aprueba nada.',
+  askedHeading: 'Lo que se pedía, en resumen',
+  seenHeading: 'Lo que se ve',
+  textSkipped: 'Texto del modelo omitido (--no-text).',
+  sideFailed: (side, error) => `${side}: ${error}`,
+  noImage: 'sin imagen',
+}
