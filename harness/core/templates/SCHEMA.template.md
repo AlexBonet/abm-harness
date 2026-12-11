@@ -1,6 +1,6 @@
 # SCHEMA — {PROJECT_NAME}
 
-> High-level database description for the SCRUM agent. **Not SQL.** Real DDL lives in the code repo. This file is the conceptual map.
+> High-level database description for the agent. **Not SQL.** Real DDL lives in the code repo. This file is the conceptual map.
 
 ---
 
@@ -59,7 +59,7 @@ For each entity: purpose, key fields (not exhaustive), critical constraints, RLS
 
 ## 4. Key RPCs
 
-For multi-table or complex operations, the system uses Postgres RPCs with `SECURITY DEFINER`. Document the ones the SCRUM should know about.
+For multi-table or complex operations, the system uses Postgres RPCs with `SECURITY DEFINER`. Document the ones the agent should know about.
 
 ### `rpc_name(args)`
 
@@ -83,7 +83,7 @@ erDiagram
 
 ## 6. Known gaps and inconsistencies
 
-Things that exist in the schema but are quirky, deprecated, or in transition. Important for the SCRUM to know so it does not repeat mistakes.
+Things that exist in the schema but are quirky, deprecated, or in transition. Important for the agent to know so it does not repeat mistakes.
 
 - {gap 1}
 - {dual schema dev/public if applicable}

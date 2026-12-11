@@ -3,7 +3,6 @@
     "strict.md",
     "core/templates/AGENT_CODER.template.md",
     "core/templates/AGENT_REVIEWER.template.md",
-    "core/templates/AGENT_SCRUM.template.md",
     "core/templates/DELIVERY_STRATEGY.template.md",
     "core/templates/GAPS.template.md",
     "core/templates/GLOSSARY.template.md",

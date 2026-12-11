@@ -2,7 +2,7 @@
 
 > **Summary:** {≤ 3 lines: where the project stands, what is blocked, what {{OWNER}} must decide}
 >
-> One-page snapshot. Audience: both. Read by the CEO agent. Updated by the SCRUM when something material changes; the "Last reviewed" date moves on every review, even when nothing changed. Keep it short. Detail goes in tasks, decisions, and PROJECT_CONTEXT.
+> One-page snapshot. Audience: both. Updated by the agent when something material changes; the "Last reviewed" date moves on every review, even when nothing changed. Keep it short. Detail goes in tasks, decisions, and PROJECT_CONTEXT.
 
 ---
 
@@ -48,9 +48,9 @@
 
 ---
 
-## What the CEO should know
+## Beyond this project
 
-Two or three lines. Strategic-level facts that matter beyond this project.
+Two or three lines: facts that matter to other projects or to the business.
 
 ---
 

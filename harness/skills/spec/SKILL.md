@@ -45,4 +45,4 @@ Cover these, in this order, until nothing is silently assumed:
 
 Show the user only the "{{SUMMARY}}" and the file path. Ask: "¿Esto te encaja o cambio algo?". Apply changes and repeat. Set `Status: reviewed` only after the user confirms. Do not start design or code before that confirmation.
 
-If the project has Reviewer agents, suggest running the spec review before `approved`.
+Suggest the spec review (`abms-spec-review`) before `approved` only when the SPEC is tier `alto` (an always-SPEC item). Otherwise run it only if {{OWNER}} asks.
