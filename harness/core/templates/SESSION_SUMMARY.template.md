@@ -9,7 +9,7 @@
 ## Meta
 
 - **Session ID:** {NNN} (increments per project, tracked in MEMORY.md)
-- **Agent:** {Coder Android | Coder Web | SCRUM | CEO | Reviewer}
+- **Agent:** {Coder Android | Coder Web | Reviewer}
 - **Date:** {YYYY-MM-DD}
 - **Duration:** {approximate, e.g., "45 min"}
 

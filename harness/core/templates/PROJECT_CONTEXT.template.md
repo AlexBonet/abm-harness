@@ -1,6 +1,6 @@
 # PROJECT CONTEXT — {PROJECT_NAME}
 
-> Canonical product reference. The SCRUM agent reads this first. Updated when the product evolves. Append-only for major changes; sections may be edited.
+> Canonical product reference. The agent reads this before product work. Updated when the product evolves. Append-only for major changes; sections may be edited.
 
 ---
 
@@ -80,7 +80,7 @@ For each area, link to the most relevant ADRs or tasks if they exist.
 
 ## 6. Domain Model
 
-This section is what the SCRUM uses to reason about the product. **Not SQL. Not exhaustive fields.** Entities, key relationships, business rules.
+This section is what the agent uses to reason about the product. **Not SQL. Not exhaustive fields.** Entities, key relationships, business rules.
 
 ### 6.1 Entities
 
@@ -129,7 +129,7 @@ This section is what the SCRUM uses to reason about the product. **Not SQL. Not 
 
 ## 10. Open questions / known gaps
 
-Things the SCRUM should flag rather than guess:
+Things the agent should flag rather than guess:
 
 - [ ] {question}
 - [ ] {gap}

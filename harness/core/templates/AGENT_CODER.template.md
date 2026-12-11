@@ -43,7 +43,7 @@ See `{{CORE}}AGENT_BASELINE.md` §4. Always use this exact format.
 
 - Commit to, push or merge into `main`/`master`, or `push --force` (Baseline §1.10); as a subagent for one T, commit at all (Baseline §9).
 - Read code in other projects or stacks.
-- Read SCRUM context (PROJECT_CONTEXT.md, ADRs, prompts archive) unless prompt requires.
+- Read product context (PROJECT_CONTEXT.md, ADRs, prompts archive) unless the prompt requires it.
 - Run destructive commands without asking.
 - Take product decisions (those come in the prompt; if missing, ask).
 - Edit past migrations.

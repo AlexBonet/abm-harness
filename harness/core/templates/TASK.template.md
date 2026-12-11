@@ -85,7 +85,7 @@ Beyond acceptance criteria, anything else that must hold:
 - [ ] No hardcoded strings (i18n verified)
 - [ ] Tests added or updated as needed
 - [ ] Migration applied (if database change)
-- [ ] Reported back to SCRUM with summary
+- [ ] Reported back to {{OWNER}} with the post-flight report
 
 ---
 

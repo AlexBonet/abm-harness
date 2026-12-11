@@ -24,7 +24,7 @@
 **When to use:** Medium-risk changes that touch multiple areas but can be decomposed into independent units.
 
 **Protocol:**
-- The SCRUM agent decomposes the change into a sequence of small, independent PRs.
+- The agent decomposes the change into a sequence of small, independent PRs.
 - Each PR is small enough to review in under 15 minutes (< 400 lines, < 8 files).
 - PRs are chained: PR-2 depends on PR-1, PR-3 depends on PR-2, etc.
 - Merge order matters. Each PR must pass `verify.sh` independently.
@@ -51,7 +51,7 @@
 **When to use:** Changes that exceed the 400-line threshold but are genuinely inseparable. Examples: a migration that touches many files, a framework upgrade, a large refactoring that has no intermediate stable state.
 
 **Protocol:**
-- The Coder or SCRUM must document WHY the change cannot be decomposed.
+- The Coder must document WHY the change cannot be decomposed.
 - The TASK/PROMPT must explicitly mark it as an exception with justification.
 - The Reviewer still runs the full checklist.
 - The human must approve the exception before the Coder starts work.

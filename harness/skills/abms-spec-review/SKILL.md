@@ -1,6 +1,6 @@
 ---
 name: abms-spec-review
-description: Review a SPEC with four fresh-context read-only reviewers (comprehension, readiness, consistency, risk) and write a severity-ranked report. Use after a SPEC is drafted, or when {{OWNER}} asks.
+description: Review a SPEC with four fresh-context read-only reviewers (comprehension, readiness, consistency, risk) and write a severity-ranked report. Use only when {{OWNER}} asks for it, or for a tier `alto` SPEC (an always-SPEC item); never as a routine step after every SPEC.
 argument-hint: <path to SPEC>
 ---
 
@@ -71,7 +71,7 @@ In Spanish, at most 15 lines:
 
 ## Rules
 
-- Agents may start this skill once a SPEC is drafted. One review per document per request: never re-run it on the same document by yourself; {{OWNER}} decides what happens after the report.
+- Start it only when {{OWNER}} asks for it or when the SPEC is tier `alto` (an always-SPEC item, `{{CORE}}AGENT_BASELINE.md` §7 and §8). Never as a routine step after every SPEC. One review per document per request: never re-run it on the same document by yourself; {{OWNER}} decides what happens after the report.
 - Reviewers report; they do not fix. Do not edit the reviewed document, even to apply a finding, unless {{OWNER}} asks afterwards.
 - Do not soften or drop a finding because you disagree. Note disagreement after the finding if you must.
 - No git actions.
