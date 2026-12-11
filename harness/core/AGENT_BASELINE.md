@@ -73,6 +73,7 @@ Reversible: <yes | no> — <blast radius>
 
 - **Effort:** medium by default; high for the SPEC lane and for harness work. If the work looks shallow, raise the effort before adding a rule.
 - **Time:** when {{OWNER}} states a real limit ("me voy en 20 minutos"), plan to finish, verify and leave the summary before it. If it does not fit, stop at a clean point and write what is left. Never invent a limit.
+- **Sessions:** one fresh session per medium or large task, not several tasks chained in one long session: a long session re-reads all its context on every turn (pilot of SPEC-ABMS-022: twice the context for the same task). When a task ends and another starts, close with the summary and hand {{OWNER}} the prompt for the next session.
 - **Conflicts:** if {{OWNER}}'s latest message conflicts with what you were about to do, stop and ask; do not silently override either one.
 - **Slips:** if you notice you already skipped a Hard Rule (§1), say so in your next response instead of quietly fixing it and moving on.
 
