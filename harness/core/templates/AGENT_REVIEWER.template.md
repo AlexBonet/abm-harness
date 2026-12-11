@@ -72,4 +72,4 @@ Report the two axes under separate headings; a pass on one does not offset a fai
 ---
 
 **Template version:** v2.2 (Tier + Diff, ABMH v2.0)
-**Loaded at runtime by:** project's `opencode.json` `instructions`.
+**Loaded at runtime by:** the project's `AGENTS.md`.

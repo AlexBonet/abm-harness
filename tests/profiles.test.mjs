@@ -5,7 +5,7 @@ import { test } from 'node:test'
 import { abmh, exists, install, makeRepo, manifestOf, read, removeAll, snapshot } from './helpers.mjs'
 
 const STRICT_ONLY = ['AGENT_CODER.template.md', 'STATUS.template.md', 'MEMORY.template.md', 'init-template.sh.md']
-const UNIVERSAL = ['SPEC.template.md', 'DESIGN.template.md', 'PROPOSAL.template.md', 'ADR.template.md', 'verify-template.sh.md']
+const UNIVERSAL = ['SPEC.template.md', 'TASK.template.md', 'ADR.template.md', 'verify-template.sh.md']
 
 const installedFiles = (dir) =>
   fs.readdirSync(path.join(dir, '.abmh'), { recursive: true }).filter((rel) => fs.statSync(path.join(dir, '.abmh', rel)).isFile())

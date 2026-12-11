@@ -8,7 +8,7 @@
 
 ## Steps
 
-1. Measure the risk first: a fix that touches an always-SDD item goes to SDD.
+1. Measure the risk first: a fix that touches an always-SPEC item goes to SPEC.
 2. Diagnose with the `diagnose` skill (`{{CORE}}protocols/DIAGNOSE.md`): reproduce, isolate, state the cause in one line.
 3. Write a regression test that fails before the fix.
 4. Make the smallest fix that makes it pass.
@@ -23,7 +23,7 @@
 
 - Prueba (`{{ABMH}}gates/test.md`) and Revisión (`{{ABMH}}gates/review.md`).
 
-## Escalates to SDD when
+## Escalates to SPEC when
 
-- The fix touches an always-SDD item (stop before that edit and ask).
-- The cause is a design flaw: use the short SPEC lane or SDD.
+- The fix touches an always-SPEC item (stop before that edit and ask).
+- The cause is a design flaw: use the SPEC lane (`{{ABMH}}lanes/spec.md`).

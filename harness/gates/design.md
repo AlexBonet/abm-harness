@@ -11,7 +11,7 @@
 
 ## Who
 
-- The Diseñador (`{{ABMH}}agents/designer.md`), with the Verificador for the browser check.
+- The Diseñador (`{{ABMH}}agents/designer.md`), who also runs the browser check.
 
 ## Applies when
 

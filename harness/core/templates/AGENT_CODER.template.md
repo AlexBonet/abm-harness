@@ -52,4 +52,4 @@ See `{{CORE}}AGENT_BASELINE.md` §4. Always use this exact format.
 ---
 
 **Template version:** v3.0
-**Loaded at runtime by:** project's `opencode.json` `instructions`.
+**Loaded at runtime by:** the project's `AGENTS.md`.

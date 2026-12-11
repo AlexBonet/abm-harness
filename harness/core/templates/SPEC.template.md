@@ -1,6 +1,6 @@
 # SPEC-NNN — {Title}
 
-> Specification artifact. Reads the PROPOSAL and defines WHAT the system must do (behavior), not HOW (design). Serves as the contract between business intent and technical implementation. Aim for ≤ 8 KB, never over 16 KB; split if it grows.
+> The one document of the SPEC lane: goal, why and done-when; for always-SPEC items also risk and rollback. Defines WHAT the system must do, not HOW. Fill only the sections the work needs. Aim for ≤ 8 KB, never over 16 KB; split if it grows.
 
 ---
 
@@ -23,7 +23,7 @@
 
 - **ID:** SPEC-NNN
 - **Status:** {draft | reviewed | approved | superseded}
-- **Origin proposal:** PROPOSAL-NNN
+- **Origin:** {request, ticket or idea}
 - **Related ADRs / specs:** {ADR-NNN, SPEC-NNN, ...}
 - **Created:** {YYYY-MM-DD}
 
@@ -31,7 +31,7 @@
 
 ## 1. Overview
 
-Two to three sentences. What this specification covers and why. Reference the proposal ID.
+Two to three sentences: the goal and why it matters now.
 
 ---
 
@@ -102,7 +102,7 @@ Behaviors, specs and decisions from earlier work that this change must not break
 
 ---
 
-## 7. Acceptance criteria and proof
+## 7. Done when and proof
 
 Observable conditions. All must be true for the spec to be considered met.
 
@@ -155,11 +155,11 @@ The agent must stop and ask before doing any of these, whatever the tests say.
 - Contradicting anything in §6
 - {spec-specific item}
 
-When a finding is low risk and local, the agent fixes it and logs it in §10. When it touches the core, security or an earlier decision, it asks.
+When a finding is low risk and local, the agent fixes it and logs it in the Decision log. When it touches the core, security or an earlier decision, it asks.
 
 ---
 
-## 10. Decision log (filled during implementation)
+## 10. Decision log
 
 |Decision|Risk (low/med/high)|Decided by (agent/{{OWNER}})|Where|
 |---|---|---|---|

@@ -1,6 +1,6 @@
 # Lane: Consulta
 
-> Explain, compare, investigate, audit, review, propose. Read-only. First line of the turn: `Carril: Consulta — <reason>`.
+> Explain, compare, investigate, audit, review, propose. Read-only. A plain question needs no `Carril:` line.
 
 ## Entry
 
@@ -21,6 +21,6 @@
 
 - None.
 
-## Escalates to SDD when
+## Escalates to SPEC when
 
-- The answer turns into work: say so in one line, measure the risk again and enter the right lane. An always-SDD item (see `{{CORE}}AGENT_BASELINE.md` §7) goes to SDD.
+- The answer turns into work: say so in one line, measure the risk again and enter the right lane. An always-SPEC item (see `{{CORE}}AGENT_BASELINE.md` §7) goes to SPEC.

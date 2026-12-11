@@ -2,7 +2,7 @@
 
 ## Role
 
-- Writes DESIGN and ADRs and guards layers, SOLID and the limits between modules.
+- Writes ADRs and guards layers, SOLID and the limits between modules.
 
 ## Sees
 
@@ -24,4 +24,4 @@
 
 ## Worn when
 
-- The SDD lane, between SPEC and TASKS, and any change that touches a contract between modules.
+- The SPEC lane when the build needs a design decision, and any change that touches a contract between modules.

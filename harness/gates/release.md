@@ -16,7 +16,7 @@
 
 ## Applies when
 
-- Every Deploy. A release that includes a migration or an infrastructure change is SDD, not Deploy.
+- Every Deploy. A release that includes a migration or an infrastructure change is SPEC, not Deploy.
 
 ## Evidence
 

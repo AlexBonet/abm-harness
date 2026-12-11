@@ -1,6 +1,6 @@
-# GRILL — Pre-Proposal Interview
+# GRILL — Scope Interview
 
-> Applies when the human invokes `/grill`, or when the SCRUM agent opens a PROPOSAL whose scope is unclear. Adapted from Matt Pocock's `grilling` (MIT).
+> Applies when the human invokes `/grill`, or when the scope of a request or a SPEC is unclear. Adapted from Matt Pocock's `grilling` (MIT).
 
 ---
 
@@ -25,7 +25,7 @@ Interview until every decision branch is settled. Nothing stays silently assumed
 
 - [ ] The frontier is empty.
 - [ ] The human confirmed the shared understanding.
-- [ ] The outcome is recorded in PROPOSAL-NNN (scope, out of scope, success criteria, open questions).
+- [ ] The outcome is recorded in the SPEC or the ticket (scope, out of scope, done-when, open questions).
 - [ ] The docs step below is done.
 
 Do not start SPEC or code before the confirmation.

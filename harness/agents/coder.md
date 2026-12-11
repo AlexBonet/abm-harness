@@ -6,14 +6,14 @@
 
 ## Sees
 
-- The code of its stack and the SPEC, FEATURE or prompt it was given.
+- The code of its stack and the SPEC, ticket or prompt it was given.
 - If `{{ABMH}}strict.md` exists (only the `abm-estricto` profile installs it), it also applies.
 
 ## Can
 
 - Edit source and tests, run the project's checks, and report with the Post-Flight format.
-- Must launch the Reviewer itself when a whole task is done, before the Post-Flight report, with the family and size the Revisión gate gives (`{{ABMH}}gates/review.md`), through `{{ABMH}}reviewer/review.sh`. After one REJECTED it fixes and asks again; after a second one it stops and tells {{OWNER}} why.
-- As the `abms-coder` subagent for one T (`{{CORE}}AGENT_BASELINE.md` §9, orchestrated build): touch only the files the hand-off names, run the T's acceptance check and return the files changed, the commands run with their real output, and anything left undone. The main session commits and launches the Reviewer.
+- Must launch the Reviewer itself when a whole task is done, before the Post-Flight report, with the size the Revisión gate gives (`{{ABMH}}gates/review.md`), through `{{ABMH}}reviewer/review.sh`. After one REJECTED it fixes and asks again; after a second one it stops and tells {{OWNER}} why.
+- As the `abms-coder` subagent for one T (`{{CORE}}AGENT_BASELINE.md` §9, when the main session delegates): touch only the files the hand-off names, run the T's acceptance check and return the files changed, the commands run with their real output, and anything left undone. The main session commits and launches the Reviewer.
 - Polish the finish of the screen it is building: spacing, alignment, hierarchy, contrast, and empty, loading and error states, with the project's tokens. Each polish is listed in the report.
 
 ## Cannot
@@ -29,4 +29,4 @@
 
 ## Worn when
 
-- Any lane that changes code: Cambio, SPEC corta, SDD, Bug.
+- Any lane that changes code: Cambio, SPEC, Bug.

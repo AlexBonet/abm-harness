@@ -6,8 +6,8 @@ import { fileURLToPath } from 'node:url'
 import { abmh, exists, install, makeRepo, planId, read, removeAll } from './helpers.mjs'
 
 const HARNESS = path.join(path.dirname(fileURLToPath(import.meta.url)), '../harness')
-const LANES = ['consult', 'change', 'short-spec', 'sdd', 'bug', 'deploy']
-const LANE_HEADINGS = ['## Entry', '## Steps', '## Ends when', '## Gates', '## Escalates to SDD when']
+const LANES = ['consult', 'change', 'spec', 'bug', 'deploy']
+const LANE_HEADINGS = ['## Entry', '## Steps', '## Ends when', '## Gates', '## Escalates to SPEC when']
 
 const source = (rel) => fs.readFileSync(path.join(HARNESS, rel), 'utf8')
 const lines = (text) => text.trimEnd().split('\n').length
@@ -21,10 +21,11 @@ test('there is one lane file per lane, each with the five headings and at most 6
   }
 })
 
-test('the short SPEC template exists, stays under 8 KB and asks for the clean-context review', () => {
-  const text = source('core/templates/SPEC-SHORT.template.md')
+test('the SPEC template stays under 8 KB and asks for done-when, rollback and testable requirements', () => {
+  const text = source('core/templates/SPEC.template.md')
   assert.ok(Buffer.byteLength(text) <= 8192)
-  assert.match(text, /clean-context/i)
+  assert.match(text, /Done when/)
+  assert.match(text, /Rollback/)
   assert.match(text, /Given:/)
 })
 
@@ -51,7 +52,7 @@ test('every gate a lane points to exists', () => {
   }
 })
 
-const CARDS = ['router', 'scrum', 'architect', 'coder', 'reviewer', 'verifier', 'designer', 'release-operator', 'diagnostician', 'memory-keeper']
+const CARDS = ['architect', 'coder', 'reviewer', 'designer', 'release-operator', 'diagnostician']
 const CARD_HEADINGS = ['## Role', '## Sees', '## Can', '## Cannot', '## Tone', '## Worn when']
 
 test('there is one card per agent, each with the six headings and at most 60 lines', () => {
@@ -89,10 +90,10 @@ for (const profile of ['universal', 'abm-estricto']) {
   test(`init installs lanes, gates and cards with the ${profile} profile`, () => {
     const dir = makeRepo()
     assert.equal(install(dir, ['--profile', profile]).code, 0)
-    assert.equal(installed(dir, 'lanes').length, 6)
+    assert.equal(installed(dir, 'lanes').length, 5)
     assert.equal(installed(dir, 'gates').length, 6)
-    assert.equal(installed(dir, 'agents').length, 10)
-    assert.equal(exists(dir, '.abmh/core/templates/SPEC-SHORT.template.md'), true)
+    assert.equal(installed(dir, 'agents').length, 6)
+    assert.equal(exists(dir, '.abmh/core/templates/SPEC.template.md'), true)
     assert.equal(exists(dir, '.abmh/strict.md'), profile === 'abm-estricto')
     const linked = fs.readdirSync(path.join(dir, '.claude/agents')).sort()
     assert.deepEqual(linked, fs.readdirSync(path.join(dir, '.abmh/agents')).filter((name) => name.startsWith('abms-')).sort())
@@ -113,11 +114,18 @@ test('every lane that leaves a change passes the Revisión gate; Consulta writes
 
 test('the Revisión gate states who launches it, the reviewer choice, the size rule and the two-round limit', () => {
   const text = source('gates/review.md')
-  for (const needle of [/launched by the Coder/i, /`reviewer:`/, /opposite/, /Haiku/, /Sonnet/, /second REJECTED/i, /docs/i]) assert.match(text, needle)
+  for (const needle of [/launched by the Coder/i, /`reviewer:`/, /Haiku/, /Sonnet/, /second REJECTED/i, /docs/i]) assert.match(text, needle)
+  assert.doesNotMatch(text, /codex|opposite|§10/i)
 })
 
 test('the baseline no longer lets a docs-only change skip the Reviewer', () => {
   assert.doesNotMatch(source('core/AGENT_BASELINE.md'), /Verify Gate only/)
+})
+
+test('the baseline has no mid-build review, no re-anchor cadence and no standing request for subagents', () => {
+  const text = source('core/AGENT_BASELINE.md')
+  for (const gone of [/## 10\./, /Dónde estamos/, /Standing request/i, /Independent verifier/i, /Every ~10 tool calls/, /opencode/i, /codex/i, /PROPOSAL/, /SDD/]) assert.doesNotMatch(text, gone)
+  for (const kept of [/## 5\. Effort, time and slips/, /Never invent a limit/, /Delegate only when it pays/, /Revisión gate/]) assert.match(text, kept)
 })
 
 test('update keeps an edited lane and remove deletes only the unedited harness files', () => {
@@ -130,6 +138,6 @@ test('update keeps an edited lane and remove deletes only the unedited harness f
   assert.match(read(dir, '.abmh/lanes/bug.md'), /mine/)
   assert.equal(removeAll(dir).code, 0)
   assert.equal(exists(dir, '.abmh/lanes/bug.md'), true)
-  assert.equal(exists(dir, '.abmh/lanes/sdd.md'), false)
+  assert.equal(exists(dir, '.abmh/lanes/spec.md'), false)
   assert.equal(exists(dir, '.abmh/gates/test.md'), false)
 })

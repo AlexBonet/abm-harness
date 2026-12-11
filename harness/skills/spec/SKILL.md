@@ -1,6 +1,6 @@
 ---
 name: spec
-description: Start, create or define a SPEC for any ABMS project. Use whenever the user says they want to start a spec, define a feature before building it, or turn an idea or PROPOSAL into a specification. Interviews the user in Spanish, then writes SPEC-NNN in English with a short Spanish summary on top.
+description: Start, create or define a SPEC for any ABMS project. Use whenever the user says they want to start a spec, define a feature before building it, or turn an idea or a ticket into a specification. Interviews the user in Spanish, then writes SPEC-NNN in English with a short Spanish summary on top.
 ---
 
 # Spec Generator
@@ -12,7 +12,7 @@ Chat in Spanish. Everything written to files in English, except the "{{SUMMARY}}
 ## 1. Prepare (no questions yet)
 
 1. Identify the project. If it is not obvious from the working directory or the request, ask once.
-2. Read, in this order, what exists: `PROJECT_CONTEXT.md` in the docs folder, `MEMORY.md`, `GLOSSARY.md`, `GAPS.md` (an open gap this spec depends on becomes a question), the PROPOSAL the spec comes from, `specs/` and `decisions/` (earlier SPECs and ADRs), and `{{CORE}}templates/SPEC.template.md`.
+2. Read, in this order, what exists: `PROJECT_CONTEXT.md` in the docs folder, `MEMORY.md`, `GLOSSARY.md`, `GAPS.md` (an open gap this spec depends on becomes a question), the ticket or request the spec comes from, `specs/` and `decisions/` (earlier SPECs and ADRs), and `{{CORE}}templates/SPEC.template.md`.
 3. Facts are your job. Never ask the user something you can read in the repo, the docs folder or the tracker. Ask only for decisions.
 4. Take the next free `SPEC-NNN` number. Numbers never reset.
 

@@ -14,6 +14,5 @@
 No script can judge these; they stay out until an agent check exists:
 
 - Every reply opens with `En corto`, at most 3 decisions with a recommendation (baseline §2).
-- The final report has the Post-Flight shape (baseline §4).
-- Re-reading the rules every ~10 tool calls (baseline §5).
+- The report after a change has the Post-Flight shape (baseline §4).
 - `MEMORY.md` keeps only what is not derivable from code, git or the SPEC.

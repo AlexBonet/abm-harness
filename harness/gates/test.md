@@ -1,6 +1,6 @@
 # Gate: Prueba
 
-> The result behaves as the SPEC, FEATURE or request says.
+> The result behaves as the SPEC, ticket or request says.
 
 ## Checks
 
@@ -12,11 +12,11 @@
 
 ## Who
 
-- The Coder runs it; the Verificador ticks it (`{{ABMH}}agents/verifier.md`).
+- The Coder runs it and ticks each item with its evidence, or marks it NOT RUN.
 
 ## Applies when
 
-- Every lane that changes the project: Cambio, SPEC corta, SDD, Bug.
+- Every lane that changes the project: Cambio, SPEC, Bug.
 
 ## Evidence
 

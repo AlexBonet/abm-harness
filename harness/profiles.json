@@ -10,7 +10,6 @@
     "core/templates/MEMORY.template.md",
     "core/templates/PROJECT_CONTEXT.template.md",
     "core/templates/PROMPT.template.md",
-    "core/templates/RESULT_CONTRACT.template.md",
     "core/templates/REVIEW_CHECKLIST.template.md",
     "core/templates/SCHEMA.template.md",
     "core/templates/SESSION_SUMMARY.template.md",
