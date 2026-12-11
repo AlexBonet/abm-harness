@@ -27,10 +27,10 @@ pnpm dlx github:AlexBonet/abm-harness#v0.1.0 remove                    # plan to
 
 ## What it installs for day-to-day work
 
-- `.abmh/lanes/`: 6 lanes (Consulta, Cambio, short SPEC, SDD, Bug, Deploy). Risk is measured first, then the lane is chosen; the always-SDD list overrides any lane.
+- `.abmh/lanes/`: 5 lanes (Consulta, Cambio, SPEC, Bug, Deploy). Risk is measured first, then the lane is chosen; the always-SPEC list overrides any lane.
 - `.abmh/gates/`: 6 gates (test, review, design, SEO, security, release).
 - `.abmh/packs/` and `.abmh/checks/`: rule packs (code, communication and memory, security, plus one per detected stack — Kotlin or Astro/React — the migrations and data pack when a migrations folder exists, the deploy pack always and the design pack when an interface exists; the web SEO pack only on request). Each rule has an id and an `.sh` script that checks it; `sh .abmh/checks/check.sh prueba`, `seguridad`, `despliegue`, `diseño` or `seo` prints PASS, FAIL or NOT RUN per rule. With no detected stack the project stays "pending" and `update --packs <id>` completes it.
-- `.abmh/agents/`: 10 agent cards. The `abm-estricto` profile also adds `.abmh/strict.md` (pnpm, clean architecture, no comments).
+- `.abmh/agents/`: 6 agent cards. The `abm-estricto` profile also adds `.abmh/strict.md` (pnpm, clean architecture, no comments).
 
 ## Install
 

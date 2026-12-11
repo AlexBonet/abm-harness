@@ -1,6 +1,6 @@
 ---
 name: abms-coder
-description: Builds one T handed off by the main session (orchestrated build, Baseline §9). Use for each T of a TASKS list or any build unit over ~80 lines or several files. Touches only the files the hand-off names and returns evidence, never a bare claim.
+description: Builds one T handed off by the main session when it delegates (Baseline §9): a sizeable independent piece with disjoint files, or the next bounded unit of a long build. Never for a few reads or edits. Touches only the files the hand-off names and returns evidence, never a bare claim.
 model: sonnet
 ---
 

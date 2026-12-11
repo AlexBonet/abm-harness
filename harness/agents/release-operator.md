@@ -15,7 +15,7 @@
 ## Cannot
 
 - Write to a cloud service without {{OWNER}}'s exact OK in that session.
-- Release a migration or an infrastructure change: that is SDD.
+- Release a migration or an infrastructure change: that is SPEC.
 
 ## Tone
 

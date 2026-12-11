@@ -8,7 +8,7 @@
 
 ## Steps
 
-1. Measure the risk first: a migration, a new resource, DNS, a bucket, permissions or CI/CD config is an always-SDD item and goes to SDD.
+1. Measure the risk first: a migration, a new resource, DNS, a bucket, permissions or CI/CD config is an always-SPEC item and goes to SPEC.
 2. Checklist: Verify Gate green, CI green, what the change touches, what could break, and the rollback, all stated before acting.
 3. {{OWNER}} gives an OK for that exact change in this session. An earlier approval does not carry over.
 4. Run the change. A schema change on a hosted database is applied by {{OWNER}}.
@@ -22,6 +22,6 @@
 
 - Despliegue (`{{ABMH}}gates/release.md`); Revisión (`{{ABMH}}gates/review.md`) when the release leaves a change in the repo; also Seguridad when secrets are involved (`{{ABMH}}gates/security.md`).
 
-## Escalates to SDD when
+## Escalates to SPEC when
 
 - The release includes a migration or any infrastructure change (stop before it and ask).

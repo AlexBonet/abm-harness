@@ -207,17 +207,6 @@ for sp in "${SRC_PATHS[@]}"; do
 done
 
 # ───────────────────────────────────────────
-# 7. OpenCode config
-# ───────────────────────────────────────────
-section "OpenCode config"
-
-if [[ -f "opencode.json" ]]; then
-  ok "opencode.json found in workspace"
-else
-  fail "opencode.json not found in workspace. Agent may lack MCP configuration."
-fi
-
-# ───────────────────────────────────────────
 # Summary
 # ───────────────────────────────────────────
 echo ""

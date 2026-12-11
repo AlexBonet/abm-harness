@@ -1,6 +1,6 @@
 # PROMPT-NNN — {Title}
 
-> Actionable prompt for the Coder agent. Originates from a TASK. Contains everything the Coder needs to execute — no more, no less. The human copies this into the Coder's OpenCode session.
+> Actionable prompt for the Coder agent. Originates from a TASK. Contains everything the Coder needs to execute — no more, no less. The human pastes this into the Coder's session.
 
 ---
 

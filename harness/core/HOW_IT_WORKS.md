@@ -18,17 +18,17 @@ That is why rule packs give each rule an id and a script, why the gates ask for 
 | Role | What it is | What it looks at | What it decides |
 |---|---|---|---|
 | Rules (checks and hooks) | Scripts, no model | The file or the command, at that moment | Warns or blocks, always the same |
-| Verificador | A hat of the agent that builds (`{{ABMH}}agents/verifier.md`) | Real output: tests, `verify.sh`, screenshots | Nothing: ticks each item with its evidence or NOT RUN |
+| Coder | The agent that builds (`{{ABMH}}agents/coder.md`) | Real output: tests, `verify.sh`, screenshots | Nothing on its own: ticks each item with its evidence or NOT RUN |
 | Reviewer | A separate agent with clean context (`{{ABMH}}agents/reviewer.md`) | The diff, the SPEC and what the Coder claims | APPROVED or REJECTED |
 | {{OWNER}} | The person | The summary and the evidence | Whether the result is what was wanted |
 
-The Verificador answers "does it work?". The Reviewer answers "is it well made and is it what was asked?". Other hats (Router, Coder, Arquitecto, Diseñador, Diagnosticador, Memoria, Operador de release, SCRUM) are in `{{ABMH}}agents/`; only the Reviewer has its own session.
+The Coder shows "it works" with evidence. The Reviewer answers "is it well made and is it what was asked?". Other hats (Arquitecto, Diseñador, Diagnosticador, Operador de release) are in `{{ABMH}}agents/`; only the Reviewer has its own session.
 
 ## 3. The path of one request
 
-1. **Risk first.** The agent measures the risk and names the lane in the first line of the turn.
+1. **Risk first.** The agent measures the risk and, when there is work to do, names the lane in the first line of the turn.
 2. **Lane.** The lane fixes the steps and the documents (table in §4).
-3. **Build.** Inline, or handed to coders when the work is large (`{{CORE}}AGENT_BASELINE.md` §9).
+3. **Build.** Inline by default; handed to coders only when the work splits into sizeable independent pieces or a long build needs a clean context (`{{CORE}}AGENT_BASELINE.md` §9).
 4. **Checks on edit.** Each edited source file is checked at once by a hook (§6).
 5. **Prueba gate.** `verify.sh`, tests and rule packs; for interface changes, the evidence page (§7).
 6. **Revisión gate.** The agent launches the Reviewer itself. First REJECTED: fix and review again. Second REJECTED: stop and tell {{OWNER}}.
@@ -39,13 +39,12 @@ The Verificador answers "does it work?". The Reviewer answers "is it well made a
 | Lane | For | Documents |
 |---|---|---|
 | Consulta | Explain, compare, audit, propose. Read-only | none |
-| Cambio | Authorised work that is understood and contained | none, or a FEATURE when not resumable from the diff |
-| SPEC corta | Behavior worth agreeing first, no always-SDD item | one short SPEC |
-| SDD | Always-SDD items and anything in doubt | PROPOSAL, SPEC, DESIGN, TASKS |
+| Cambio | Authorised work that is understood and contained | none: goal and done-when in the chat or the Plane ticket |
+| SPEC | Always-SPEC items, work that spans sessions, anything in doubt | one SPEC; a TASKS list only for large work |
 | Bug | Something broken, failing or slow | diagnosis, fix with a regression test |
 | Deploy | Publishing through the existing pipeline | checklist, rollback, {{OWNER}}'s OK per cloud write |
 
-Always SDD, from any lane: database schema or migrations, auth and row-level rules, payments, fiscal rules, contracts between modules, data deletion, cloud and infrastructure. Steps of each lane: `{{ABMH}}lanes/`.
+Always SPEC, from any lane: database schema or migrations, auth and row-level rules, payments, fiscal rules, contracts between modules, data deletion, cloud and infrastructure. Steps of each lane: `{{ABMH}}lanes/`.
 
 ## 5. Gates
 
@@ -87,7 +86,7 @@ Settings live in the project's `.abmh/harness.yaml`. The ones used most:
 | `evidence` | `on`, `off` | `off` |
 | `evidence_map` | path to the feature map | none |
 | `evidence_base` | git ref for "before" | `staging` |
-| `reviewer` | `claude`, `opposite`, `codex` | `claude` |
+| `reviewer` | `claude` | `claude` |
 
 ## 9. Changing the harness
 

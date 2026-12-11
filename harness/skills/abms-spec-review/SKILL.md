@@ -1,12 +1,12 @@
 ---
 name: abms-spec-review
-description: Review a SPEC, DESIGN or PROPOSAL with four fresh-context read-only reviewers (comprehension, readiness, consistency, risk) and write a severity-ranked report. Use after a SPEC, DESIGN or PROPOSAL is drafted, or when {{OWNER}} asks.
-argument-hint: <path to SPEC, DESIGN or PROPOSAL>
+description: Review a SPEC with four fresh-context read-only reviewers (comprehension, readiness, consistency, risk) and write a severity-ranked report. Use after a SPEC is drafted, or when {{OWNER}} asks.
+argument-hint: <path to SPEC>
 ---
 
 # abms-spec-review
 
-> Specified in `_docs/specs/SPEC-ABMS-004-spec-review-skill.md`, designed in `DESIGN-ABMS-004`. You are the orchestrator. You never review the document yourself and never edit it.
+> Specified in `_docs/specs/SPEC-ABMS-004-spec-review-skill.md`. You are the orchestrator. You never review the document yourself and never edit it.
 
 ---
 
@@ -23,7 +23,7 @@ argument-hint: <path to SPEC, DESIGN or PROPOSAL>
 ## 2. Start the reviewers
 
 1. If you have no subagent tool, stop and say: a review in the same context is not a fresh-context review.
-2. State the reason in one line first, per Baseline §9: `Independent verifier: fresh-context review of <docid>, 4 sessions (3 haiku, 1 sonnet).`
+2. Say in one line what runs: `Fresh-context review of <docid>, 4 sessions (3 haiku, 1 sonnet).`
 3. In one step, start these four in parallel, each with a new context:
 
 |subagent type|model|
@@ -67,11 +67,11 @@ In Spanish, at most 15 lines:
 1. `En corto:` counts of Blockers, Majors, Nits, lenses not run, report path.
 2. Each Blocker and Major on one line: lens, scope, finding.
 3. Nits stay in the file only.
-4. Last line: what {{OWNER}} decides next (fix the document, or continue to TASKS).
+4. Last line: what {{OWNER}} decides next (fix the document, or confirm it and build).
 
 ## Rules
 
-- Agents may start this skill once a SPEC, DESIGN or PROPOSAL is drafted. One review per document per request: never re-run it on the same document by yourself; {{OWNER}} decides what happens after the report.
+- Agents may start this skill once a SPEC is drafted. One review per document per request: never re-run it on the same document by yourself; {{OWNER}} decides what happens after the report.
 - Reviewers report; they do not fix. Do not edit the reviewed document, even to apply a finding, unless {{OWNER}} asks afterwards.
 - Do not soften or drop a finding because you disagree. Note disagreement after the finding if you must.
 - No git actions.

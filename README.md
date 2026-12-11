@@ -27,10 +27,10 @@ pnpm dlx github:AlexBonet/abm-harness#v0.1.0 remove                    # plan pa
 
 ## Qué instala para trabajar
 
-- `.abmh/lanes/`: 6 carriles (Consulta, Cambio, SPEC corta, SDD, Bug, Deploy). Primero se mide el riesgo y luego se elige carril; lo de «siempre SDD» manda sobre cualquiera.
+- `.abmh/lanes/`: 5 carriles (Consulta, Cambio, SPEC, Bug, Deploy). Primero se mide el riesgo y luego se elige carril; lo de «siempre SPEC» manda sobre cualquiera.
 - `.abmh/gates/`: 6 peajes (Prueba, Revisión, Diseño, SEO, Seguridad, Despliegue).
 - `.abmh/packs/` y `.abmh/checks/`: packs de reglas (código, comunicación y memoria, seguridad, más uno por stack detectado —Kotlin o Astro/React— el de migraciones y datos si hay carpeta de migraciones, el de despliegue siempre y el de diseño si hay interfaz; el de SEO web solo si lo pides). Cada regla tiene un id y un script `.sh` que la comprueba; `sh .abmh/checks/check.sh prueba`, `seguridad`, `despliegue`, `diseño` o `seo` muestra PASS, FAIL o NOT RUN por regla. Si no se detecta el stack, queda «pendiente» y se completa con `update --packs <id>`.
-- `.abmh/agents/`: 10 fichas de agente. Con el perfil `abm-estricto` se añade `.abmh/strict.md` (pnpm, arquitectura limpia, cero comentarios).
+- `.abmh/agents/`: 6 fichas de agente. Con el perfil `abm-estricto` se añade `.abmh/strict.md` (pnpm, arquitectura limpia, cero comentarios).
 
 ## Instalar
 
