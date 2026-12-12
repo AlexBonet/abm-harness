@@ -44,7 +44,7 @@ The Coder shows "it works" with evidence. The Reviewer answers "is it well made 
 | Bug | Something broken, failing or slow | diagnosis, fix with a regression test |
 | Deploy | Publishing through the existing pipeline | checklist, rollback, {{OWNER}}'s OK per cloud write |
 
-Always SPEC, from any lane: database schema or migrations, auth and row-level rules, payments, fiscal rules, contracts between modules, data deletion, cloud and infrastructure. Steps of each lane: `{{ABMH}}lanes/`.
+Always SPEC, from any lane: database schema or migrations, auth and row-level rules, payments or billing, fiscal rules, contracts between modules, data deletion, cloud and infrastructure. Steps of each lane: `{{ABMH}}lanes/`.
 
 ## 5. Gates
 

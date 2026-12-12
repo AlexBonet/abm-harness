@@ -6,7 +6,7 @@ argument-hint: <path to SPEC>
 
 # abms-spec-review
 
-> Specified in `_docs/specs/SPEC-ABMS-004-spec-review-skill.md`. You are the orchestrator. You never review the document yourself and never edit it.
+> You are the orchestrator. You never review the document yourself and never edit it.
 
 ---
 
@@ -15,7 +15,7 @@ argument-hint: <path to SPEC>
 1. `$ARGUMENTS` is the target path. If empty, ask for it in one plain line and stop.
 2. Read the file. If it does not exist, say so and stop.
 3. `docid` = the file name up to the first lowercase slug, for example `SPEC-ABMS-004`.
-4. `ProjectContext`: walk up from the target to the nearest `PROJECT_CONTEXT.md` in a docs folder and use it. Documents under `_docs/` belong to the system: use `{{CORE}}AGENT_BASELINE.md` and tell the reviewers it is a system document.
+4. `ProjectContext`: walk up from the target to the nearest `PROJECT_CONTEXT.md` in a docs folder; if there is none, use the docs folder's `LEEME.md`; if neither exists, use `{{CORE}}AGENT_BASELINE.md` and tell the reviewers there is no project context.
 5. Compute `shasum -a 256 <target>` and keep the first 12 characters.
 6. If the file is over about 12 KB, warn in one line and continue.
 7. If the type has no template in `{{CORE}}templates/`, tell the Consistency reviewer `no template for this type`.
@@ -37,7 +37,7 @@ argument-hint: <path to SPEC>
 
 ```
 TargetFile: <absolute path>
-ProjectContext: <absolute path, or "system document">
+ProjectContext: <absolute path>
 Lens: {{CORE}}review/<lens>.md
 ReadLimit: 8
 ```
@@ -62,7 +62,7 @@ ReadLimit: 8
 
 ## 5. Reply to {{OWNER}}
 
-In Spanish, at most 15 lines:
+In Spanish, short:
 
 1. `En corto:` counts of Blockers, Majors, Nits, lenses not run, report path.
 2. Each Blocker and Major on one line: lens, scope, finding.
