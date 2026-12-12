@@ -185,10 +185,10 @@ It shows a plan and writes nothing. Accepting it with `--accept-plan <id>` saves
 
 ## Skills
 
-The core is eight. Five ship with the harness: `spec`, `abms-spec-review`, `grill`, `wizard` and `diagnose`. Three belong to Claude Code and are only named: `code-review`, `simplify` and `security-review`.
+The core is nine. Six ship with the harness: `spec`, `abms-spec-review`, `grill`, `wizard`, `diagnose` and `humanizador`. Three belong to Claude Code and are only named: `code-review`, `simplify` and `security-review`.
 
 - A skill enters only if it replaces another or fixes a measured failure. Growing the core is a human decision and edits `tests/skills.test.mjs`.
-- `grill` and `wizard` run only when asked for by name; `diagnose` may run on its own. `abms-spec-review` (four clean-context reviewers) only on request or for a high-risk SPEC.
+- `grill` and `wizard` run only when asked for by name; `diagnose` may run on its own. `abms-spec-review` (four clean-context reviewers) only on request or for a high-risk SPEC. `humanizador` rewrites Spanish text for people (web, social, messages, READMEs) so it does not read as AI; if the docs folder has a `VOICE.md`, it follows that voice.
 - Named, not installed packs: web (`impeccable`, `landing`, `design:accessibility-review`, `design:design-system`) and deploy (`wrangler`, `workers-best-practices`, `web-perf`, `engineering:deploy-checklist`).
 
 ## Known limits

@@ -110,9 +110,9 @@ test('the Bug lane and the Diagnostician card name the diagnose skill and its pr
   }
 })
 
-test('harness/skills holds exactly the five skills that travel', () => {
+test('harness/skills holds exactly the six skills that travel', () => {
   const dirs = fs.readdirSync(new URL('../harness/skills', import.meta.url), { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort()
-  assert.deepEqual(dirs, ['abms-spec-review', 'diagnose', 'grill', 'spec', 'wizard'])
+  assert.deepEqual(dirs, ['abms-spec-review', 'diagnose', 'grill', 'humanizador', 'spec', 'wizard'])
 })
 
 for (const file of ['README.md', 'README.en.md']) {
@@ -121,7 +121,7 @@ for (const file of ['README.md', 'README.en.md']) {
     const start = text.indexOf('\n## Skills')
     assert.ok(start > 0, 'no Skills section')
     const section = text.slice(start + 1).split('\n## ')[0]
-    for (const name of ['spec', 'abms-spec-review', 'grill', 'wizard', 'diagnose', 'code-review', 'simplify', 'security-review']) {
+    for (const name of ['spec', 'abms-spec-review', 'grill', 'wizard', 'diagnose', 'humanizador', 'code-review', 'simplify', 'security-review']) {
       assert.ok(section.includes(`\`${name}\``), `${file} misses ${name}`)
     }
     for (const pack of ['impeccable', 'landing', 'accessibility-review', 'design-system', 'wrangler', 'workers-best-practices', 'web-perf', 'deploy-checklist']) {

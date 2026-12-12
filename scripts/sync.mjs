@@ -18,6 +18,7 @@ export const MAPPINGS = [
   { from: 'skills/wizard', to: '.claude/skills/wizard', owns: () => true },
   { from: 'skills/diagnose', to: '.claude/skills/diagnose', owns: () => true },
   { from: 'skills/abms-spec-review', to: '.claude/skills/abms-spec-review', owns: () => true },
+  { from: 'skills/humanizador', to: '.claude/skills/humanizador', owns: () => true },
   { from: 'agents', to: '.claude/agents', only: (rel) => rel.startsWith('abms-'), owns: (rel) => rel.startsWith('abms-') },
   { from: 'agents', to: '_system/agents', only: (rel) => !rel.startsWith('abms-'), owns: () => true },
   { from: 'lanes', to: '_system/lanes', owns: () => true },

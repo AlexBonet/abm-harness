@@ -185,10 +185,10 @@ Enseña un plan y no escribe nada. Al aceptarlo con `--accept-plan <id>` guarda 
 
 ## Skills
 
-El núcleo son ocho. Cinco viajan con el arnés: `spec`, `abms-spec-review`, `grill`, `wizard` y `diagnose`. Tres son de Claude Code y solo se nombran: `code-review`, `simplify` y `security-review`.
+El núcleo son nueve. Seis viajan con el arnés: `spec`, `abms-spec-review`, `grill`, `wizard`, `diagnose` y `humanizador`. Tres son de Claude Code y solo se nombran: `code-review`, `simplify` y `security-review`.
 
 - Una skill entra solo si sustituye a otra o arregla un fallo medido. Ampliar el núcleo lo decide una persona y edita `tests/skills.test.mjs`.
-- `grill` y `wizard` solo se usan si se piden por nombre; `diagnose` puede invocarse sola. `abms-spec-review` (cuatro revisores con contexto limpio) solo a petición o para un SPEC de riesgo alto.
+- `grill` y `wizard` solo se usan si se piden por nombre; `diagnose` puede invocarse sola. `abms-spec-review` (cuatro revisores con contexto limpio) solo a petición o para un SPEC de riesgo alto. `humanizador` reescribe textos en español para personas (web, redes, mensajes, README) para que no suenen a IA; si la carpeta de docs tiene `VOICE.md`, sigue esa voz.
 - Packs nombrados y no instalados: web (`impeccable`, `landing`, `design:accessibility-review`, `design:design-system`) y deploy (`wrangler`, `workers-best-practices`, `web-perf`, `engineering:deploy-checklist`).
 
 ## Límites conocidos

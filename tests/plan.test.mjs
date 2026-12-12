@@ -12,7 +12,7 @@ test('init prints a plan and writes nothing', () => {
   assert.equal(result.code, 0)
   assert.match(result.out, /plan id: [0-9a-f]{64}/)
   assert.deepEqual(snapshot(dir), before)
-  assert.ok(result.out.split('\n').length <= 60)
+  assert.ok(result.out.split('\n').length <= 64)
 })
 
 test('the plan id is stable and changes with the project', () => {
