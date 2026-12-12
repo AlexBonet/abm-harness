@@ -83,7 +83,7 @@ Security or auth behavior not written here is NOT permitted. Stricter is not "sa
 
 ## 5. Domain context
 
-Quoted from `PROJECT_CONTEXT.md` and `SCHEMA.md` — do not link, include inline. The Coder receives this spec without access to shared-domain/.
+Quoted from the docs folder (`PROJECT_CONTEXT.md`, `SCHEMA.md` or the code) when present. Include inline, do not link: the Coder may receive this spec without the docs folder.
 
 - **Entities involved:** {list with key fields}
 - **Business rules:** {list rules that constrain the implementation}

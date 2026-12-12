@@ -1,48 +1,58 @@
 ---
 name: spec
-description: Start, create or define a SPEC for any ABMS project. Use whenever the user says they want to start a spec, define a feature before building it, or turn an idea or a ticket into a specification. Interviews the user in Spanish, then writes SPEC-NNN in English with a short Spanish summary on top.
+description: Start, create or define a SPEC. Use whenever the user says they want to start a spec, define a feature before building it, or turn an idea or a ticket into a specification. Measures the risk first, interviews the user in Spanish only as deep as that risk needs, then writes SPEC-NNN in English with a short Spanish summary on top.
 ---
 
-# Spec Generator
+# Spec
 
-Goal: the user answers a few easy questions and ends with a SPEC the Coder can build without inventing anything. The user does not read the whole SPEC, only the "{{SUMMARY}}".
+Goal: one SPEC the Coder can build without inventing anything, as short as the risk allows. {{OWNER}} reads only the "{{SUMMARY}}". The SPEC lane and its steps are in `{{ABMH}}lanes/spec.md`.
 
-Chat in Spanish. Everything written to files in English, except the "{{SUMMARY}}" block, which is Spanish.
+Chat in Spanish. Files in English, except the "{{SUMMARY}}" block, which is Spanish.
 
 ## 1. Prepare (no questions yet)
 
 1. Identify the project. If it is not obvious from the working directory or the request, ask once.
-2. Read, in this order, what exists: `PROJECT_CONTEXT.md` in the docs folder, `MEMORY.md`, `GLOSSARY.md`, `GAPS.md` (an open gap this spec depends on becomes a question), the ticket or request the spec comes from, `specs/` and `decisions/` (earlier SPECs and ADRs), and `{{CORE}}templates/SPEC.template.md`.
-3. Facts are your job. Never ask the user something you can read in the repo, the docs folder or the tracker. Ask only for decisions.
+2. Read what exists in the docs folder: `MEMORY.md`, `GAPS.md` (an open gap this spec depends on becomes a question), `GLOSSARY.md` and `PROJECT_CONTEXT.md` if present, earlier `specs/` and `decisions/`, the ticket or request, and `{{CORE}}templates/SPEC.template.md`.
+3. Facts are your job. Never ask what you can read in the repo, the docs folder or the tracker. Ask only for decisions.
 4. Take the next free `SPEC-NNN` number. Numbers never reset.
 
-## 2. Interview
+## 2. Measure the risk
 
-- Rounds of at most 4 numbered questions. Each: one line for the question, one line for the recommended answer, worded so "sí" accepts it. Prefer closed options over open questions. Wait for the answers before the next round.
-- Settled answers unlock the questions that depended on them. Do not ask them earlier.
-- Challenge any term that conflicts with the glossary and any request outside the current focus.
+Decide the depth before the first question and say it in one line: `Riesgo: alto | normal — <reason>`.
 
-Cover these, in this order, until nothing is silently assumed:
+- **Alto:** an always-SPEC item (`{{CORE}}AGENT_BASELINE.md` §7): database schema or migrations, auth or RLS, payments, fiscal rules, contracts between modules, data deletion, cloud or infrastructure.
+- **Normal:** everything else that came to the SPEC lane (work that spans sessions, or behaviour worth agreeing first).
 
-1. **Purpose and scope:** what is built, what is explicitly out.
-2. **Actor, action, permissions:** who does what, from which starting state, with which role.
-3. **Must keep working:** which earlier SPECs, ADRs or features are touched. Propose the list from what you read; ask only to confirm it.
-4. **Security, auth and data:** anything that changes login, tokens, permissions, deletes or migrates data. Never decide these yourself. If the user did not ask for stricter or different behavior, it is not in the spec.
-5. **Proof:** how the result is shown to work (command, API response, screenshot against a sketch) and what evidence is saved.
-6. **Human-only decisions:** from the answers, list what the agent must stop and ask about during implementation.
-7. **Rollback:** how to undo it if it fails once live, whether the data can be rolled back, and what to observe after deploy. Propose the answer from the stack (revert commit, redeploy, flag off); irreversible data changes go to the human-only decisions.
-8. **Edge cases and errors:** only the ones that change behavior.
+## 3. Interview
 
-## 3. Write
+- Rounds of at most 4 numbered questions. Each: one line for the question, one for the recommended answer, worded so "sí" accepts it. Prefer closed options. Wait for the answers before the next round.
+- Settled answers unlock the questions that depend on them. Do not ask those earlier.
+- Challenge a term that conflicts with the glossary and a request outside the current focus. If the scope itself is unclear, run `{{CORE}}protocols/GRILL.md` first.
 
-1. Fill `SPEC.template.md` into `specs/SPEC-NNN-{slug}.md` in the docs folder. Aim for ≤ 8 KB, never over 16 KB; above that, propose splitting.
-2. Every requirement must be testable. Every assumption you made while writing goes in "{{SUMMARY}}" under "Decisiones que tomó el agente" or in Open questions. Never hide one.
-3. Write the "{{SUMMARY}}" LAST: Spanish, ≤ 10 lines, plain words, no jargon.
-4. Anything the interview showed the project does not know and nobody answered goes to `GAPS.md` in the docs folder, not into the SPEC as an assumption.
-5. Set `Status: draft`.
+Always cover:
 
-## 4. Close
+1. **Goal and why:** what is built, for whom, why now, and what is explicitly out.
+2. **Done when:** observable results, each with its proof (command, test, screenshot) and the evidence that stays.
+3. **Must keep working:** earlier SPECs, decisions or features it touches. Propose the list from what you read; ask only to confirm it.
 
-Show the user only the "{{SUMMARY}}" and the file path. Ask: "¿Esto te encaja o cambio algo?". Apply changes and repeat. Set `Status: reviewed` only after the user confirms. Do not start design or code before that confirmation.
+Only for risk `alto`, also:
 
-Suggest the spec review (`abms-spec-review`) before `approved` only when the SPEC is tier `alto` (an always-SPEC item). Otherwise run it only if {{OWNER}} asks.
+4. **Security, auth and data:** what changes in login, tokens, permissions, deletion or migration. Never decide these yourself; behaviour nobody asked for is not in the spec.
+5. **Risk and rollback:** what can go wrong, how to undo it once live, whether the data comes back, what to watch after deploy. Propose the answer from the stack; an irreversible change goes to human-only decisions.
+6. **Human-only decisions:** what the agent must stop and ask about while building, and what {{OWNER}} applies by hand (such as migrations on a hosted database).
+
+Edge cases only when they change behaviour, at either depth.
+
+## 4. Write
+
+1. Fill `SPEC.template.md` into `specs/SPEC-NNN-{slug}.md` in the docs folder. Fill only the sections the work needs; a normal-risk SPEC usually needs Overview, requirements, Must keep working and Done when. Aim for ≤ 8 KB, never over 16 KB; above that, split by concern.
+2. Every requirement is testable. Every assumption you made goes in the "{{SUMMARY}}" under "Decisiones que tomó el agente" or in Open questions. Never hide one.
+3. What the project does not know and nobody answered goes to `GAPS.md`, not into the SPEC as an assumption.
+4. Large work or many tasks: propose a TASKS list (`{{CORE}}templates/TASK.template.md`) as {{OWNER}}'s progress tracker, one status per T. Otherwise none.
+5. Write the "{{SUMMARY}}" last: Spanish, ≤ 10 lines, plain words. Set `Status: draft`.
+
+## 5. Close
+
+Show {{OWNER}} only the "{{SUMMARY}}" and the file path, and ask: "¿Esto te encaja o cambio algo?". Apply changes and repeat. Set `Status: approved` only after {{OWNER}} confirms. Nothing is built before that.
+
+Suggest `abms-spec-review` only for risk `alto`; otherwise only if {{OWNER}} asks.
