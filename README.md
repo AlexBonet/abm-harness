@@ -25,13 +25,13 @@ Un modelo bueno sin arnés toca archivos que no debía, se olvida de lo que le d
 Este repo tiene dos cosas:
 
 - **El arnés (ABMH)**, en `harness/`: reglas de trabajo, carriles, peajes, packs de reglas con sus scripts, fichas de agente, skills, el revisor y la página de evidencias.
-- **El instalador (`abmh`)**, un script de Node sin dependencias que copia el arnés **dentro** de un proyecto, le enseña al asistente dónde está y lo puede quitar sin dejar rastro.
+- **El instalador (`abmh`)**, un script de Node sin dependencias que copia el arnés dentro de un proyecto, le enseña al asistente dónde está y lo puede quitar sin dejar rastro.
 
 Funciona con Claude Code, Codex, Gemini, Cursor y OpenCode, pero las piezas que necesitan subagentes (el revisor, la revisión de SPEC) solo van con Claude Code.
 
 ## Cómo funciona
 
-La confianza se pone en este orden: primero el propio código (arquitectura, tipos, lint, tests), luego las reglas automáticas, luego la verificación con evidencias reales y, al final, la prosa (reglas escritas, memorias) solo para lo que pide criterio. Por eso, cuando una corrección se repite, se convierte en un check y no en otra línea de texto.
+La confianza se pone en este orden: primero el propio código (arquitectura, tipos, lint, tests), luego las reglas automáticas, luego la verificación con evidencias reales y, al final, la prosa (reglas escritas, memorias) solo para lo que pide criterio. Por eso, si una corrección se repite, se escribe un check que la compruebe.
 
 ### El camino de una petición
 
@@ -46,7 +46,7 @@ La confianza se pone en este orden: primero el propio código (arquitectura, tip
    | Bug | Algo roto, que falla o va lento | diagnóstico y test que falla antes y pasa después |
    | Deploy | Publicar por el circuito que ya existe | checklist, vuelta atrás y tu OK en cada escritura en la nube |
 
-   Va **siempre por SPEC**, venga del carril que venga: esquema de base de datos o migraciones, auth y RLS, pagos, reglas fiscales, contratos entre módulos, borrado de datos y nube o infraestructura.
+   Va siempre por SPEC, venga del carril que venga: esquema de base de datos o migraciones, auth y RLS, pagos, reglas fiscales, contratos entre módulos, borrado de datos y nube o infraestructura.
 3. **Construir.** El agente trabaja en la sesión principal. Reparte a subagentes solo si el trabajo se parte en piezas grandes e independientes o si una obra larga necesita contexto limpio.
 4. **Checks al editar.** Si conectas el hook (el instalador no lo hace, ver [Límites conocidos](#límites-conocidos)), al guardar un archivo de código el hook pasa las reglas rápidas (dominio puro, 300 líneas, sin comentarios, sin `any`, sin textos fuera de i18n) y dice cómo arreglar lo que falle.
 5. **Peaje Prueba.** `verify.sh`, tests y packs de reglas. En cambios de interfaz, además, la página de evidencias.
@@ -68,13 +68,13 @@ La explicación completa, para personas y agentes, está en `harness/core/HOW_IT
 
 ### Qué puedes esperar
 
-- Que el agente diga el carril y el riesgo antes de tocar nada, y que lo delicado pase por un SPEC que apruebas tú.
-- Que cada tarea termine con pruebas que se han ejecutado de verdad y con el veredicto de un revisor que no la escribió.
-- Que los informes empiecen por lo que tienes que decidir y no escondan las malas noticias.
-- Que nada de la nube, de la base de datos alojada ni de `main` se toque sin tu OK explícito.
-- Que lo que no se pudo comprobar se diga como NOT RUN, no como hecho.
+- Antes de tocar nada, el agente dice el carril y el riesgo. Lo delicado pasa por un SPEC que apruebas tú.
+- Cada tarea acaba con pruebas ejecutadas de verdad y con el veredicto de un revisor que no la escribió.
+- El informe empieza por lo que tienes que decidir, y las malas noticias van ahí arriba.
+- La nube, la base de datos alojada y `main` no se tocan sin tu OK.
+- Lo que no se pudo comprobar sale como NOT RUN.
 
-Y lo que **no** hace: no sustituye tus tests ni tu CI, no decide por ti si el resultado es lo que querías, no hace commit ni push por su cuenta al instalarse y no garantiza nada en un proyecto donde el agente se salta las instrucciones (por eso las reglas que importan llevan un script detrás).
+Lo que no hace: sustituir tus tests o tu CI, decidir por ti si el resultado es lo que querías ni hacer commit o push al instalarse. Tampoco obliga a un agente que se salta las instrucciones; por eso las reglas importantes llevan un script detrás.
 
 ## Instalar y desinstalar
 
@@ -91,7 +91,7 @@ git clone https://github.com/AlexBonet/abm-harness.git ~/abm-harness
 alias abmh='node ~/abm-harness/bin/abmh.mjs'
 ```
 
-En la **raíz** del proyecto (la carpeta que contiene `.git`):
+En la raíz del proyecto (la carpeta que contiene `.git`):
 
 ```sh
 node ~/abm-harness/bin/abmh.mjs init                      # enseña el plan; no escribe nada

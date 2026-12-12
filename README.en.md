@@ -25,13 +25,13 @@ A good model with no harness touches files it should not, forgets what you said 
 This repo holds two things:
 
 - **The harness (ABMH)**, in `harness/`: working rules, lanes, gates, rule packs with their scripts, agent cards, skills, the reviewer and the evidence page.
-- **The installer (`abmh`)**, a dependency-free Node script that copies the harness **inside** a project, shows the assistant where it is and can remove it without a trace.
+- **The installer (`abmh`)**, a dependency-free Node script that copies the harness inside a project, shows the assistant where it is and can remove it without a trace.
 
 It works with Claude Code, Codex, Gemini, Cursor and OpenCode, but the parts that need subagents (the reviewer, SPEC review) only run on Claude Code.
 
 ## How it works
 
-Trust goes in this order: first the code itself (architecture, types, lint, tests), then automatic rules, then verification with real evidence and, last, prose (written rules, memories) only for what needs judgement. That is why a correction that repeats becomes a check, not another line of text.
+Trust goes in this order: first the code itself (architecture, types, lint, tests), then automatic rules, then verification with real evidence and, last, prose (written rules, memories) only for what needs judgement. That is why a correction that repeats gets a check that proves it.
 
 ### The path of one request
 
@@ -46,7 +46,7 @@ Trust goes in this order: first the code itself (architecture, types, lint, test
    | Bug | Something broken, failing or slow | diagnosis and a test that fails before and passes after |
    | Deploy | Publishing through the existing pipeline | checklist, rollback and your OK for each cloud write |
 
-   **Always SPEC**, from any lane: database schema or migrations, auth and RLS, payments, fiscal rules, contracts between modules, data deletion and cloud or infrastructure.
+   Always SPEC, from any lane: database schema or migrations, auth and RLS, payments, fiscal rules, contracts between modules, data deletion and cloud or infrastructure.
 3. **Build.** The agent works in the main session. It hands work to subagents only when it splits into sizeable independent pieces or a long build needs a clean context.
 4. **Checks on edit.** If you wire the hook (the installer does not, see [Known limits](#known-limits)), saving a source file runs the fast rules (pure domain, 300 lines, no comments, no `any`, no text outside i18n) and says how to fix a break.
 5. **Prueba gate.** `verify.sh`, tests and rule packs. For interface changes, also the evidence page.
@@ -68,13 +68,13 @@ The full explanation, for people and agents, is in `harness/core/HOW_IT_WORKS.md
 
 ### What to expect
 
-- The agent names the lane and the risk before touching anything, and risky work goes through a SPEC you approve.
+- Before touching anything, the agent names the lane and the risk. Risky work goes through a SPEC you approve.
 - Each task ends with tests that actually ran and the verdict of a reviewer who did not write it.
-- Reports start with what you must decide and do not hide bad news.
-- Nothing in the cloud, a hosted database or `main` is touched without your explicit OK.
-- What could not be checked is reported as NOT RUN, not as done.
+- The report starts with what you must decide, and bad news goes up there.
+- The cloud, a hosted database and `main` are not touched without your OK.
+- What could not be checked is reported as NOT RUN.
 
-What it does **not** do: it does not replace your tests or your CI, it does not decide for you whether the result is what you wanted, it does not commit or push on install, and it guarantees nothing in a project where the agent ignores instructions (which is why the rules that matter have a script behind them).
+What it does not do: replace your tests or your CI, decide for you whether the result is what you wanted, or commit or push on install. Nor can it force an agent that ignores instructions; that is why the important rules have a script behind them.
 
 ## Install and uninstall
 
@@ -91,7 +91,7 @@ git clone https://github.com/AlexBonet/abm-harness.git ~/abm-harness
 alias abmh='node ~/abm-harness/bin/abmh.mjs'
 ```
 
-At the **root** of the project (the folder that holds `.git`):
+At the root of the project (the folder that holds `.git`):
 
 ```sh
 node ~/abm-harness/bin/abmh.mjs init                      # shows the plan; writes nothing
