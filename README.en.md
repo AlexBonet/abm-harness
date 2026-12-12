@@ -101,7 +101,7 @@ node ~/abm-harness/bin/abmh.mjs init --accept-plan <id>   # installs exactly tha
 The plan looks like this (shortened):
 
 ```
-node ~/abm-harness/bin/abmh.mjs init plan for /path/to/your-project
+abmh init plan for /path/to/your-project
 plan id: c32bb855310e…
 [harness]
   create-file .abmh/core/ (34 files) - harness file
@@ -138,7 +138,7 @@ It touches nothing outside the project, never reads or writes `.env` and never c
 |---|---|
 | `--assistants claude,codex,gemini,cursor,opencode` | Which assistants to install for (default: all). |
 | `--profile universal` or `abm-estricto` | `universal` (default) installs the essentials; `abm-estricto` adds `strict.md` (pnpm, clean architecture, zero comments) and the ABMS project templates. |
-| `--packs code-kotlin`, `code-astro-react`, `data`, `design` or `seo` | Adds a pack detection missed. With no stack detected it stays "pending" and is completed with `update --packs <id>`. |
+| `--packs code-kotlin`, `code-astro-react`, `code-swift`, `data`, `design` or `seo` | Adds a pack detection missed. With no stack detected it stays "pending" and is completed with `update --packs <id>`. |
 | `--lang es` or `en` | Language of "Summary" and "In short" (default: Spanish). |
 | `--docs-dir <folder>` | Docs root (default `00-docs`). Also valid in `update`. |
 | `--ci` | Also writes `.github/workflows/abmh-ci.yml`. |

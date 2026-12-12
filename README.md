@@ -101,7 +101,7 @@ node ~/abm-harness/bin/abmh.mjs init --accept-plan <id>   # instala exactamente 
 El plan se ve así (resumido):
 
 ```
-node ~/abm-harness/bin/abmh.mjs init plan for /ruta/a/tu-proyecto
+abmh init plan for /ruta/a/tu-proyecto
 plan id: c32bb855310e…
 [harness]
   create-file .abmh/core/ (34 files) - harness file
@@ -138,7 +138,7 @@ No toca nada fuera del proyecto, no lee ni escribe `.env` y nunca hace commit ni
 |---|---|
 | `--assistants claude,codex,gemini,cursor,opencode` | Para qué asistentes instalar (por defecto, todos). |
 | `--profile universal` o `abm-estricto` | `universal` (por defecto) instala lo imprescindible; `abm-estricto` añade `strict.md` (pnpm, arquitectura limpia, cero comentarios) y las plantillas de proyecto de ABMS. |
-| `--packs code-kotlin`, `code-astro-react`, `data`, `design` o `seo` | Añade un pack que la detección no vio. Sin stack detectado queda «pendiente» y se completa con `update --packs <id>`. |
+| `--packs code-kotlin`, `code-astro-react`, `code-swift`, `data`, `design` o `seo` | Añade un pack que la detección no vio. Sin stack detectado queda «pendiente» y se completa con `update --packs <id>`. |
 | `--lang es` o `en` | Idioma de «Resumen» y «En corto» (por defecto, español). |
 | `--docs-dir <carpeta>` | Raíz de los docs (por defecto `00-docs`). También en `update`. |
 | `--ci` | Escribe también `.github/workflows/abmh-ci.yml`. |
