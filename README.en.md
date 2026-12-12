@@ -16,6 +16,8 @@ pnpm dlx github:AlexBonet/abm-harness#v0.1.0 doctor                    # checks 
 pnpm dlx github:AlexBonet/abm-harness#v0.1.0 remove                    # plan to remove what it installed
 ```
 
+⚠️ The published release (v0.1.0) is old: it has no reviewer or reviewer hooks, no evidence page and no `HOW_IT_WORKS.md`. For the harness this README describes, clone the repo as in [Install](#install).
+
 ## What the harness is
 
 A good model with no harness touches files it should not, forgets what you said three messages ago or hands you 1000 lines nobody reviews. The harness is everything around the model that makes it work with discipline: written rules, scripts that check them, one path per kind of task and someone who reviews the result.
@@ -46,7 +48,7 @@ Trust goes in this order: first the code itself (architecture, types, lint, test
 
    **Always SPEC**, from any lane: database schema or migrations, auth and RLS, payments, fiscal rules, contracts between modules, data deletion and cloud or infrastructure.
 3. **Build.** The agent works in the main session. It hands work to subagents only when it splits into sizeable independent pieces or a long build needs a clean context.
-4. **Checks on edit.** When a source file is saved, a hook runs the fast rules (pure domain, 300 lines, no comments, no `any`, no text outside i18n) and says how to fix a break.
+4. **Checks on edit.** If you wire the hook (the installer does not, see [Known limits](#known-limits)), saving a source file runs the fast rules (pure domain, 300 lines, no comments, no `any`, no text outside i18n) and says how to fix a break.
 5. **Prueba gate.** `verify.sh`, tests and rule packs. For interface changes, also the evidence page.
 6. **Revisión gate.** The agent itself launches a reviewer with clean context (Claude Sonnet) that reads the diff, the request and what the agent claims. First REJECTED: fix and ask again. Second REJECTED: stop and tell you.
 7. **Report.** Opens with `En corto:` (what happened, what you must decide, next step) and at most three decisions with the recommended answer.
@@ -78,7 +80,7 @@ What it does **not** do: it does not replace your tests or your CI, it does not 
 
 ### Requirements
 
-Node 20 or later, git and pnpm. The installer never uses npm or npx.
+Node 20 or later, git and pnpm. The installer never uses npm or npx. The evidence page also needs Playwright in the project.
 
 ### Install
 
@@ -96,7 +98,7 @@ node ~/abm-harness/bin/abmh.mjs init                      # shows the plan; writ
 node ~/abm-harness/bin/abmh.mjs init --accept-plan <id>   # installs exactly that plan
 ```
 
-The plan looks like this:
+The plan looks like this (shortened):
 
 ```
 node ~/abm-harness/bin/abmh.mjs init plan for /path/to/your-project
@@ -140,7 +142,7 @@ It touches nothing outside the project, never reads or writes `.env` and never c
 | `--lang es` or `en` | Language of "Summary" and "In short" (default: Spanish). |
 | `--docs-dir <folder>` | Docs root (default `00-docs`). Also valid in `update`. |
 | `--ci` | Also writes `.github/workflows/abmh-ci.yml`. |
-| `--no-hooks` | Skips the git hook. |
+| `--no-hooks` | Skips the git hook and the reviewer hooks in `.claude/settings.json` (you lose the turn-stop guard). |
 | `--yes` | Never asks, even in a terminal. |
 | `--root <folder>` | Installs into another folder. |
 | `--accept-plan <id>` | Applies the plan with that id. |

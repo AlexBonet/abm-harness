@@ -16,6 +16,8 @@ pnpm dlx github:AlexBonet/abm-harness#v0.1.0 doctor                    # comprue
 pnpm dlx github:AlexBonet/abm-harness#v0.1.0 remove                    # plan para quitar lo que instaló
 ```
 
+⚠️ La versión publicada (v0.1.0) es antigua: no trae el revisor ni sus hooks, la página de evidencias ni `HOW_IT_WORKS.md`. Para el arnés que describe este README, clona el repo como en [Instalar](#instalar).
+
 ## Qué es el arnés
 
 Un modelo bueno sin arnés toca archivos que no debía, se olvida de lo que le dijiste hace tres mensajes o te entrega 1000 líneas que nadie revisa. El arnés es todo lo que rodea al modelo para que trabaje con disciplina: reglas escritas, scripts que las comprueban, un camino por tipo de tarea y alguien que revise el resultado.
@@ -46,7 +48,7 @@ La confianza se pone en este orden: primero el propio código (arquitectura, tip
 
    Va **siempre por SPEC**, venga del carril que venga: esquema de base de datos o migraciones, auth y RLS, pagos, reglas fiscales, contratos entre módulos, borrado de datos y nube o infraestructura.
 3. **Construir.** El agente trabaja en la sesión principal. Reparte a subagentes solo si el trabajo se parte en piezas grandes e independientes o si una obra larga necesita contexto limpio.
-4. **Checks al editar.** Al guardar un archivo de código, un hook pasa las reglas rápidas (dominio puro, 300 líneas, sin comentarios, sin `any`, sin textos fuera de i18n) y dice cómo arreglar lo que falle.
+4. **Checks al editar.** Si conectas el hook (el instalador no lo hace, ver [Límites conocidos](#límites-conocidos)), al guardar un archivo de código el hook pasa las reglas rápidas (dominio puro, 300 líneas, sin comentarios, sin `any`, sin textos fuera de i18n) y dice cómo arreglar lo que falle.
 5. **Peaje Prueba.** `verify.sh`, tests y packs de reglas. En cambios de interfaz, además, la página de evidencias.
 6. **Peaje Revisión.** El propio agente lanza un revisor con contexto limpio (Claude Sonnet), que mira el diff, la petición y lo que el agente dice haber hecho. Primer REJECTED: arregla y vuelve a pedir revisión. Segundo REJECTED: para y te avisa.
 7. **Informe.** Abre con `En corto:` (qué pasó, qué tienes que decidir tú, siguiente paso) y como mucho tres decisiones con la respuesta recomendada.
@@ -78,7 +80,7 @@ Y lo que **no** hace: no sustituye tus tests ni tu CI, no decide por ti si el re
 
 ### Requisitos
 
-Node 20 o superior, git y pnpm. El instalador no usa npm ni npx.
+Node 20 o superior, git y pnpm. El instalador no usa npm ni npx. La página de evidencias necesita además Playwright en el proyecto.
 
 ### Instalar
 
@@ -96,7 +98,7 @@ node ~/abm-harness/bin/abmh.mjs init                      # enseña el plan; no 
 node ~/abm-harness/bin/abmh.mjs init --accept-plan <id>   # instala exactamente ese plan
 ```
 
-El plan se ve así:
+El plan se ve así (resumido):
 
 ```
 node ~/abm-harness/bin/abmh.mjs init plan for /ruta/a/tu-proyecto
@@ -140,7 +142,7 @@ No toca nada fuera del proyecto, no lee ni escribe `.env` y nunca hace commit ni
 | `--lang es` o `en` | Idioma de «Resumen» y «En corto» (por defecto, español). |
 | `--docs-dir <carpeta>` | Raíz de los docs (por defecto `00-docs`). También en `update`. |
 | `--ci` | Escribe también `.github/workflows/abmh-ci.yml`. |
-| `--no-hooks` | No instala el git hook. |
+| `--no-hooks` | No instala el git hook ni los hooks del revisor en `.claude/settings.json` (te quedas sin el freno de cierre de turno). |
 | `--yes` | No pregunta aunque haya terminal. |
 | `--root <carpeta>` | Instala en otra carpeta. |
 | `--accept-plan <id>` | Aplica el plan con ese id. |
