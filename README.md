@@ -71,7 +71,7 @@ La explicación completa, para personas y agentes, está en `harness/core/HOW_IT
 - Antes de tocar nada, el agente dice el carril y el riesgo. Lo delicado pasa por un SPEC que apruebas tú.
 - Cada tarea acaba con pruebas ejecutadas de verdad y con el veredicto de un revisor que no la escribió.
 - El informe empieza por lo que tienes que decidir, y las malas noticias van ahí arriba.
-- La nube, la base de datos alojada y `main` no se tocan sin tu OK.
+- La nube, la base de datos alojada y `main` no se tocan sin tu OK explícito.
 - Lo que no se pudo comprobar sale como NOT RUN.
 
 Lo que no hace: sustituir tus tests o tu CI, decidir por ti si el resultado es lo que querías ni hacer commit o push al instalarse. Tampoco obliga a un agente que se salta las instrucciones; por eso las reglas importantes llevan un script detrás.
