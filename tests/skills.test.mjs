@@ -116,7 +116,7 @@ test('harness/skills holds exactly the six skills that travel', () => {
 })
 
 for (const file of ['README.md', 'README.en.md']) {
-  test(`${file}: the Skills section lists the core of eight, the rule and the packs`, () => {
+  test(`${file}: the Skills section lists the core of nine, the rule and the packs`, () => {
     const text = fs.readFileSync(new URL(`../${file}`, import.meta.url), 'utf8')
     const start = text.indexOf('\n## Skills')
     assert.ok(start > 0, 'no Skills section')

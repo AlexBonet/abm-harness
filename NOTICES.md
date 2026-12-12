@@ -41,6 +41,7 @@ SOFTWARE.
 | File in this repo | Source | Licence |
 | --- | --- | --- |
 | `harness/skills/humanizador/SKILL.md` | blader/humanizer v4.0.0, adapted to Spanish (itself based on Wikipedia's "Signs of AI writing", WikiProject AI Cleanup) | MIT |
+| `harness/skills/humanizador/CREDITS.md` | blader/humanizer v4.0.0: credit and licence text | MIT |
 | `harness/skills/humanizador/references/patrones.md` | blader/humanizer v4.0.0, adapted to Spanish; patterns 10, 27 and 28 and the Spanish examples are original | MIT |
 
 Source repository: https://github.com/blader/humanizer
