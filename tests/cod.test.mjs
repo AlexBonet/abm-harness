@@ -159,7 +159,7 @@ test('review fixes: COD-07 ignores the installed harness files, COD-09 ignores p
   const prose = project({ files: { 'package.json': '{"description":"use yarn instead"}', 'ci.yml': 'name: yarn build\n' } })
   assert.equal(sh(prose, 'cod-09.sh').code, 0)
   const calls = project({ files: { 'package.json': `{"scripts":{"a":"echo && ${runner} x"}}`, 'ci.yml': `jobs:\n  - run: ${manager} test\n    run: |\n      ${manager} ci\n` } })
-  assert.match(sh(calls, 'cod-09.sh').out, /package\.json:1[^\n]*\nci\.yml:2[^\n]*\nci\.yml:4/)
+  assert.match(sh(calls, 'cod-09.sh').out, /^ci\.yml:2[^\n]*\nci\.yml:4[^\n]*\npackage\.json:1[^\n]*\n$/)
 })
 
 test('COD-10 fails when a changed file flips its line endings, passes when they are kept, NOT RUN outside git', () => {
