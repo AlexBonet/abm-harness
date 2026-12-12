@@ -1,12 +1,12 @@
 # abm-harness
 
-Instala el arnés ABMH (reglas de trabajo, plantillas, protocolos, skills y agentes de revisión) en cualquier proyecto, **dentro de ese proyecto**. Primero te enseña un plan sin escribir nada; solo si aceptas ese plan exacto, lo instala.
+> **En corto:** un arnés de trabajo para agentes de código (Claude Code sobre todo). Le da a cada proyecto unas reglas, unos carriles según el riesgo, comprobaciones automáticas y un revisor que no escribió el código. Se instala dentro del proyecto con un plan que apruebas antes, y se quita igual.
 
 English: [README.en.md](README.en.md)
 
 ## Inicio rápido
 
-Necesitas Node 20 o superior, git y pnpm. En la raíz de tu proyecto:
+Necesitas Node 20 o superior, git y pnpm. En la raíz de tu proyecto (detalle en [Instalar y desinstalar](#instalar-y-desinstalar)):
 
 ```sh
 pnpm dlx github:AlexBonet/abm-harness#v0.1.0 init                      # enseña el plan; no escribe nada
@@ -16,176 +16,193 @@ pnpm dlx github:AlexBonet/abm-harness#v0.1.0 doctor                    # comprue
 pnpm dlx github:AlexBonet/abm-harness#v0.1.0 remove                    # plan para quitar lo que instaló
 ```
 
-`remove` deja el proyecto como estaba antes. Licencia MIT (`LICENSE`, `NOTICES.md`).
+## Qué es el arnés
 
-## Qué es y qué no es
+Un modelo bueno sin arnés toca archivos que no debía, se olvida de lo que le dijiste hace tres mensajes o te entrega 1000 líneas que nadie revisa. El arnés es todo lo que rodea al modelo para que trabaje con disciplina: reglas escritas, scripts que las comprueban, un camino por tipo de tarea y alguien que revise el resultado.
 
-- Es un instalador pequeño (un script de Node, sin dependencias) con cinco comandos: `init`, `update`, `remove`, `doctor` y `migrate` (este último solo para mover `shared-domain/` a `00-docs/`).
-- No toca nada fuera del proyecto (salvo la copia de seguridad de `migrate`), no lee ni escribe `.env`, no hace commit ni push.
-- No instala los mods de Claude Code (Cabina, Guardia, Migraciones). Las reglas se hacen cumplir con un git hook y con instrucciones.
-- No usa npm ni npx. Si necesitas un gestor de paquetes, usa pnpm.
+Este repo tiene dos cosas:
 
-## Qué instala para trabajar
+- **El arnés (ABMH)**, en `harness/`: reglas de trabajo, carriles, peajes, packs de reglas con sus scripts, fichas de agente, skills, el revisor y la página de evidencias.
+- **El instalador (`abmh`)**, un script de Node sin dependencias que copia el arnés **dentro** de un proyecto, le enseña al asistente dónde está y lo puede quitar sin dejar rastro.
 
-- `.abmh/lanes/`: 5 carriles (Consulta, Cambio, SPEC, Bug, Deploy). Primero se mide el riesgo y luego se elige carril; lo de «siempre SPEC» manda sobre cualquiera.
-- `.abmh/gates/`: 6 peajes (Prueba, Revisión, Diseño, SEO, Seguridad, Despliegue).
-- `.abmh/packs/` y `.abmh/checks/`: packs de reglas (código, comunicación y memoria, seguridad, más uno por stack detectado —Kotlin o Astro/React— el de migraciones y datos si hay carpeta de migraciones, el de despliegue siempre y el de diseño si hay interfaz; el de SEO web solo si lo pides). Cada regla tiene un id y un script `.sh` que la comprueba; `sh .abmh/checks/check.sh prueba`, `seguridad`, `despliegue`, `diseño` o `seo` muestra PASS, FAIL o NOT RUN por regla. Si no se detecta el stack, queda «pendiente» y se completa con `update --packs <id>`.
-- `.abmh/agents/`: 6 fichas de agente. Con el perfil `abm-estricto` se añade `.abmh/strict.md` (pnpm, arquitectura limpia, cero comentarios).
+Funciona con Claude Code, Codex, Gemini, Cursor y OpenCode, pero las piezas que necesitan subagentes (el revisor, la revisión de SPEC) solo van con Claude Code.
 
-## Instalar
+## Cómo funciona
 
-Necesitas Node 20 o superior y git. Una sola vez, descarga el repo:
+La confianza se pone en este orden: primero el propio código (arquitectura, tipos, lint, tests), luego las reglas automáticas, luego la verificación con evidencias reales y, al final, la prosa (reglas escritas, memorias) solo para lo que pide criterio. Por eso, cuando una corrección se repite, se convierte en un check y no en otra línea de texto.
+
+### El camino de una petición
+
+1. **Riesgo primero.** El agente mide el riesgo y, si hay trabajo, lo dice en la primera línea: `Carril: Cambio — …`.
+2. **Carril.** El carril fija los pasos y los documentos:
+
+   | Carril | Para qué | Documentos |
+   |---|---|---|
+   | Consulta | Explicar, comparar, auditar, proponer. Solo lectura | ninguno |
+   | Cambio | Trabajo autorizado y acotado (el de por defecto) | ninguno: objetivo y «hecho cuando» en el chat o el ticket |
+   | SPEC | Lo delicado y lo que dura varias sesiones | un SPEC; lista de tareas solo si es grande |
+   | Bug | Algo roto, que falla o va lento | diagnóstico y test que falla antes y pasa después |
+   | Deploy | Publicar por el circuito que ya existe | checklist, vuelta atrás y tu OK en cada escritura en la nube |
+
+   Va **siempre por SPEC**, venga del carril que venga: esquema de base de datos o migraciones, auth y RLS, pagos, reglas fiscales, contratos entre módulos, borrado de datos y nube o infraestructura.
+3. **Construir.** El agente trabaja en la sesión principal. Reparte a subagentes solo si el trabajo se parte en piezas grandes e independientes o si una obra larga necesita contexto limpio.
+4. **Checks al editar.** Al guardar un archivo de código, un hook pasa las reglas rápidas (dominio puro, 300 líneas, sin comentarios, sin `any`, sin textos fuera de i18n) y dice cómo arreglar lo que falle.
+5. **Peaje Prueba.** `verify.sh`, tests y packs de reglas. En cambios de interfaz, además, la página de evidencias.
+6. **Peaje Revisión.** El propio agente lanza un revisor con contexto limpio (Claude Sonnet), que mira el diff, la petición y lo que el agente dice haber hecho. Primer REJECTED: arregla y vuelve a pedir revisión. Segundo REJECTED: para y te avisa.
+7. **Informe.** Abre con `En corto:` (qué pasó, qué tienes que decidir tú, siguiente paso) y como mucho tres decisiones con la respuesta recomendada.
+
+### Las piezas
+
+- **Baseline** (`.abmh/core/AGENT_BASELINE.md`): las reglas universales. Una regla se cambia en un solo sitio: aquí para todos los proyectos o en el `AGENTS.md` del proyecto para ese.
+- **Carriles** (`.abmh/lanes/`) y **peajes** (`.abmh/gates/`: Prueba, Revisión, Diseño, SEO, Seguridad, Despliegue). Los carriles dicen qué camino sigue la petición; los peajes, por dónde tiene que pasar antes de darse por hecha.
+- **Packs de reglas** (`.abmh/packs/` y `.abmh/checks/`): cada regla tiene un id (COD, COM, SEC, MIG, DEP, DSN, SEO) y un script que la prueba. `sh .abmh/checks/check.sh prueba` (o `seguridad`, `despliegue`, `diseño`, `seo`) da PASS, FAIL o NOT RUN por regla. Lo que no se pudo ejecutar sale como NOT RUN y nunca cuenta como hecho.
+- **Revisor** (`.abmh/reviewer/`): `review.sh` lanza la revisión; un hook de cierre no deja terminar el turno, una vez, mientras el diff de la sesión no tenga veredicto.
+- **Página de evidencias** (`.abmh/evidence/`, apagada por defecto): hace capturas antes (rama base) y después (tu copia de trabajo) de las pantallas pedidas y monta un HTML local con las dos al lado. Un modelo barato solo describe lo que se ve; quien aprueba eres tú mirando.
+- **Git hook** `pre-push`: bloquea un push con secretos o con archivos de `.claude/`, y que un agente empuje a `main` o `master`.
+- **Fichas de agente** (`.abmh/agents/`): Coder, Revisor, Arquitecto, Diseñador, Diagnosticador y Operador de release. Son sombreros del mismo agente; solo el revisor tiene sesión propia.
+- **Docs del proyecto** (`00-docs/`): `LEEME`, `STATUS`, `MEMORY`, `GAPS` y `decisions/`, cada uno con su lector y un resumen de tres líneas.
+
+La explicación completa, para personas y agentes, está en `harness/core/HOW_IT_WORKS.md`.
+
+### Qué puedes esperar
+
+- Que el agente diga el carril y el riesgo antes de tocar nada, y que lo delicado pase por un SPEC que apruebas tú.
+- Que cada tarea termine con pruebas que se han ejecutado de verdad y con el veredicto de un revisor que no la escribió.
+- Que los informes empiecen por lo que tienes que decidir y no escondan las malas noticias.
+- Que nada de la nube, de la base de datos alojada ni de `main` se toque sin tu OK explícito.
+- Que lo que no se pudo comprobar se diga como NOT RUN, no como hecho.
+
+Y lo que **no** hace: no sustituye tus tests ni tu CI, no decide por ti si el resultado es lo que querías, no hace commit ni push por su cuenta al instalarse y no garantiza nada en un proyecto donde el agente se salta las instrucciones (por eso las reglas que importan llevan un script detrás).
+
+## Instalar y desinstalar
+
+### Requisitos
+
+Node 20 o superior, git y pnpm. El instalador no usa npm ni npx.
+
+### Instalar
+
+Descarga el repo una vez (el alias es opcional: con él, `abmh init` equivale a la línea completa de abajo):
 
 ```sh
 git clone https://github.com/AlexBonet/abm-harness.git ~/abm-harness
-```
-
-Opcional, para escribir menos:
-
-```sh
 alias abmh='node ~/abm-harness/bin/abmh.mjs'
 ```
 
-## Usar en un proyecto
+En la **raíz** del proyecto (la carpeta que contiene `.git`):
 
-1. Entra en la **raíz** del proyecto (la carpeta que contiene `.git`):
+```sh
+node ~/abm-harness/bin/abmh.mjs init                      # enseña el plan; no escribe nada
+node ~/abm-harness/bin/abmh.mjs init --accept-plan <id>   # instala exactamente ese plan
+```
 
-   ```sh
-   cd /ruta/a/tu-proyecto
-   node ~/abm-harness/bin/abmh.mjs init
-   ```
+El plan se ve así:
 
-2. Lee el plan. Verás algo así (no se ha escrito nada todavía):
+```
+node ~/abm-harness/bin/abmh.mjs init plan for /ruta/a/tu-proyecto
+plan id: c32bb855310e…
+[harness]
+  create-file .abmh/core/ (34 files) - harness file
+[claude]
+  link .claude/skills/spec -> .abmh/skills/spec - expose to the assistant
+[instructions]
+  block AGENTS.md - add the harness block to the existing file
+[hooks]
+  config core.hooksPath=.abmh/hooks - run the harness git hook
 
-   ```
-   abmh init plan for /ruta/a/tu-proyecto
-   plan id: c32bb855310e…
-   [harness]
-     create-file .abmh/core/ (34 files) - harness file
-     create-file .abmh/skills/ (2 files) - harness file
-   [claude]
-     link .claude/skills/spec -> .abmh/skills/spec - expose to the assistant
-   [instructions]
-     block AGENTS.md - add the harness block to the existing file
-   [hooks]
-     config core.hooksPath=.abmh/hooks - run the harness git hook
+Nothing is written until you accept this exact plan:
+  node ~/abm-harness/bin/abmh.mjs init --accept-plan c32bb855310e…
+```
 
-   Nothing is written until you accept this exact plan:
-     node ~/abm-harness/bin/abmh.mjs init --accept-plan c32bb855310e…
-   ```
+Si el proyecto cambia entre el plan y la aceptación, el instalador se niega (`ABMH_PLAN_CHANGED`, código 3) y pide otro plan. En una terminal, `init` pregunta lo que no puede detectar (perfil, asistentes, pack de SEO, CI); con `--yes` o sin terminal no pregunta. Repetir `init` en un proyecto instalado no cambia nada.
 
-3. Si te parece bien, copia y ejecuta la última línea (con el id completo). Eso instala.
-
-Si el proyecto cambia entre el plan y la aceptación, el instalador se niega (`ABMH_PLAN_CHANGED`, código 3), no escribe nada y te pide otro plan.
-
-## Qué queda escrito
+### Qué queda escrito
 
 | Dónde | Qué |
 |---|---|
-| `.abmh/` | Copia del arnés (`core/`, `skills/`, `agents/`, `hooks/`) `manifest.json` (el registro de todo lo instalado) y `harness.yaml` (versión, perfil y carpeta de docs). |
-| `00-docs/` | `LEEME.md`, `STATUS.md`, `MEMORY.md` y `GAPS.md`, cada uno con `Audience:` y un resumen de 3 líneas (la ruta se cambia con `--docs-dir`). |
-| `00-docs/decisions/` | Una guía y una plantilla para registrar decisiones. |
+| `.abmh/` | Copia del arnés, `manifest.json` (registro de todo lo instalado) y `harness.yaml` (versión, perfil, carpeta de docs, packs). |
+| `00-docs/` | `LEEME.md`, `STATUS.md`, `MEMORY.md`, `GAPS.md` y `decisions/` (ruta con `--docs-dir`). |
 | `.claude/skills/`, `.claude/agents/` | Enlaces a `.abmh/` para Claude Code. |
-| `.agents/skills/` | Enlaces a las skills de `.abmh/skills/` (todas menos `abms-spec-review`) para Codex, Gemini, Cursor y OpenCode. |
-| `AGENTS.md` | Un bloque entre `<!-- abmh:start -->` y `<!-- abmh:end -->`. Si el archivo no existe, se crea. Lo que ya tenías no se toca. |
-| `GEMINI.md` | El mismo bloque. Se crea con el valor por defecto (todos los asistentes); con `--assistants` sin `gemini` no se crea. |
+| `.claude/settings.json` | Los hooks del revisor (inicio de sesión y cierre de turno). Lo que ya tenías se respeta. |
+| `.agents/skills/` | Enlaces a las skills para Codex, Gemini, Cursor y OpenCode. |
+| `AGENTS.md`, `GEMINI.md` | Un bloque entre `<!-- abmh:start -->` y `<!-- abmh:end -->`. Si el archivo no existe, se crea; lo tuyo no se toca. |
 | `.git/config` | `core.hooksPath` apuntando a `.abmh/hooks`, solo si el repo no tiene ya hooks propios. |
 
-`harness.yaml` lo escribe el instalador: para cambiar la carpeta de docs usa `update --docs-dir`; para cambiar de perfil, `remove` y `init`.
+No toca nada fuera del proyecto, no lee ni escribe `.env` y nunca hace commit ni push: haz tú el commit de `.abmh/` si quieres compartirlo.
 
-Si un enlace no se puede crear en tu sistema, se copia el archivo en su lugar. Si una ruta ya existe y es tuya, se salta y se avisa en el plan.
-
-Haz tú el commit de `.abmh/` si quieres compartirlo con tu equipo; el instalador nunca lo hace.
-
-## Opciones de `init`
+### Opciones de `init`
 
 | Opción | Qué hace |
 |---|---|
 | `--assistants claude,codex,gemini,cursor,opencode` | Para qué asistentes instalar (por defecto, todos). |
-| `--lang es` o `--lang en` | Idioma de "Resumen" y "En corto" (por defecto, español). |
-| `--ci` | Solo en `init`: escribe también `.github/workflows/abmh-ci.yml` (lint, tipos, tests y `verify.sh` con pnpm). Sin ella el plan solo avisa de que existe. |
-| `--packs code-kotlin`, `code-astro-react`, `data`, `design` o `seo` | Elige un stack, el pack de migraciones, el de diseño o el de SEO web que la detección no vio, o completa un proyecto pendiente con `update --packs`. |
-| `--profile universal` o `--profile abm-estricto` | `universal` (por defecto) instala lo imprescindible; `abm-estricto` añade además las plantillas de proyecto de ABMS. |
-| `--docs-dir <carpeta>` | Raíz de los docs (por defecto `00-docs`); las decisiones van en `<carpeta>/decisions/`. También vale en `update`. Si un archivo que se iba a crear ya existe y es tuyo, el plan lo avisa y propone otra ruta. |
+| `--profile universal` o `abm-estricto` | `universal` (por defecto) instala lo imprescindible; `abm-estricto` añade `strict.md` (pnpm, arquitectura limpia, cero comentarios) y las plantillas de proyecto de ABMS. |
+| `--packs code-kotlin`, `code-astro-react`, `data`, `design` o `seo` | Añade un pack que la detección no vio. Sin stack detectado queda «pendiente» y se completa con `update --packs <id>`. |
+| `--lang es` o `en` | Idioma de «Resumen» y «En corto» (por defecto, español). |
+| `--docs-dir <carpeta>` | Raíz de los docs (por defecto `00-docs`). También en `update`. |
+| `--ci` | Escribe también `.github/workflows/abmh-ci.yml`. |
 | `--no-hooks` | No instala el git hook. |
-| `--yes` | Solo en `init`: no hace las preguntas aunque estés en una terminal. |
-| `--root <carpeta>` | Instala en otra carpeta; úsalo si no estás en la raíz del repo. |
+| `--yes` | No pregunta aunque haya terminal. |
+| `--root <carpeta>` | Instala en otra carpeta. |
 | `--accept-plan <id>` | Aplica el plan con ese id. |
 
-Repetir `init` en un proyecto ya instalado no cambia nada.
+### Comprobar la instalación
 
-En una terminal, `init` pregunta lo que no puede detectar (perfil, asistentes, pack de SEO, el archivo de CI y, si ya existe `00-docs`, otra carpeta para los docs) y solo para lo que no diste como opción; después enseña el plan como siempre. Sin terminal (un script, un CI) o con `--yes` no pregunta nunca.
+`node ~/abm-harness/bin/abmh.mjs doctor` no cambia nada. Da una línea por comprobación (`OK`, `FAIL` o `NOT RUN`) y, en cada `FAIL`, cómo arreglarlo: manifiesto y versión (D1), archivos y enlaces sin tocar (D2), git hook (D3), packs (D4), docs (D5) y los peajes de seguridad y despliegue (SEC, DEP). Salida: 0 todo OK · 1 algún FAIL · 2 solo NOT RUN.
 
-## Actualizar y quitar
+### Actualizar
 
 ```sh
-node ~/abm-harness/bin/abmh.mjs update     # muestra un plan nuevo; acéptalo igual que init
-node ~/abm-harness/bin/abmh.mjs remove     # muestra qué quitaría; acéptalo con su id
+cd ~/abm-harness && git pull    # trae el arnés nuevo
+node ~/abm-harness/bin/abmh.mjs update                     # en el proyecto: plan nuevo, se acepta igual que init
 ```
 
-- `update` no pisa los archivos que hayas editado a mano: los salta y los lista.
-- Una instalación antigua que usaba `docs/decisions/` se migra con `update`: crea la carpeta nueva, borra de la vieja solo lo que instaló el instalador y no has tocado, y lista lo que se queda donde estaba. Nunca mueve archivos tuyos.
-- `remove` borra solo lo que el manifiesto dice que instaló y que sigue igual. Lo que editaste se queda y se lista. Si `AGENTS.md` lo creó el instalador y solo contiene el bloque, se borra; si no, solo se quita el bloque.
-- Si una instalación se corta a medias, `init` te dice el id con el que reanudarla, y `remove` también funciona.
+`update` no pisa lo que hayas editado a mano: lo salta y lo lista.
 
-## Migrar `shared-domain/` a `00-docs/`
+### Desinstalar
 
-Para un proyecto que ya tiene `shared-domain/`:
+```sh
+node ~/abm-harness/bin/abmh.mjs remove                      # enseña qué quitaría
+node ~/abm-harness/bin/abmh.mjs remove --accept-plan <id>   # lo quita
+```
+
+- Borra solo lo que el manifiesto dice que instaló y sigue igual. Lo que editaste se queda y se lista.
+- Del `AGENTS.md` quita solo el bloque; si lo creó el instalador y solo tenía el bloque, borra el archivo. Igual con los hooks de `.claude/settings.json`.
+- Si una instalación se cortó a medias, `remove` también funciona. Si algo falla, no borres a mano: usa `remove`.
+
+### Migrar `shared-domain/` a `00-docs/`
 
 ```sh
 node ~/abm-harness/bin/abmh.mjs migrate
 ```
 
-Muestra un plan (qué se renombra, qué archivos cambian de texto y cuántas veces) y no escribe nada. Aceptarlo con `--accept-plan <id>` hace, en este orden:
+Enseña un plan y no escribe nada. Al aceptarlo con `--accept-plan <id>` guarda una copia `.tar.gz` en `<carpeta padre>/_backups/` (otra carpeta con `--backup-dir`; es lo único que se escribe fuera del proyecto), renombra la carpeta y cambia las rutas en los textos. No borra nada. `migrate --restore <copia.tar.gz>` lo deshace.
 
-1. Guarda una copia `.tar.gz` y un `.json` en `<carpeta padre del proyecto>/_backups/` (otra carpeta con `--backup-dir`; nunca dentro del proyecto). Es lo único que se escribe fuera del proyecto.
-2. Renombra `shared-domain/` a `00-docs/`.
-3. Cambia el texto `shared-domain/` por `00-docs/` en archivos `.md .json .yaml .yml .sh .ts .js`. Se salta `node_modules`, `.git`, `.abmh`, `.env*`, enlaces simbólicos, binarios y archivos de más de 1 MB. No borra nada.
-
-Para volver atrás: `migrate --restore <copia.tar.gz>` muestra un plan; al aceptarlo aparta la `00-docs/` actual como `00-docs.restored-<fecha>/` (no la borra) y recupera la copia. Si `00-docs/` ya existe con contenido o `shared-domain/` no existe, se niega sin escribir. Dentro de un repo grande, pasa `--root <carpeta>`.
-
-## Comprobar la instalación (`doctor`)
-
-`abmh doctor` no cambia el proyecto (solo usa ficheros temporales fuera de él y los borra). Imprime una línea por comprobación (`OK`, `FAIL` o `NOT RUN`) y, en cada `FAIL`, cómo arreglarlo. Una comprobación que no pudo ejecutarse nunca sale como OK.
-
-| Id | Qué mira |
-|---|---|
-| D1 | manifiesto válido y versión del arnés al día |
-| D2 | archivos del arnés, enlaces y bloque de `AGENTS.md` sin tocar o perdidos (`harness.yaml` y tus docs se pueden editar) |
-| D3 | git hook instalado en este clon; con husky u otro gestor de hooks sale NOT RUN y el único freno es el CI |
-| D4 | packs de `harness.yaml` iguales a los instalados; sin stack detectado sale NOT RUN |
-| D5 | `LEEME`, `STATUS`, `MEMORY`, `GAPS` y `decisions/` existen |
-| SEC, DEP | resultado de `check.sh seguridad` y `check.sh despliegue` (`RELEASE.md` y `RECOVERY.md` sin rellenar salen FAIL) |
-
-Salida de `doctor`: 0 todo OK · 1 algún FAIL · 2 solo NOT RUN.
-
-## Códigos de salida
+### Códigos de salida
 
 0 bien · 2 uso incorrecto · 3 el plan cambió · 4 rechazado por seguridad o conflicto · 5 falló al aplicar.
 
 ## Skills
 
-El núcleo son ocho. Cinco viajan con el arnés y se instalan como `spec`: `spec`, `abms-spec-review`, `grill`, `wizard` y `diagnose`. Tres son de Claude Code y solo se nombran, nunca se copian: `code-review`, `simplify` y `security-review`.
+El núcleo son ocho. Cinco viajan con el arnés: `spec`, `abms-spec-review`, `grill`, `wizard` y `diagnose`. Tres son de Claude Code y solo se nombran: `code-review`, `simplify` y `security-review`.
 
-- Regla de oro: una skill entra solo si sustituye a otra o arregla un fallo medido. Ampliar el núcleo lo decide una persona y edita `tests/skills.test.mjs`.
-- `grill` y `wizard` llevan la marca para que Claude Code nunca los invoque por su cuenta, y su texto dice que solo se usan si se piden por nombre; `diagnose` sí puede invocarse. `grill` acaba ofreciendo términos de glosario y decisiones, y escribe solo lo que la persona acepta.
-- Packs, nombrados y no instalados: web (`impeccable`, `landing`, `design:accessibility-review`, `design:design-system`) y deploy (`wrangler`, `workers-best-practices`, `web-perf`, `engineering:deploy-checklist`).
-- Las skills de terceros solo se absorben como ideas, con fuente y licencia en la cabecera.
+- Una skill entra solo si sustituye a otra o arregla un fallo medido. Ampliar el núcleo lo decide una persona y edita `tests/skills.test.mjs`.
+- `grill` y `wizard` solo se usan si se piden por nombre; `diagnose` puede invocarse sola. `abms-spec-review` (cuatro revisores con contexto limpio) solo a petición o para un SPEC de riesgo alto.
+- Packs nombrados y no instalados: web (`impeccable`, `landing`, `design:accessibility-review`, `design:design-system`) y deploy (`wrangler`, `workers-best-practices`, `web-perf`, `engineering:deploy-checklist`).
 
 ## Límites conocidos
 
-- Algunas plantillas y la skill `spec` conservan ejemplos y rutas pensados para el sistema ABMS (por ejemplo `shared-domain/`). Sirven como guía, pero en un proyecto ajeno puede que no apliquen tal cual.
-- La skill `abms-spec-review` y los agentes revisores solo se enlazan para Claude Code, porque necesitan subagentes de Claude.
-- Si algo falla, no borres a mano: ejecuta `remove`.
-- Con husky u otro gestor de hooks, `init` no instala el git hook (no pisa el tuyo): el escaneo de secretos corre solo en el CI. `doctor` lo dice.
-- Si el proyecto ignora `.claude/skills/` o `.agents/skills/` en su `.gitignore`, los enlaces de skills existen en tu copia pero no se comparten por git.
-- `RELEASE.md` y `RECOVERY.md` se instalan sin rellenar: las reglas de despliegue fallan hasta que los completes.
+- El hook de checks al editar está en `.abmh/checks/edit-check.sh`, pero el instalador no lo conecta: se añade a mano en los ajustes de Claude Code (PostToolUse).
+- Algunas plantillas y la skill `spec` conservan ejemplos pensados para ABMS; en un proyecto ajeno pueden no aplicar tal cual.
+- `abms-spec-review`, los revisores y los hooks del revisor solo van con Claude Code.
+- Con husky u otro gestor de hooks, `init` no instala el git hook: el escaneo de secretos corre solo en el CI. `doctor` lo dice.
+- Si el proyecto ignora `.claude/skills/` o `.agents/skills/` en su `.gitignore`, los enlaces existen en tu copia pero no se comparten.
+- `RELEASE.md` y `RECOVERY.md` se instalan sin rellenar: el peaje de despliegue falla hasta que los completes.
 - Windows y monorepos no se han probado.
 
 ## Desarrollo
 
-`harness/` es la fuente del arnés. `sh scripts/verify.sh` comprueba todo: reglas del repo, tests y, si el repo vive dentro de un árbol de trabajo que lo consume, que `node scripts/sync.mjs --check` coincida; si no hay tal árbol, esa comprobación sale NOT RUN (no cuenta como OK) y el resto sigue.
+`harness/` es la fuente del arnés; las copias de los proyectos se generan y no se editan a mano. `sh scripts/verify.sh` comprueba reglas del repo y tests y, si el repo vive dentro del árbol que lo consume, que `node scripts/sync.mjs --check` coincida (si no, sale NOT RUN). Reglas para agentes que trabajen en este repo: `AGENTS.md`.
 
-## Licencia
+## Licencia y fuentes
 
-MIT, ver `LICENSE`. Las ideas tomadas de terceros, con su fuente y licencia, están en `NOTICES.md`.
+MIT, ver `LICENSE`. Las ideas tomadas de terceros (repos, vídeos, charlas y artículos), con su fuente y licencia, están en `NOTICES.md`.
