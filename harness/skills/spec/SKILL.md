@@ -18,10 +18,10 @@ Chat in Spanish. Files in English, except the "{{SUMMARY}}" block, which is Span
 
 ## 2. Measure the risk
 
-Decide the depth before the first question and say it in one line: `Riesgo: alto | normal — <reason>`.
+Decide the depth before the first question and say it in one line: `Riesgo: alto | medio | bajo — <reason>`. The same value goes in the summary's `Riesgo:` line.
 
-- **Alto:** an always-SPEC item (`{{CORE}}AGENT_BASELINE.md` §7): database schema or migrations, auth or RLS, payments, fiscal rules, contracts between modules, data deletion, cloud or infrastructure.
-- **Normal:** everything else that came to the SPEC lane (work that spans sessions, or behaviour worth agreeing first).
+- **Alto:** an always-SPEC item (`{{CORE}}AGENT_BASELINE.md` §7): database schema or migrations, auth or RLS, payments or billing, fiscal rules, contracts between modules, data deletion, cloud or infrastructure.
+- **Medio or bajo:** everything else that came to the SPEC lane (work that spans sessions, or behaviour worth agreeing first). Both get the short interview.
 
 ## 3. Interview
 
@@ -45,7 +45,7 @@ Edge cases only when they change behaviour, at either depth.
 
 ## 4. Write
 
-1. Fill `SPEC.template.md` into `specs/SPEC-NNN-{slug}.md` in the docs folder. Fill only the sections the work needs; a normal-risk SPEC usually needs Overview, requirements, Must keep working and Done when. Aim for ≤ 8 KB, never over 16 KB; above that, split by concern.
+1. Fill `SPEC.template.md` into `specs/SPEC-NNN-{slug}.md` in the docs folder. Fill only the sections the work needs; a `medio` or `bajo` SPEC usually needs Overview, requirements, Must keep working and Done when. Aim for ≤ 8 KB, never over 16 KB; above that, split by concern.
 2. Every requirement is testable. Every assumption you made goes in the "{{SUMMARY}}" under "Decisiones que tomó el agente" or in Open questions. Never hide one.
 3. What the project does not know and nobody answered goes to `GAPS.md`, not into the SPEC as an assumption.
 4. Large work or many tasks: propose a TASKS list (`{{CORE}}templates/TASK.template.md`) as {{OWNER}}'s progress tracker, one status per T. Otherwise none.

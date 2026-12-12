@@ -120,7 +120,7 @@ A mandatory check that fails blocks "done". A check that was not run is listed a
 
 ### Rollback and post-deploy check
 
-How to undo this change if it fails after it is live, and how to see that it is failing. Fill every row; write "n/a" with a reason, never leave blank.
+How to undo this change if it fails after it is live, and how to see that it is failing. Required for risk `alto`: fill every row, "n/a" only with a reason. For lower risk, one line or the section removed.
 
 |Item|Answer|
 |---|---|

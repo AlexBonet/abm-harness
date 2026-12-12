@@ -194,7 +194,7 @@ El núcleo son ocho. Cinco viajan con el arnés: `spec`, `abms-spec-review`, `gr
 ## Límites conocidos
 
 - El hook de checks al editar está en `.abmh/checks/edit-check.sh`, pero el instalador no lo conecta: se añade a mano en los ajustes de Claude Code (PostToolUse).
-- Algunas plantillas y la skill `spec` conservan ejemplos pensados para ABMS; en un proyecto ajeno pueden no aplicar tal cual.
+- Algunas plantillas (sobre todo las del perfil `abm-estricto`) conservan ejemplos pensados para ABMS; en un proyecto ajeno pueden no aplicar tal cual.
 - `abms-spec-review`, los revisores y los hooks del revisor solo van con Claude Code.
 - Con husky u otro gestor de hooks, `init` no instala el git hook: el escaneo de secretos corre solo en el CI. `doctor` lo dice.
 - Si el proyecto ignora `.claude/skills/` o `.agents/skills/` en su `.gitignore`, los enlaces existen en tu copia pero no se comparten.

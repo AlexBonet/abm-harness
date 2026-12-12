@@ -194,7 +194,7 @@ The core is eight. Five ship with the harness: `spec`, `abms-spec-review`, `gril
 ## Known limits
 
 - The checks-on-edit hook ships in `.abmh/checks/edit-check.sh`, but the installer does not wire it: add it by hand in Claude Code's settings (PostToolUse).
-- Some templates and the `spec` skill keep examples written for ABMS; in another project they may not apply as is.
+- Some templates (mostly the `abm-estricto` ones) keep examples written for ABMS; in another project they may not apply as is.
 - `abms-spec-review`, the reviewers and the reviewer hooks only run on Claude Code.
 - With husky or another hook manager, `init` does not install the git hook: the secret scan runs only in CI. `doctor` says so.
 - If the project ignores `.claude/skills/` or `.agents/skills/` in `.gitignore`, the links exist in your copy but are not shared.
