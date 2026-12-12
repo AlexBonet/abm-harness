@@ -9,14 +9,12 @@ English: [README.en.md](README.en.md)
 Necesitas Node 20 o superior, git y pnpm. En la raíz de tu proyecto (detalle en [Instalar y desinstalar](#instalar-y-desinstalar)):
 
 ```sh
-pnpm dlx github:AlexBonet/abm-harness#v0.1.0 init                      # enseña el plan; no escribe nada
-pnpm dlx github:AlexBonet/abm-harness#v0.1.0 init --accept-plan <id>   # instala exactamente ese plan
-pnpm dlx github:AlexBonet/abm-harness#v0.1.0 update                    # plan para actualizar; se acepta igual
-pnpm dlx github:AlexBonet/abm-harness#v0.1.0 doctor                    # comprueba la instalación; no cambia nada
-pnpm dlx github:AlexBonet/abm-harness#v0.1.0 remove                    # plan para quitar lo que instaló
+pnpm dlx github:AlexBonet/abm-harness#v0.3.0 init                      # enseña el plan; no escribe nada
+pnpm dlx github:AlexBonet/abm-harness#v0.3.0 init --accept-plan <id>   # instala exactamente ese plan
+pnpm dlx github:AlexBonet/abm-harness#v0.3.0 update                    # plan para actualizar; se acepta igual
+pnpm dlx github:AlexBonet/abm-harness#v0.3.0 doctor                    # comprueba la instalación; no cambia nada
+pnpm dlx github:AlexBonet/abm-harness#v0.3.0 remove                    # plan para quitar lo que instaló
 ```
-
-⚠️ La versión publicada (v0.1.0) es antigua: no trae el revisor ni sus hooks, la página de evidencias ni `HOW_IT_WORKS.md`. Para el arnés que describe este README, clona el repo como en [Instalar](#instalar).
 
 ## Qué es el arnés
 
