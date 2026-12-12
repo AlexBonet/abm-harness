@@ -1,6 +1,6 @@
 {
   "name": "abm-harness",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "description": "Installs the ABMH harness into any project: plan first, accept by id, everything inside the project.",
   "type": "module",
   "bin": {

@@ -9,14 +9,12 @@ Español: [README.md](README.md)
 You need Node 20 or later, git and pnpm. At the root of your project (detail in [Install and uninstall](#install-and-uninstall)):
 
 ```sh
-pnpm dlx github:AlexBonet/abm-harness#v0.1.0 init                      # shows the plan; writes nothing
-pnpm dlx github:AlexBonet/abm-harness#v0.1.0 init --accept-plan <id>   # installs exactly that plan
-pnpm dlx github:AlexBonet/abm-harness#v0.1.0 update                    # plan to update; accepted the same way
-pnpm dlx github:AlexBonet/abm-harness#v0.1.0 doctor                    # checks the install; changes nothing
-pnpm dlx github:AlexBonet/abm-harness#v0.1.0 remove                    # plan to remove what it installed
+pnpm dlx github:AlexBonet/abm-harness#v0.3.0 init                      # shows the plan; writes nothing
+pnpm dlx github:AlexBonet/abm-harness#v0.3.0 init --accept-plan <id>   # installs exactly that plan
+pnpm dlx github:AlexBonet/abm-harness#v0.3.0 update                    # plan to update; accepted the same way
+pnpm dlx github:AlexBonet/abm-harness#v0.3.0 doctor                    # checks the install; changes nothing
+pnpm dlx github:AlexBonet/abm-harness#v0.3.0 remove                    # plan to remove what it installed
 ```
-
-⚠️ The published release (v0.1.0) is old: it has no reviewer or reviewer hooks, no evidence page and no `HOW_IT_WORKS.md`. For the harness this README describes, clone the repo as in [Install](#install).
 
 ## What the harness is
 
