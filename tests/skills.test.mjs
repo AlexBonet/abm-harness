@@ -4,9 +4,9 @@ import path from 'node:path'
 import { test } from 'node:test'
 import { abmh, exists, install, makeRepo, read, removeAll, snapshot } from './helpers.mjs'
 
-const NEW = ['grill', 'wizard', 'diagnose']
+const NEW = ['grill', 'wizard', 'diagnose', 'security-audit']
 
-test('the three skills install, link for every assistant and stay put on a second run', () => {
+test('the new skills install, link for every assistant and stay put on a second run', () => {
   const dir = makeRepo()
   assert.equal(install(dir).code, 0)
   for (const name of NEW) {

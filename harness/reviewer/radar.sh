@@ -23,22 +23,19 @@ added=$(
     /^\+\+\+ / { file = substr($0, 5); sub(/^b\//, "", file); next }
     /^\+/ { print file "\t" substr($0, 2) }'
   untracked | while IFS= read -r file; do
-    [ -f "$PROJECT/$file" ] && LC_ALL=C grep -I -s -- '' "$PROJECT/$file" | sed "s|^|$file	|"
+    [ -f "$PROJECT/$file" ] && LC_ALL=C grep -I -s -- '' "$PROJECT/$file" | RADAR_FILE=$file awk '{ print ENVIRON["RADAR_FILE"] "\t" $0 }'
   done
 )
-added=$(printf '%s\n' "$added" | while IFS= read -r row; do
-  file=${row%%	*}
-  [ -n "$file" ] && ! skipped "$file" && printf '%s\n' "$row"
-done)
+added=$(printf '%s\n' "$added" | awk -F '\t' '$1 != "" && $1 !~ /\.mdx?$/ && $1 !~ /radar-signals\.txt$/')
 
 while IFS='|' read -r name kind pattern; do
   [ -n "$name" ] || continue
   hit=""
   case $kind in
     path) hit=$(printf '%s\n' "$files" | grep -iE -m 1 -- "$pattern") ;;
-    line) hit=$(printf '%s\n' "$added" | cut -f2- | grep -iE -q -- "$pattern" && printf '%s\n' "$added" | while IFS= read -r row; do
-        printf '%s\n' "${row#*	}" | grep -iE -q -- "$pattern" && { printf '%s\n' "${row%%	*}"; break; }
-      done) ;;
+    line) hit=$(printf '%s\n' "$added" | RADAR_PATTERN=$pattern awk '
+        BEGIN { p = tolower(ENVIRON["RADAR_PATTERN"]) }
+        { tab = index($0, "\t"); if (tab && tolower(substr($0, tab + 1)) ~ p) { print substr($0, 1, tab - 1); exit } }') ;;
   esac
   [ -n "$hit" ] && printf '%s (%s)\n' "$name" "$hit"
 done < "$SIGNALS"

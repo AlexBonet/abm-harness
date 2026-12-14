@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { spawnSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import { test } from 'node:test'
@@ -49,6 +49,36 @@ test('personal data, tenant ids and a new dependency hit', () => {
   assert.match(out, /personal-data/)
   assert.match(out, /tenant-or-role/)
   assert.match(out, /dependencies \(package\.json\)/)
+})
+
+test('a request built from a template, SQL by concatenation or Kotlin interpolation, and a camelCase NIF hit', () => {
+  const p = project()
+  put(p, 'src/send.ts', 'await fetch(`${base}/hook`)\n')
+  put(p, 'src/repo.ts', 'db.query("select * from t where id = " + id)\n')
+  put(p, 'src/Repo.kt', 'val q = "select * from t where id = $id"\n')
+  put(p, 'src/Client.kt', 'val clientNif: String\n')
+  const out = radar(p).stdout
+  assert.match(out, /outbound-request \(src\/send\.ts\)/)
+  assert.match(out, /sql-from-input/)
+  assert.match(out, /personal-data \(src\/Client\.kt\)/)
+})
+
+test('urls files are not database changes and removed lines do not count', () => {
+  const p = project()
+  put(p, 'src/urls.ts', 'export const home = "/"\n')
+  assert.doesNotMatch(radar(p).stdout, /database/)
+  const q = project()
+  put(q, 'a.txt', 'one\nel.innerHTML = x\n')
+  execFileSync('git', ['-C', q.dir, '-c', 'user.email=t@t', '-c', 'user.name=t', 'commit', '-qam', 'sink'])
+  put(q, 'a.txt', 'one\n')
+  assert.equal(radar(q).stdout, '')
+})
+
+test('an untracked file name with sed metacharacters is read as data', () => {
+  const p = project()
+  put(p, 'src/a|b&c w x.ts', 'el.innerHTML = note\n')
+  assert.match(radar(p).stdout, /html-sink \(src\/a\|b&c w x\.ts\)/)
+  assert.ok(!fs.existsSync(path.join(p.dir, 'x.ts')))
 })
 
 test('review.sh adds the lens and tier alto only on a hit, and tells the coder', () => {
