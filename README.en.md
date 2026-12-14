@@ -56,7 +56,7 @@ Trust goes in this order: first the code itself (architecture, types, lint, test
 - **Baseline** (`.abmh/core/AGENT_BASELINE.md`): the universal rules. A rule changes in one place: here for every project, or in the project's `AGENTS.md` for that one.
 - **Lanes** (`.abmh/lanes/`) and **gates** (`.abmh/gates/`: Prueba, Revisión, Diseño, SEO, Seguridad, Despliegue). Lanes say which path a request takes; gates, what it must pass before it counts as done.
 - **Rule packs** (`.abmh/packs/` and `.abmh/checks/`): each rule has an id (COD, COM, SEC, MIG, DEP, DSN, SEO) and a script that proves it. `sh .abmh/checks/check.sh prueba` (or `seguridad`, `despliegue`, `diseño`, `seo`) prints PASS, FAIL or NOT RUN per rule. What could not run is NOT RUN and never counts as done.
-- **Reviewer** (`.abmh/reviewer/`): `review.sh` launches the review; a stop hook refuses, once, to close the turn while the session's diff has no verdict.
+- **Reviewer** (`.abmh/reviewer/`): `review.sh` launches the review. First the radar (`radar.sh`) reads the diff: when it touches something sensitive (login, permissions, uploads, SQL from user data, unescaped HTML, personal data, secrets, dependencies, cloud, payments), the reviewer adds a security pass with the questions in `core/protocols/SECURITY-LENS.md` and reviews at tier alto; when it touches nothing, it costs nothing. A stop hook refuses, once, to close the turn while the session's diff has no verdict.
 - **Evidence page** (`.abmh/evidence/`, off by default): screenshots the requested screens before (base branch) and after (your working tree) and builds a local HTML page with both side by side. A cheap model only describes what it sees; you approve by looking.
 - **Git hook** `pre-push`: blocks a push that carries secrets or `.claude/` files, and an agent pushing to `main` or `master`.
 - **Agent cards** (`.abmh/agents/`): Coder, Reviewer, Architect, Designer, Diagnostician and Release operator. They are hats of the same agent; only the reviewer has its own session.
@@ -183,10 +183,11 @@ It shows a plan and writes nothing. Accepting it with `--accept-plan <id>` saves
 
 ## Skills
 
-The core is nine. Six ship with the harness: `spec`, `abms-spec-review`, `grill`, `wizard`, `diagnose` and `humanizador`. Three belong to Claude Code and are only named: `code-review`, `simplify` and `security-review`.
+The core is ten. Seven ship with the harness: `spec`, `abms-spec-review`, `grill`, `wizard`, `diagnose`, `humanizador` and `security-audit`. Three belong to Claude Code and are only named: `code-review`, `simplify` and `security-review`.
 
 - A skill enters only if it replaces another or fixes a measured failure. Growing the core is a human decision and edits `tests/skills.test.mjs`.
 - `grill` and `wizard` run only when asked for by name; `diagnose` may run on its own. `abms-spec-review` (four clean-context reviewers) only on request or for a high-risk SPEC. `humanizador` rewrites Spanish text for people (web, social, messages, READMEs) so it does not read as AI; if the docs folder has a `VOICE.md`, it follows that voice.
+- `security-audit` is the deep security audit, on request only: threat model, at least two independent passes, every finding proven against the local stack (never production), a clean verifier that tries to refute it, and fixes with tests. Ideas from Cloudflare's `security-audit` skill and Google's Mantis (see `NOTICES.md`). Day-to-day work is covered by the reviewer's radar.
 - Named, not installed packs: web (`impeccable`, `landing`, `design:accessibility-review`, `design:design-system`) and deploy (`wrangler`, `workers-best-practices`, `web-perf`, `engineering:deploy-checklist`).
 
 ## Known limits

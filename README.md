@@ -56,7 +56,7 @@ La confianza se pone en este orden: primero el propio código (arquitectura, tip
 - **Baseline** (`.abmh/core/AGENT_BASELINE.md`): las reglas universales. Una regla se cambia en un solo sitio: aquí para todos los proyectos o en el `AGENTS.md` del proyecto para ese.
 - **Carriles** (`.abmh/lanes/`) y **peajes** (`.abmh/gates/`: Prueba, Revisión, Diseño, SEO, Seguridad, Despliegue). Los carriles dicen qué camino sigue la petición; los peajes, por dónde tiene que pasar antes de darse por hecha.
 - **Packs de reglas** (`.abmh/packs/` y `.abmh/checks/`): cada regla tiene un id (COD, COM, SEC, MIG, DEP, DSN, SEO) y un script que la prueba. `sh .abmh/checks/check.sh prueba` (o `seguridad`, `despliegue`, `diseño`, `seo`) da PASS, FAIL o NOT RUN por regla. Lo que no se pudo ejecutar sale como NOT RUN y nunca cuenta como hecho.
-- **Revisor** (`.abmh/reviewer/`): `review.sh` lanza la revisión; un hook de cierre no deja terminar el turno, una vez, mientras el diff de la sesión no tenga veredicto.
+- **Revisor** (`.abmh/reviewer/`): `review.sh` lanza la revisión. Antes, el radar (`radar.sh`) mira el diff: si toca algo delicado (entrar, permisos, subidas, SQL con datos del usuario, HTML sin escapar, datos personales, secretos, dependencias, nube, pagos), el revisor añade una pasada de seguridad con las preguntas de `core/protocols/SECURITY-LENS.md` y revisa a nivel alto; si no toca nada, no cuesta nada. Un hook de cierre no deja terminar el turno, una vez, mientras el diff de la sesión no tenga veredicto.
 - **Página de evidencias** (`.abmh/evidence/`, apagada por defecto): hace capturas antes (rama base) y después (tu copia de trabajo) de las pantallas pedidas y monta un HTML local con las dos al lado. Un modelo barato solo describe lo que se ve; quien aprueba eres tú mirando.
 - **Git hook** `pre-push`: bloquea un push con secretos o con archivos de `.claude/`, y que un agente empuje a `main` o `master`.
 - **Fichas de agente** (`.abmh/agents/`): Coder, Revisor, Arquitecto, Diseñador, Diagnosticador y Operador de release. Son sombreros del mismo agente; solo el revisor tiene sesión propia.
@@ -183,10 +183,11 @@ Enseña un plan y no escribe nada. Al aceptarlo con `--accept-plan <id>` guarda 
 
 ## Skills
 
-El núcleo son nueve. Seis viajan con el arnés: `spec`, `abms-spec-review`, `grill`, `wizard`, `diagnose` y `humanizador`. Tres son de Claude Code y solo se nombran: `code-review`, `simplify` y `security-review`.
+El núcleo son diez. Siete viajan con el arnés: `spec`, `abms-spec-review`, `grill`, `wizard`, `diagnose`, `humanizador` y `security-audit`. Tres son de Claude Code y solo se nombran: `code-review`, `simplify` y `security-review`.
 
 - Una skill entra solo si sustituye a otra o arregla un fallo medido. Ampliar el núcleo lo decide una persona y edita `tests/skills.test.mjs`.
 - `grill` y `wizard` solo se usan si se piden por nombre; `diagnose` puede invocarse sola. `abms-spec-review` (cuatro revisores con contexto limpio) solo a petición o para un SPEC de riesgo alto. `humanizador` reescribe textos en español para personas (web, redes, mensajes, README) para que no suenen a IA; si la carpeta de docs tiene `VOICE.md`, sigue esa voz.
+- `security-audit` es la auditoría de seguridad a fondo, solo a petición: mapa de amenazas, al menos dos pasadas independientes, cada hallazgo demostrado contra el entorno local (nunca producción), un verificador limpio que intenta tumbarlo y arreglos con test. Toma ideas de la skill `security-audit` de Cloudflare y de Mantis de Google (ver `NOTICES.md`). Lo diario lo cubre el radar del revisor.
 - Packs nombrados y no instalados: web (`impeccable`, `landing`, `design:accessibility-review`, `design:design-system`) y deploy (`wrangler`, `workers-best-practices`, `web-perf`, `engineering:deploy-checklist`).
 
 ## Límites conocidos

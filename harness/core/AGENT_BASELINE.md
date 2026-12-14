@@ -85,6 +85,8 @@ Reached by pointer, loaded only when the branch applies:
 - A domain term appears that is not in the project's `shared-domain/GLOSSARY.md` → add it there first, then use it.
 - The scope of a request or a SPEC is unclear → `{{CORE}}protocols/GRILL.md`.
 - A step only the human can do (cloud console, DNS, credentials) → `{{CORE}}protocols/WIZARD.md`.
+- A task will touch a security signal (login, permissions, uploads, SQL from input, raw HTML, outbound requests, personal data, secrets, dependencies, cloud, payments) → `{{CORE}}protocols/SECURITY-LENS.md` from the start; tier `alto`. The radar in `review.sh` checks the same on the diff.
+- {{OWNER}} asks for a security audit → the `security-audit` skill (`{{CORE}}protocols/SECURITY-AUDIT.md`).
 - How lanes, gates, rules, roles and the evidence page fit together → `{{CORE}}HOW_IT_WORKS.md`.
 
 ## 7. Lanes
@@ -123,8 +125,8 @@ Work inline by default. Delegate only when it pays:
 Never delegate a few reads or edits, and never to check your own work: the Reviewer does that. When delegating, open with one line: `Plan: T1 <what> → yo | abms-coder · T2 … · paralelo: sí | no (<why>)`. Each `abms-coder` gets its T, the acceptance check, the files it may touch and the SPEC section; it returns a short report with its evidence in files, and does not commit or launch the Reviewer. The main session judges each result against its check, sends it back with the reason when it is not done, takes over after two failures, commits each accepted T and runs the Revisión gate once at the end with `--base <commit before the first T>`.
 
 - **Reviewer:** always, once per whole task (Revisión gate).
-- **Model:** subagents run on Sonnet (Haiku for the light read-only lenses); Opus stays in the main session. Prefer a typed agent over a fork, which inherits Opus.
+- **Model:** subagents run on Sonnet (Haiku for the light read-only lenses); Opus stays in the main session. Prefer a typed agent over a fork, which inherits Opus. Exception: the passes and verifiers of a `security-audit` run on the session's strongest model.
 
-**Version:** ABMH v2.2 (2026-12-11: pruning after "Unhobbling agent harnesses": no mid-build review, no re-anchor cadence, five lanes, delegation only when it pays, effort and time — SPEC-ABMS-022; 2026-12-09: trust order in §1 and pointer to `HOW_IT_WORKS.md` in §6; 2026-11-24: checks named by id — SPEC-ABMS-018; 2026-11-11: lanes, gates and agent cards in `{{ABMH}}` — SPEC-ABMS-010). Previous: v2.1
+**Version:** ABMH v2.3 (2026-12-14: security lens and radar in §6, `security-audit` skill — SPEC-ABMS-023; 2026-12-11: pruning after "Unhobbling agent harnesses": no mid-build review, no re-anchor cadence, five lanes, delegation only when it pays, effort and time — SPEC-ABMS-022; 2026-12-09: trust order in §1 and pointer to `HOW_IT_WORKS.md` in §6; 2026-11-24: checks named by id — SPEC-ABMS-018; 2026-11-11: lanes, gates and agent cards in `{{ABMH}}` — SPEC-ABMS-010). Previous: v2.2
 **Loaded by:** every project's `AGENTS.md`.
 **Do not duplicate:** project-specific `AGENT_*.md` files do NOT repeat these rules.
