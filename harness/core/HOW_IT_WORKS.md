@@ -54,7 +54,7 @@ Always SPEC, from any lane: database schema or migrations, auth and row-level ru
 | Revisión | Did someone with fresh context approve this exact diff? | every lane that leaves a change, docs included |
 | Diseño | Is the screen legible, consistent and finished? | interface work |
 | SEO | Can search engines find and read it? | public websites with the web pack |
-| Seguridad | Are secrets, permissions and personal data safe? | when the change touches them |
+| Seguridad | Are secrets, permissions and personal data safe? | when the change touches them; the radar spots it from the diff |
 | Despliegue | Is the release ready, approved and reversible? | Deploy lane |
 
 Each gate lists its rule ids and is run with `sh {{ABMH}}checks/check.sh <gate>`. A FAIL blocks. A check that did not run is reported as NOT RUN and is never ticked. Detail: `{{ABMH}}gates/`.
@@ -63,6 +63,7 @@ Each gate lists its rule ids and is run with `sh {{ABMH}}checks/check.sh <gate>`
 
 - **Rule packs** (`{{ABMH}}packs/`): each rule has an id (COD, COM, SEC, MIG, DEP, DSN, SEO) and one script in `{{ABMH}}checks/` that proves it.
 - **Checks on edit:** a hook runs the fast code rules (pure domain, 300 lines, no comments, no `any`, no hardcoded interface text) on the file just edited and says how to fix a break. Mode per project with `edit_checks:` (`warn`, `block`, `off`); `sh {{ABMH}}checks/edit-stats.sh <project>` shows what it caught.
+- **Security radar:** before each review, `{{ABMH}}reviewer/radar.sh` reads the diff for security signals (patterns in `radar-signals.txt`). A hit adds the questions of `{{CORE}}protocols/SECURITY-LENS.md` to the Reviewer at tier `alto` and prints `Radar:` to the Coder; no hit costs nothing. Docs-only changes never trigger it. A deep audit on request is the `security-audit` skill.
 - **Review guard:** a stop hook refuses to close a turn once while the session's diff has no Reviewer verdict.
 - **Git hook:** `pre-push` blocks a push that carries a secret or `.claude/` files, and stops agents from pushing to `main` or `master`.
 

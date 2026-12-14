@@ -4,9 +4,9 @@ import path from 'node:path'
 import { test } from 'node:test'
 import { abmh, exists, install, makeRepo, read, removeAll, snapshot } from './helpers.mjs'
 
-const NEW = ['grill', 'wizard', 'diagnose']
+const NEW = ['grill', 'wizard', 'diagnose', 'security-audit']
 
-test('the three skills install, link for every assistant and stay put on a second run', () => {
+test('the new skills install, link for every assistant and stay put on a second run', () => {
   const dir = makeRepo()
   assert.equal(install(dir).code, 0)
   for (const name of NEW) {
@@ -110,18 +110,18 @@ test('the Bug lane and the Diagnostician card name the diagnose skill and its pr
   }
 })
 
-test('harness/skills holds exactly the six skills that travel', () => {
+test('harness/skills holds exactly the seven skills that travel', () => {
   const dirs = fs.readdirSync(new URL('../harness/skills', import.meta.url), { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort()
-  assert.deepEqual(dirs, ['abms-spec-review', 'diagnose', 'grill', 'humanizador', 'spec', 'wizard'])
+  assert.deepEqual(dirs, ['abms-spec-review', 'diagnose', 'grill', 'humanizador', 'security-audit', 'spec', 'wizard'])
 })
 
 for (const file of ['README.md', 'README.en.md']) {
-  test(`${file}: the Skills section lists the core of nine, the rule and the packs`, () => {
+  test(`${file}: the Skills section lists the core of ten, the rule and the packs`, () => {
     const text = fs.readFileSync(new URL(`../${file}`, import.meta.url), 'utf8')
     const start = text.indexOf('\n## Skills')
     assert.ok(start > 0, 'no Skills section')
     const section = text.slice(start + 1).split('\n## ')[0]
-    for (const name of ['spec', 'abms-spec-review', 'grill', 'wizard', 'diagnose', 'humanizador', 'code-review', 'simplify', 'security-review']) {
+    for (const name of ['spec', 'abms-spec-review', 'grill', 'wizard', 'diagnose', 'humanizador', 'security-audit', 'code-review', 'simplify', 'security-review']) {
       assert.ok(section.includes(`\`${name}\``), `${file} misses ${name}`)
     }
     for (const pack of ['impeccable', 'landing', 'accessibility-review', 'design-system', 'wrangler', 'workers-best-practices', 'web-perf', 'deploy-checklist']) {

@@ -31,4 +31,5 @@
 ## Worn when
 
 - At the end of every whole task that leaves a change, in any lane, docs included (`{{ABMH}}gates/review.md`), and the Seguridad gate at tier `alto`.
+- With the security lens (`{{CORE}}protocols/SECURITY-LENS.md`) whenever `review.sh` reports a radar signal: each question answered with `file:line` or n/a.
 - Model: Claude Sonnet for any size.

@@ -90,6 +90,15 @@ fp=$(fingerprint)
 before=$(changed_files | counted)
 baseline="$ABMH_DIR/core/AGENT_BASELINE.md"
 [ -f "$baseline" ] || baseline="$ABMH_DIR/AGENT_BASELINE.md"
+lens="$ABMH_DIR/core/protocols/SECURITY-LENS.md"
+[ -f "$lens" ] || lens="$ABMH_DIR/protocols/SECURITY-LENS.md"
+radar=$(sh "$HERE/radar.sh" | paste -sd ';' - | sed 's/;/; /g')
+security_text=""
+if [ -n "$radar" ]; then
+  echo "Radar: $radar"
+  notes="$notes Radar: $radar."
+  security_text="Security radar: this change touches $radar. Read $lens and answer each of its questions for this diff. Review at tier alto. A security hole you can show from the code is a blocking finding."
+fi
 
 scope="Round 1: a full review. REJECT only for a blocking issue: a broken project rule, a requirement missing or done wrong, a bug, a security hole, data loss, or a coder claim the evidence does not support. List minor issues (naming, style, small cleanups) under a 'Notes:' line; notes do not block an APPROVED."
 if [ -n "$claims" ]; then
@@ -114,6 +123,7 @@ $claims_text
 Review every change in this folder since $(base): run 'git diff $(base) -- .', 'git log --oneline $(base)..HEAD' and 'git status --porcelain -- .', and read new untracked files. Read-only: do not edit anything, and do not read secrets (.env files, credentials, keys, auth or token files).
 Before the verdict ask two questions: does something already in the project do this job (a new duplicate is a finding)? What in the diff was not asked for and can go (unrequested scope is a finding)?
 Task size: $size. Review depth: the tier of section 8 that fits the change.
+$security_text
 $scope
 Reply with the first line exactly APPROVED or REJECTED, with nothing else on it. Lines 2 to 5, in this order and exactly: 'Tier: <pasivo|medio|alto>', 'Diff: $fp', 'Reviewer: $family $model', 'Round: $round'. On REJECTED, add a numbered list of findings with file:line evidence. At most 30 lines."
   rm -f "$out"

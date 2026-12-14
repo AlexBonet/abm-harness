@@ -12,11 +12,13 @@
 
 ## Who
 
-- The Reviewer, with a security pass on the diff (`{{ABMH}}agents/reviewer.md`).
+- The Reviewer, with a security pass on the diff (`{{ABMH}}agents/reviewer.md`); the radar decides when, from the diff.
 
 ## Applies when
 
 - Always when auth, payments or RLS are touched, at tier `alto`. In Deploy when secrets are involved.
+- When the radar (`{{ABMH}}reviewer/radar.sh`, run by `review.sh`) finds a security signal in the diff: the Reviewer answers the questions of `{{CORE}}protocols/SECURITY-LENS.md` at tier `alto`. The radar warns and raises the tier; it never blocks on its own.
+- A full audit on request is the `security-audit` skill, not this gate.
 
 ## Evidence
 

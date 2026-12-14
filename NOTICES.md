@@ -79,6 +79,8 @@ These sources shaped how the harness works. Only ideas were taken; every file in
 | Source | Licence | What it shaped |
 | --- | --- | --- |
 | `google/elephant-goldfish-model` (https://github.com/google/elephant-goldfish-model) | Apache-2.0 | `abms-spec-review`: several fresh-context reviewers, one lens each, findings ranked by severity |
+| `cloudflare/security-audit-skill` (https://github.com/cloudflare/security-audit-skill), commit 9d03f14 | MIT | `security-audit` skill, `SECURITY-AUDIT.md`, `references/checklist.md`: where to look per route, Cloudflare Access, Pages and Functions traps, data isolation and lifecycle, absent-controls pass, a fresh verifier per finding. Read in full 2026-12-14; nothing copied, nothing run |
+| `google/mantis` (https://github.com/google/mantis), commit fcb9c41 | Apache-2.0 | `security-audit` skill, `references/judging.md`: threat model first, git-history mining, chains, dedupe by root cause, false-positive rules, severity calibration with the marginal-capability rule, unproven means low, re-attack of each fix with variants. Read in full 2026-12-14; nothing copied, nothing run |
 | `ericrisco/rsc-harness` (https://github.com/ericrisco/rsc-harness), v3.3.0 | see its repository | Lanes sized to the request instead of one full flow for everything; a harness installed inside the repo with a plan first; a versioned harness that updates every project |
 | `gentle-ai` (Alan Buscaglia, Gentleman Programming), v4.2.0 | see its repository | Artifacts, not the chat, as the source of truth: recoverable state in the docs folder, spec-driven phases |
 | `engram`, `AIS-OS`, `hallmark`, `claude-seo` | see each repository | Read while designing v3 (memory as linked markdown, design and SEO rule families); none adopted as is |
