@@ -129,6 +129,18 @@ test('a stop that asks the owner with the question mark or waits for a backgroun
   assert.match(stop({ last_assistant_message: 'Done.' }), /marked \u2753/)
 })
 
+test('a question mark that asks whether to run the review does not let an unreviewed stop through', () => {
+  const p = project()
+  guard(p, 'session-start', { session_id: 's1' })
+  write(p, 's1', 'src/app.js', 'run()\n')
+  const stop = (message) => guard(p, 'stop', { session_id: 's1', last_assistant_message: message }).stdout
+  for (const message of ['\u2753 ¿Lanzo la revisión ahora?', 'Review: NOT RUN. \u2753 Run review.sh?', '\u2753 Should I call the Reviewer?']) {
+    assert.match(stop(message), /"decision":"block"/, message)
+  }
+  assert.match(stop('\u2753 ¿Lanzo la revisión ahora?'), /never has to ask for the review/)
+  assert.equal(stop('\u2753 ¿Qué cuota cobro a los abonados de Llíria?'), '')
+})
+
 test('a Bash command only tracks files inside the folder the session started in', () => {
   const p = project()
   fs.mkdirSync(path.join(p.dir, 'pou'))

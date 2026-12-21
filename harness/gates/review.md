@@ -29,7 +29,7 @@ The Spec axis checks that every requirement of the SPEC, ticket or request is co
 - **Which reviewer:** Claude Sonnet with a fresh context, set by `reviewer:` in `harness.yaml` (`claude`, the default). If it gives no valid verdict, `reviewer_fallback: same` (default) asks it once more.
 - **Which size:** large means tier `alto`, more than one module, or more than ~150 changed lines; anything else is small. Both use Sonnet; a small one uses Haiku only if `reviewer_claude_small` asks for it.
 - **How:** `sh {{ABMH}}reviewer/review.sh --coder claude --size <small|large> --task "<what was asked>" --claims "<what you will tell {{OWNER}} you did: one short line per claim, e.g. tests pass, migration added>"`, the same command after a fix. Work already committed (one commit per T) needs `--base <commit before the first T>`; without it only uncommitted changes are reviewed. The Reviewer checks each claim against the evidence; a claim it cannot back is a finding. The Reviewer often cannot run commands itself, so for a claim about a command you ran (tests, `verify.sh`), save its output to a file outside the repo and name that file in the claim. It picks the model, raises the size past 150 changed lines, counts the rounds itself, records the verdict for the current diff and refuses a third round in a row without `--owner-ok`. Model names can be changed in `harness.yaml` with `reviewer_claude_<size>`.
-- **Guard:** with Claude, a Stop hook in `.claude/settings.json` blocks closing a turn once while the session's diff has no verdict.
+- **Guard:** with Claude, a Stop hook in `.claude/settings.json` blocks closing a turn once while the session's diff has no verdict. A ❓ question to {{OWNER}} lets the turn close, unless it asks about the review itself.
 
 ## Rounds
 

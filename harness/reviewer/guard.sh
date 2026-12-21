@@ -33,7 +33,7 @@ case ${1:-} in
     fp=$(digest "$list")
     [ -f "$state/reviewed" ] && [ -z "$(printf '%s\n' "$list" | grep -Fxv -f "$state/reviewed")" ] && exit 0
     where=$(printf '%s' "$ABMH_DIR" | tr '\n\r\t' '   ' | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g')
-    printf '{"decision":"block","reason":"ABMH Revision gate: this session changed code or config (%s) with no Reviewer verdict. If the task is done, run: sh %s/reviewer/review.sh --coder claude --size small|large --task <what was asked> --claims <what you will tell the owner you did>. APPROVED closes; first REJECTED: fix and run it again; second REJECTED: stop and tell the owner why. If you are mid-task or waiting for the owner or a background task, say so in one line marked %s and stop."}\n' "$fp" "$where" "$ASK_MARK"
+    printf '{"decision":"block","reason":"ABMH Revision gate: this session changed code or config (%s) with no Reviewer verdict. The owner never has to ask for the review: do not ask whether to run it. If the task is done, run: sh %s/reviewer/review.sh --coder claude --size small|large --task <what was asked> --claims <what you will tell the owner you did>. APPROVED closes; first REJECTED: fix and run it again; second REJECTED: stop and tell the owner why. If you are mid-task or waiting for the owner or a background task, say so in one line marked %s and stop."}\n' "$fp" "$where" "$ASK_MARK"
     exit 0
     ;;
 esac
