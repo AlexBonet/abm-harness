@@ -31,7 +31,12 @@ case ${1:-} in
       Bash)
         [ -f "$mark" ] || exit 0
         scope=$(cat "$state/scope-$session" 2> /dev/null)
-        changed_files | hashed | grep -Fxv -f "$mark" | sed 's/ [^ ]*$//' | in_scope "$scope" >> "$state/track-$session"
+        fresh=$(changed_files | hashed | grep -Fxv -f "$mark" | sed 's/ [^ ]*$//')
+        if [ "$scope" = "$ROOT_SCOPE" ]; then
+          printf '%s\n' "$fresh" | named_in "$(json_field "$input" command)"
+        else
+          printf '%s\n' "$fresh" | in_scope "$scope"
+        fi | grep -v '^$' >> "$state/track-$session"
         rm -f "$mark"
         ;;
       Edit|Write|MultiEdit|NotebookEdit)

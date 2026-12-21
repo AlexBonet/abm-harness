@@ -134,7 +134,16 @@ scope_of() {
   [ -n "$dir" ] || return 0
   dir=$(cd "$dir" 2> /dev/null && pwd -P) || return 0
   top=$(cd "$PROJECT" && pwd -P)
-  case $dir in "$top"/*) printf '%s/\n' "${dir#"$top"/}" ;; esac
+  case $dir in
+    "$top") printf '%s\n' "$ROOT_SCOPE" ;;
+    "$top"/*) printf '%s/\n' "${dir#"$top"/}" ;;
+  esac
+}
+
+named_in() {
+  while IFS= read -r file; do
+    printf '%s' "$1" | grep -qF -- "$(basename "$file")" && printf '%s\n' "$file"
+  done
 }
 
 in_scope() {
@@ -142,6 +151,8 @@ in_scope() {
     case $file in "$1"*) printf '%s\n' "$file" ;; esac
   done
 }
+
+ROOT_SCOPE=:root
 
 ASK_MARK=$(printf '\342\235\223')
 
