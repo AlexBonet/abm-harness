@@ -153,7 +153,22 @@ test('a Bash command only tracks files inside the folder the session started in'
   for (const session of ['s1', 's2']) track(p, 'post', { session_id: session, tool_name: 'Bash', tool_use_id: session })
   const tracked = (session) => fs.readFileSync(path.join(p.dir, `.git/abmh-reviews/track-${session}`), 'utf8')
   assert.equal(tracked('s1'), 'pou/mine.js\n')
-  assert.equal(tracked('s2'), 'fallas/other.js\npou/mine.js\n')
+  assert.equal(tracked('s2'), '')
   write(p, 's1', 'fallas/edited.js', 'edited()\n')
   assert.match(tracked('s1'), /fallas\/edited\.js/)
+})
+
+test('at the repo root a Bash command only tracks files it names, so a parallel session does not block it', () => {
+  const p = project()
+  fs.mkdirSync(path.join(p.dir, 'fallas'))
+  guard(p, 'session-start', { session_id: 's1', cwd: p.dir })
+  const command = "sed -i '' 's/a/b/' fallas/mine.js"
+  track(p, 'pre', { session_id: 's1', tool_name: 'Bash', tool_use_id: 'c1', tool_input: { command } })
+  fs.writeFileSync(path.join(p.dir, 'fallas/mine.js'), 'mine()\n')
+  fs.writeFileSync(path.join(p.dir, 'fallas/other-session.js'), 'other()\n')
+  track(p, 'post', { session_id: 's1', tool_name: 'Bash', tool_use_id: 'c1', tool_input: { command } })
+  assert.equal(fs.readFileSync(path.join(p.dir, '.git/abmh-reviews/track-s1'), 'utf8'), 'fallas/mine.js\n')
+  assert.equal(blocks(p, 's1'), true)
+  fs.unlinkSync(path.join(p.dir, 'fallas/mine.js'))
+  assert.equal(blocks(p, 's1'), false)
 })
