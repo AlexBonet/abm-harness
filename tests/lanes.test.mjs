@@ -140,6 +140,7 @@ test('the baseline stays under 8 KB, keeps no history and every pointer in it re
   for (const n of ['3', '4', '8', '9']) assert.match(text, new RegExp(`^## ${n}\\. `, 'm'))
   assert.match(source('core/templates/POST_FLIGHT.template.md'), /NOT RUN/)
   assert.match(source('gates/review.md'), /\| `alto` \|/)
+  assert.match(text, /`pasivo` is a small Reviewer pass, never a skip/)
 })
 
 test('update keeps an edited lane and remove deletes only the unedited harness files', () => {

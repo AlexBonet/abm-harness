@@ -72,7 +72,7 @@ Risk first, then lane. A turn with work opens with `Carril: Cambio | SPEC | Bug 
 
 ## 8. Review depth
 
-Every whole task that leaves a change, docs included, ends with the Revisión gate (`{{ABMH}}gates/review.md`), launched by the Coder; a second REJECTED stops. Tiers: `pasivo` (docs only), `medio` (tests would catch a regression; the SPEC minimum), `alto` (always-SPEC, or no test would catch it).
+Every whole task that leaves a change ends with the Revisión gate (`{{ABMH}}gates/review.md`), launched by the Coder; a second REJECTED stops. Docs-only too: tier `pasivo` is a small Reviewer pass, never a skip. `medio`: tests would catch a regression (the SPEC minimum); `alto`: always-SPEC, or no test would catch it.
 
 ## 9. Delegation
 
@@ -81,6 +81,6 @@ Work inline. Delegate only when it pays: one answer is yes.
 - **Does it run in parallel?** Units with disjoint files, each worth a fresh session; up to four, never building at once, never in worktrees.
 - **Would it fill the main context?** A long build or a wide exploration.
 
-Never for a few reads or edits, never to check your own work. Hand-off: `{{ABMH}}agents/coder.md`. Prefer a typed agent (pinned model) over a fork (inherits the main model).
+Never for a few reads or edits, never to check your own work. Hand-off: `{{ABMH}}agents/coder.md`. Prefer typed agents over forks.
 
 **Version:** ABMH v2.4; history in the abm-harness `CHANGELOG.md`. **Loaded by:** `~/.claude/CLAUDE.md` or the installer's block in the project's `AGENTS.md`.
