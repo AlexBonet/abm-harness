@@ -117,3 +117,31 @@ test('a consejero folder at the repo root counts as docs', () => {
   write(p, 's1', 'consejero/notes.txt', 'x\n')
   assert.equal(blocks(p, 's1'), false)
 })
+
+test('a stop that asks the owner with the question mark or waits for a background task is let through, and only that one', () => {
+  const p = project()
+  guard(p, 'session-start', { session_id: 's1' })
+  write(p, 's1', 'src/app.js', 'run()\n')
+  const stop = (extra) => guard(p, 'stop', { session_id: 's1', ...extra }).stdout
+  assert.equal(stop({ last_assistant_message: 'Run the query and send me the result \u2753' }), '')
+  assert.equal(stop({ background_tasks: [{ id: 't1', type: 'subagent', status: 'running' }] }), '')
+  assert.match(stop({ last_assistant_message: 'Done.', background_tasks: [] }), /"decision":"block"/)
+  assert.match(stop({ last_assistant_message: 'Done.' }), /marked \u2753/)
+})
+
+test('a Bash command only tracks files inside the folder the session started in', () => {
+  const p = project()
+  fs.mkdirSync(path.join(p.dir, 'pou'))
+  fs.mkdirSync(path.join(p.dir, 'fallas'))
+  guard(p, 'session-start', { session_id: 's1', cwd: path.join(p.dir, 'pou') })
+  guard(p, 'session-start', { session_id: 's2', cwd: p.dir })
+  for (const session of ['s1', 's2']) track(p, 'pre', { session_id: session, tool_name: 'Bash', tool_use_id: session })
+  fs.writeFileSync(path.join(p.dir, 'pou/mine.js'), 'mine()\n')
+  fs.writeFileSync(path.join(p.dir, 'fallas/other.js'), 'other()\n')
+  for (const session of ['s1', 's2']) track(p, 'post', { session_id: session, tool_name: 'Bash', tool_use_id: session })
+  const tracked = (session) => fs.readFileSync(path.join(p.dir, `.git/abmh-reviews/track-${session}`), 'utf8')
+  assert.equal(tracked('s1'), 'pou/mine.js\n')
+  assert.equal(tracked('s2'), 'fallas/other.js\npou/mine.js\n')
+  write(p, 's1', 'fallas/edited.js', 'edited()\n')
+  assert.match(tracked('s1'), /fallas\/edited\.js/)
+})

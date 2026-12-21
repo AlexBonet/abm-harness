@@ -30,7 +30,8 @@ case ${1:-} in
     case $tool in
       Bash)
         [ -f "$mark" ] || exit 0
-        changed_files | hashed | grep -Fxv -f "$mark" | sed 's/ [^ ]*$//' >> "$state/track-$session"
+        scope=$(cat "$state/scope-$session" 2> /dev/null)
+        changed_files | hashed | grep -Fxv -f "$mark" | sed 's/ [^ ]*$//' | in_scope "$scope" >> "$state/track-$session"
         rm -f "$mark"
         ;;
       Edit|Write|MultiEdit|NotebookEdit)

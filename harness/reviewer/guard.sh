@@ -16,10 +16,12 @@ case ${1:-} in
     list=$(changed_files | counted)
     fp=$(digest "$list") || fp=clean
     [ -n "$session" ] && [ ! -f "$state/session-$session" ] && printf '%s\n' "$fp" > "$state/session-$session"
+    [ -n "$session" ] && [ ! -f "$state/scope-$session" ] && scope_of "$input" > "$state/scope-$session"
     exit 0
     ;;
   stop)
     printf '%s' "$input" | grep -q '"stop_hook_active" *: *true' && exit 0
+    waiting "$input" && exit 0
     if [ -n "$session" ] && [ -f "$track" ]; then
       list=$(counted < "$track")
       [ -n "$list" ] || exit 0
@@ -31,7 +33,7 @@ case ${1:-} in
     fp=$(digest "$list")
     [ -f "$state/reviewed" ] && [ -z "$(printf '%s\n' "$list" | grep -Fxv -f "$state/reviewed")" ] && exit 0
     where=$(printf '%s' "$ABMH_DIR" | tr '\n\r\t' '   ' | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g')
-    printf '{"decision":"block","reason":"ABMH Revision gate: this session changed code or config (%s) with no Reviewer verdict. If the task is done, run: sh %s/reviewer/review.sh --coder claude --size small|large --task <what was asked> --claims <what you will tell the owner you did>. APPROVED closes; first REJECTED: fix and run it again; second REJECTED: stop and tell the owner why. If you are mid-task or waiting for the owner, say so in one line and stop."}\n' "$fp" "$where"
+    printf '{"decision":"block","reason":"ABMH Revision gate: this session changed code or config (%s) with no Reviewer verdict. If the task is done, run: sh %s/reviewer/review.sh --coder claude --size small|large --task <what was asked> --claims <what you will tell the owner you did>. APPROVED closes; first REJECTED: fix and run it again; second REJECTED: stop and tell the owner why. If you are mid-task or waiting for the owner or a background task, say so in one line marked %s and stop."}\n' "$fp" "$where" "$ASK_MARK"
     exit 0
     ;;
 esac
