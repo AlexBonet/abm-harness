@@ -141,6 +141,7 @@ test('the baseline stays under 8 KB, keeps no history and every pointer in it re
   assert.match(source('core/templates/POST_FLIGHT.template.md'), /NOT RUN/)
   assert.match(source('gates/review.md'), /\| `alto` \|/)
   assert.match(text, /`pasivo` is a small Reviewer pass, never a skip/)
+  assert.match(text, /runs `review\.sh` itself, never asks first/)
 })
 
 test('update keeps an edited lane and remove deletes only the unedited harness files', () => {

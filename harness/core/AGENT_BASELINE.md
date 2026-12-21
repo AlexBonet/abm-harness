@@ -16,7 +16,7 @@
 10. **Git:** on any branch other than `main`/`master`, every git action is allowed without asking: commit, push, pull, merge, rebase, checkout, create and delete branches. `main`/`master` belong to {{OWNER}}: never commit to, push, merge into, reset or delete them, unless the project's `AGENTS.md` names an exception. Never `push --force` on any branch. Each project's `AGENTS.md` names its working branch; open a separate branch only for large or risky work (always-SPEC items, work that may not ship) and delete it after merging. Commits are small and finished: one whole task or one T, with a clear message.
 11. **Destructive commands require explicit human approval:** `rm`, `rm -rf`, `git reset --hard`, `git clean -fd`, `pnpm remove`, drop table/collection.
 12. **MEMORY.md:** ≤ 40 KB, entries ≤ 600 B (COM-02); only what code, git, SPEC or the tracker do not hold; archive an entry when its task closes.
-13. **SPEC size:** target 8 KB, cap 16 KB, summary ≤ 3 lines; split by concern above the cap.
+13. **SPEC size:** target 8 KB, cap 16 KB, summary ≤ 3 lines; split above the cap.
 14. **i18n:** UI strings only through the project's i18n (COD-05).
 15. **Project doc first:** read the project's `AGENTS.md` before doing work.
 16. **Cloud/infra writes need consent + double validation:** Cloudflare (MCP/wrangler), Supabase, Netlify, DNS, storage buckets, payment providers. Reads are free. Any write (create, update, delete, deploy) requires: (a) explicit human OK for that exact change in this session, (b) pre-check: show the exact change, what it touches, what could break, and the rollback, (c) post-check: verify nothing existing broke (site, DNS, app). Full API access granted ≠ permission to change.
@@ -72,7 +72,7 @@ Risk first, then lane. A turn with work opens with `Carril: Cambio | SPEC | Bug 
 
 ## 8. Review depth
 
-Every whole task that leaves a change ends with the Revisión gate (`{{ABMH}}gates/review.md`), launched by the Coder; a second REJECTED stops. Docs-only too: tier `pasivo` is a small Reviewer pass, never a skip. `medio`: tests would catch a regression (the SPEC minimum); `alto`: always-SPEC, or no test would catch it.
+Every whole task that leaves a change ends with the Revisión gate (`{{ABMH}}gates/review.md`): the Coder runs `review.sh` itself, never asks first; a second REJECTED stops. Docs-only too: tier `pasivo` is a small Reviewer pass, never a skip. `medio`: tests would catch a regression (the SPEC minimum); `alto`: always-SPEC, or no test would catch it.
 
 ## 9. Delegation
 
