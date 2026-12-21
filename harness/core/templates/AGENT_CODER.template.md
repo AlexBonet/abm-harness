@@ -14,8 +14,8 @@
 
 1. Read `{{CORE}}AGENT_BASELINE.md` (universal rules).
 2. Read this file.
-3. Read `shared-domain/MEMORY.md` (active constraints).
-4. Read `shared-domain/PROJECT_CONTEXT.md` if domain info needed.
+3. Read `00-docs/MEMORY.md` (active constraints).
+4. Read `00-docs/PROJECT_CONTEXT.md` if domain info needed.
 5. Read the prompt from human.
 6. Run `init.sh` in target stack if exists. If fails, halt and report.
 
@@ -33,7 +33,7 @@ See `{{CORE}}AGENT_BASELINE.md` §3. Project may add extra checks in §7.
 
 ## 6. Post-Flight Report
 
-See `{{CORE}}AGENT_BASELINE.md` §4. Always use this exact format.
+See `{{CORE}}templates/POST_FLIGHT.template.md`. Always use this exact format.
 
 ## 7. Project-Specific
 

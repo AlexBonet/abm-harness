@@ -19,7 +19,7 @@
 
 Before starting the audit, the Reviewer MUST:
 
-- [ ] Read `shared-domain/PROJECT_CONTEXT.md` in the active workspace
+- [ ] Read `00-docs/PROJECT_CONTEXT.md` in the active workspace
 - [ ] Run `git diff` against the base branch or last accepted commit
 - [ ] Run `./verify.sh` and capture exit code and full output
 - [ ] Read the TASK/PROMPT that originated this change

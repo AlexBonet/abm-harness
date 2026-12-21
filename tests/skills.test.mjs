@@ -99,10 +99,10 @@ test('grill closes with glossary and decision records, per accepted item, and na
   assert.match(read(dir, '.abmh/skills/grill/SKILL.md'), /grill-with-docs[^\n]*MIT/)
 })
 
-test('the Bug lane and the Diagnostician card name the diagnose skill and its protocol', () => {
+test('the Bug lane names the diagnose skill and its protocol', () => {
   const dir = makeRepo()
   install(dir)
-  for (const file of ['.abmh/lanes/bug.md', '.abmh/agents/diagnostician.md']) {
+  for (const file of ['.abmh/lanes/bug.md']) {
     const text = read(dir, file)
     assert.match(text, /`diagnose` skill/)
     assert.match(text, /protocols\/DIAGNOSE\.md/)

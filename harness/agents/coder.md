@@ -16,6 +16,12 @@
 - As the `abms-coder` subagent for one T (`{{CORE}}AGENT_BASELINE.md` §9, when the main session delegates): touch only the files the hand-off names, run the T's acceptance check and return the files changed, the commands run with their real output, and anything left undone. The main session commits and launches the Reviewer.
 - Polish the finish of the screen it is building: spacing, alignment, hierarchy, contrast, and empty, loading and error states, with the project's tokens. Each polish is listed in the report.
 
+## Hand-off
+
+- When the main session delegates (`{{CORE}}AGENT_BASELINE.md` §9), it opens with one line: `Plan: T1 <what> → yo | abms-coder · T2 … · paralelo: sí | no (<why>)`.
+- Each `abms-coder` gets its T, the acceptance check, the files it may touch and the SPEC section.
+- The main session judges each result against its check, sends it back with the reason when it is not done, takes over after two failures, commits each accepted T and runs the Revisión gate once at the end with `--base <commit before the first T>`.
+
 ## Cannot
 
 - Commit to, push or merge into `main`/`master`; as a subagent, commit at all.

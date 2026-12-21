@@ -52,7 +52,7 @@ test('every gate a lane points to exists', () => {
   }
 })
 
-const CARDS = ['architect', 'coder', 'reviewer', 'designer', 'release-operator', 'diagnostician']
+const CARDS = ['coder', 'reviewer']
 const CARD_HEADINGS = ['## Role', '## Sees', '## Can', '## Cannot', '## Tone', '## Worn when']
 
 test('there is one card per agent, each with the six headings and at most 60 lines', () => {
@@ -72,9 +72,9 @@ test('only the Reviewer has its own clean session', () => {
   assert.deepEqual(own, ['reviewer'])
 })
 
-test('the Coder and Architect cards point to strict.md and strict.md exists', () => {
+test('the Coder card and the SPEC lane point to strict.md and strict.md exists', () => {
   assert.ok(fs.existsSync(path.join(HARNESS, 'strict.md')))
-  for (const name of ['coder', 'architect']) assert.match(source(`agents/${name}.md`), /\{\{ABMH\}\}strict\.md/)
+  for (const rel of ['agents/coder.md', 'lanes/spec.md']) assert.match(source(rel), /\{\{ABMH\}\}strict\.md/)
 })
 
 test('every card, lane and gate pointer resolves to an existing file', () => {
@@ -92,7 +92,7 @@ for (const profile of ['universal', 'abm-estricto']) {
     assert.equal(install(dir, ['--profile', profile]).code, 0)
     assert.equal(installed(dir, 'lanes').length, 5)
     assert.equal(installed(dir, 'gates').length, 6)
-    assert.equal(installed(dir, 'agents').length, 6)
+    assert.equal(installed(dir, 'agents').length, CARDS.length)
     assert.equal(exists(dir, '.abmh/core/templates/SPEC.template.md'), true)
     assert.equal(exists(dir, '.abmh/strict.md'), profile === 'abm-estricto')
     const linked = fs.readdirSync(path.join(dir, '.claude/agents')).sort()
@@ -126,6 +126,22 @@ test('the baseline has no mid-build review, no re-anchor cadence and no standing
   const text = source('core/AGENT_BASELINE.md')
   for (const gone of [/## 10\./, /Dónde estamos/, /Standing request/i, /Independent verifier/i, /Every ~10 tool calls/, /opencode/i, /codex/i, /PROPOSAL/, /SDD/]) assert.doesNotMatch(text, gone)
   for (const kept of [/## 5\. Effort, time and slips/, /Never invent a limit/, /Delegate only when it pays/, /Revisión gate/]) assert.match(text, kept)
+})
+
+test('the baseline stays under 8 KB, keeps no history and every pointer in it resolves', () => {
+  const text = source('core/AGENT_BASELINE.md')
+  assert.ok(Buffer.byteLength(text) <= 8192, `${Buffer.byteLength(text)} bytes`)
+  assert.ok(lines(text) <= 150)
+  for (const gone of [/AGENT_CODER/, /AGENT_\*\.md/, /2026-1[12]-\d\d:/, /```/]) assert.doesNotMatch(text, gone)
+  for (const match of text.matchAll(/\{\{(?:CORE|ABMH)\}\}([A-Za-z_/.-]+\.md)/g)) {
+    const rel = fs.existsSync(path.join(HARNESS, match[1])) ? match[1] : `core/${match[1]}`
+    assert.ok(fs.existsSync(path.join(HARNESS, rel)), `baseline points to ${match[1]}`)
+  }
+  for (const n of ['3', '4', '8', '9']) assert.match(text, new RegExp(`^## ${n}\\. `, 'm'))
+  assert.match(source('core/templates/POST_FLIGHT.template.md'), /NOT RUN/)
+  assert.match(source('gates/review.md'), /\| `alto` \|/)
+  assert.match(text, /`pasivo` is a small Reviewer pass, never a skip/)
+  assert.match(text, /runs `review\.sh` itself, never asks first/)
 })
 
 test('update keeps an edited lane and remove deletes only the unedited harness files', () => {

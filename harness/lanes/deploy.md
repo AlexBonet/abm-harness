@@ -13,6 +13,7 @@
 3. {{OWNER}} gives an OK for that exact change in this session. An earlier approval does not carry over.
 4. Run the change. A schema change on a hosted database is applied by {{OWNER}}.
 5. Post-check: nothing existing broke (site, DNS, app), and the post-deploy check of the SPEC passes.
+6. Deliver the Post-Flight report (`{{CORE}}templates/POST_FLIGHT.template.md`) with the post-check evidence.
 
 ## Ends when
 

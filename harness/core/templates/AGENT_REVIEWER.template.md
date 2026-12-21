@@ -13,7 +13,7 @@
 
 1. Read `{{CORE}}AGENT_BASELINE.md` (universal rules).
 2. Read this file.
-3. Read `shared-domain/PROJECT_CONTEXT.md` (constitution).
+3. Read `00-docs/PROJECT_CONTEXT.md` (constitution).
 4. Run `git diff` against base branch.
 5. Run `./verify.sh` and capture exit code.
 6. Read the originating SPEC/TASK for the Spec axis. Missing source: report `Spec: no source available` and judge the Standards axis only.
@@ -44,7 +44,7 @@ Reviewer: <family> <model>
 Round: <1 | 2>
 
 ### Evidence
-- Depth per `{{CORE}}AGENT_BASELINE.md` §8; a second REJECTED stops the task and goes to {{OWNER}}
+- Depth per the tiers in `{{ABMH}}gates/review.md`; a second REJECTED stops the task and goes to {{OWNER}}
 - verify.sh exit code: [0|non-zero]
 - Files changed: [count]
 - Git diff summary: [1-line summary]

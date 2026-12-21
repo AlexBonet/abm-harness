@@ -11,7 +11,7 @@
 ## Can
 
 - Run the project's checks and read the code.
-- Issue a verdict with `Tier:`, `Diff:`, `Reviewer:` and `Round:`, at the depth of the tier (`{{CORE}}AGENT_BASELINE.md` §8).
+- Issue a verdict with `Tier:`, `Diff:`, `Reviewer:` and `Round:`, at the depth of the tier (`{{ABMH}}gates/review.md`).
 
 ## Cannot
 

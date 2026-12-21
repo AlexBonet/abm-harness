@@ -147,5 +147,7 @@ ASK_MARK=$(printf '\342\235\223')
 
 waiting() {
   printf '%s' "$1" | grep -q '"background_tasks" *: *\[ *{' && return 0
-  json_field "$1" last_assistant_message | LC_ALL=C grep -qF "$ASK_MARK"
+  last=$(json_field "$1" last_assistant_message)
+  printf '%s' "$last" | LC_ALL=C grep -qF "$ASK_MARK" || return 1
+  ! printf '%s' "$last" | LC_ALL=C grep -qiE 'review|revisor|revisi..?n'
 }
