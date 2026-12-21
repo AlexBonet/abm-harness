@@ -11,7 +11,7 @@
 
 ## Who
 
-- The Diseñador (`{{ABMH}}agents/designer.md`).
+- Whoever publishes the site, before publishing.
 
 ## Applies when
 

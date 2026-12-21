@@ -52,7 +52,7 @@ test('every gate a lane points to exists', () => {
   }
 })
 
-const CARDS = ['architect', 'coder', 'reviewer', 'designer', 'release-operator', 'diagnostician']
+const CARDS = ['coder', 'reviewer']
 const CARD_HEADINGS = ['## Role', '## Sees', '## Can', '## Cannot', '## Tone', '## Worn when']
 
 test('there is one card per agent, each with the six headings and at most 60 lines', () => {
@@ -72,9 +72,9 @@ test('only the Reviewer has its own clean session', () => {
   assert.deepEqual(own, ['reviewer'])
 })
 
-test('the Coder and Architect cards point to strict.md and strict.md exists', () => {
+test('the Coder card and the SPEC lane point to strict.md and strict.md exists', () => {
   assert.ok(fs.existsSync(path.join(HARNESS, 'strict.md')))
-  for (const name of ['coder', 'architect']) assert.match(source(`agents/${name}.md`), /\{\{ABMH\}\}strict\.md/)
+  for (const rel of ['agents/coder.md', 'lanes/spec.md']) assert.match(source(rel), /\{\{ABMH\}\}strict\.md/)
 })
 
 test('every card, lane and gate pointer resolves to an existing file', () => {
@@ -92,7 +92,7 @@ for (const profile of ['universal', 'abm-estricto']) {
     assert.equal(install(dir, ['--profile', profile]).code, 0)
     assert.equal(installed(dir, 'lanes').length, 5)
     assert.equal(installed(dir, 'gates').length, 6)
-    assert.equal(installed(dir, 'agents').length, 6)
+    assert.equal(installed(dir, 'agents').length, CARDS.length)
     assert.equal(exists(dir, '.abmh/core/templates/SPEC.template.md'), true)
     assert.equal(exists(dir, '.abmh/strict.md'), profile === 'abm-estricto')
     const linked = fs.readdirSync(path.join(dir, '.claude/agents')).sort()

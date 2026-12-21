@@ -22,7 +22,7 @@ That is why rule packs give each rule an id and a script, why the gates ask for 
 | Reviewer | A separate agent with clean context (`{{ABMH}}agents/reviewer.md`) | The diff, the SPEC and what the Coder claims | APPROVED or REJECTED |
 | {{OWNER}} | The person | The summary and the evidence | Whether the result is what was wanted |
 
-The Coder shows "it works" with evidence. The Reviewer answers "is it well made and is it what was asked?". Other hats (Arquitecto, Diseñador, Diagnosticador, Operador de release) are in `{{ABMH}}agents/`; only the Reviewer has its own session.
+The Coder shows "it works" with evidence. The Reviewer answers "is it well made and is it what was asked?". Their cards are the only ones in `{{ABMH}}agents/`; what each kind of work needs is in its lane and gates. Only the Reviewer has its own session.
 
 ## 3. The path of one request
 
