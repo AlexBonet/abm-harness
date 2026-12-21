@@ -128,3 +128,24 @@ counted() {
     printf '%s\n' "$changed" | grep -Fxq -- "$file" && printf '%s\n' "$file"
   done | hashed
 }
+
+scope_of() {
+  dir=$(json_field "$1" cwd)
+  [ -n "$dir" ] || return 0
+  dir=$(cd "$dir" 2> /dev/null && pwd -P) || return 0
+  top=$(cd "$PROJECT" && pwd -P)
+  case $dir in "$top"/*) printf '%s/\n' "${dir#"$top"/}" ;; esac
+}
+
+in_scope() {
+  while IFS= read -r file; do
+    case $file in "$1"*) printf '%s\n' "$file" ;; esac
+  done
+}
+
+ASK_MARK=$(printf '\342\235\223')
+
+waiting() {
+  printf '%s' "$1" | grep -q '"background_tasks" *: *\[ *{' && return 0
+  json_field "$1" last_assistant_message | LC_ALL=C grep -qF "$ASK_MARK"
+}
