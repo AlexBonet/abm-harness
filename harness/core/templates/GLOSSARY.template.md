@@ -1,6 +1,6 @@
 # {Project} — Glossary
 
-> Shared language between the human and every agent. One row per domain term. Agents use these words verbatim in chat, specs, code names and commits. Lives at `shared-domain/GLOSSARY.md`, read through the project's `AGENTS.md`.
+> Shared language between the human and every agent. One row per domain term. Agents use these words verbatim in chat, specs, code names and commits. Lives at `00-docs/GLOSSARY.md`, read through the project's `AGENTS.md`.
 
 ---
 

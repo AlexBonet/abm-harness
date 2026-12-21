@@ -1,6 +1,6 @@
 # ABMS — Agent Baseline
 
-> Universal rules for every session and project; change them here, never per project, nor repeat them in a project's `AGENTS.md`. Docs folder: `00-docs/` (`shared-domain/` before migration).
+> Universal rules for every session and project; change them here, never per project, nor repeat them in a project's `AGENTS.md`. Docs folder: `00-docs/`.
 
 ## 1. Hard Rules
 

@@ -13,7 +13,7 @@
 
 1. Read `{{CORE}}AGENT_BASELINE.md` (universal rules).
 2. Read this file.
-3. Read `shared-domain/PROJECT_CONTEXT.md` (constitution).
+3. Read `00-docs/PROJECT_CONTEXT.md` (constitution).
 4. Run `git diff` against base branch.
 5. Run `./verify.sh` and capture exit code.
 6. Read the originating SPEC/TASK for the Spec axis. Missing source: report `Spec: no source available` and judge the Standards axis only.
