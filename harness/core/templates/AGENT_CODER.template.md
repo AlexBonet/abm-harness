@@ -33,7 +33,7 @@ See `{{CORE}}AGENT_BASELINE.md` §3. Project may add extra checks in §7.
 
 ## 6. Post-Flight Report
 
-See `{{CORE}}AGENT_BASELINE.md` §4. Always use this exact format.
+See `{{CORE}}templates/POST_FLIGHT.template.md`. Always use this exact format.
 
 ## 7. Project-Specific
 

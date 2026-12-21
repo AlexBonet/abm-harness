@@ -17,7 +17,7 @@
 5. Implement; tests first where the project has tests. A design decision or a change to a contract between modules is recorded as an ADR in the docs' `decisions/`; `{{ABMH}}strict.md` applies when it exists. Delegate only when it pays (`{{CORE}}AGENT_BASELINE.md` §9).
 6. Run the Verify Gate, then launch the Reviewer yourself (Revisión gate): tier `alto` for always-SPEC items, at least `medio` otherwise. A second REJECTED stops and goes to {{OWNER}}.
 7. {{OWNER}} applies what cannot be undone, such as migrations on a hosted database.
-8. Close with a short summary for {{OWNER}}: what was built, what changed from the SPEC, what is left.
+8. Close with a short summary for {{OWNER}}: what was built, what changed from the SPEC, what is left, in the Post-Flight shape (`{{CORE}}templates/POST_FLIGHT.template.md`).
 
 ## Ends when
 

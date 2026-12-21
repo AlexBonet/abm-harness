@@ -14,6 +14,7 @@
 4. Make the smallest fix that makes it pass.
 5. Run the Verify Gate.
 6. Launch the Reviewer yourself (Revisión gate): tier `medio`, `alto` if data is involved. A second REJECTED stops and goes to {{OWNER}}.
+7. Deliver the Post-Flight report (`{{CORE}}templates/POST_FLIGHT.template.md`) with the cause in `Decisions:`.
 
 ## Ends when
 

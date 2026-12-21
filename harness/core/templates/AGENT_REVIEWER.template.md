@@ -44,7 +44,7 @@ Reviewer: <family> <model>
 Round: <1 | 2>
 
 ### Evidence
-- Depth per `{{CORE}}AGENT_BASELINE.md` §8; a second REJECTED stops the task and goes to {{OWNER}}
+- Depth per the tiers in `{{ABMH}}gates/review.md`; a second REJECTED stops the task and goes to {{OWNER}}
 - verify.sh exit code: [0|non-zero]
 - Files changed: [count]
 - Git diff summary: [1-line summary]

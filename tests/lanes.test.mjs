@@ -128,6 +128,20 @@ test('the baseline has no mid-build review, no re-anchor cadence and no standing
   for (const kept of [/## 5\. Effort, time and slips/, /Never invent a limit/, /Delegate only when it pays/, /Revisión gate/]) assert.match(text, kept)
 })
 
+test('the baseline stays under 8 KB, keeps no history and every pointer in it resolves', () => {
+  const text = source('core/AGENT_BASELINE.md')
+  assert.ok(Buffer.byteLength(text) <= 8192, `${Buffer.byteLength(text)} bytes`)
+  assert.ok(lines(text) <= 150)
+  for (const gone of [/AGENT_CODER/, /AGENT_\*\.md/, /2026-1[12]-\d\d:/, /```/]) assert.doesNotMatch(text, gone)
+  for (const match of text.matchAll(/\{\{(?:CORE|ABMH)\}\}([A-Za-z_/.-]+\.md)/g)) {
+    const rel = fs.existsSync(path.join(HARNESS, match[1])) ? match[1] : `core/${match[1]}`
+    assert.ok(fs.existsSync(path.join(HARNESS, rel)), `baseline points to ${match[1]}`)
+  }
+  for (const n of ['3', '4', '8', '9']) assert.match(text, new RegExp(`^## ${n}\\. `, 'm'))
+  assert.match(source('core/templates/POST_FLIGHT.template.md'), /NOT RUN/)
+  assert.match(source('gates/review.md'), /\| `alto` \|/)
+})
+
 test('update keeps an edited lane and remove deletes only the unedited harness files', () => {
   const dir = makeRepo()
   install(dir)

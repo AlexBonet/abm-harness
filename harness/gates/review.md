@@ -4,11 +4,24 @@
 
 ## Checks
 
-- A Reviewer with clean context (it has not seen the Coder's reasoning) reviews the diff or the document at the depth of the tier (`{{CORE}}AGENT_BASELINE.md` §8).
+- A Reviewer with clean context (it has not seen the Coder's reasoning) reviews the diff or the document at the depth of the tier (Tiers below).
 - Every finding is checked against the code before it is applied; a finding the code does not support is rejected with one line.
 - Every claim the Coder will make to {{OWNER}} is passed with `--claims` and checked against the evidence. The Post-Flight report repeats only claims the Reviewer saw.
 - Only blocking issues reject (broken rule, missing or wrong requirement, bug, security hole, data loss, unsupported claim); minor issues go in `Notes:` from round 1.
 - Every decision is logged in the SPEC's decision log, or in the Post-Flight `Decisions:` line when there is no SPEC.
+- If `review.sh` did not run, the verdict is NOT RUN, never APPROVED; a review by another agent does not replace it.
+
+## Tiers
+
+The Coder assigns one tier when closing a change; it sets the depth.
+
+| Tier | When | Review |
+|---|---|---|
+| `pasivo` | only docs/markdown, no code or config | one small Reviewer pass: clear, true to the code, consistent |
+| `medio` | code inside one module, tests would catch a regression; the minimum for the SPEC lane | one Reviewer pass, the axis that fits (Standards or Spec) |
+| `alto` | any always-SPEC item, or no test would catch a regression | full Reviewer (both axes) + 4R checklist: Risk, Resilience, Readability, Reliability |
+
+The Spec axis checks that every requirement of the SPEC, ticket or request is covered and nothing unrequested was added; the Standards axis checks the rules.
 
 ## Who
 
@@ -33,4 +46,4 @@
 
 ## Evidence
 
-- The verdict with `Tier:`, `Diff:` (the fingerprint of the reviewed diff), `Reviewer:` (family and model) and `Round:` (1 or 2). If the diff changes afterwards, the verdict no longer applies.
+- The verdict with `Tier:`, `Diff:` (`git diff <base> | shasum -a 256`, first 12 chars, or a commit SHA; outside git, the list of files), `Reviewer:` (family and model) and `Round:` (1 or 2). If the diff changes afterwards, the verdict no longer applies.
