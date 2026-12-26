@@ -45,6 +45,7 @@ test('the Claude reviewer is told which commands it may run; Codex, with its own
   change(p)
   assert.equal(review(p, ['--coder', 'claude', '--size', 'small']).status, 0)
   assert.match(calls(p), /Commands: Bash accepts only git diff, git log, git show, git status and git ls-files, one per call/)
+  assert.match(calls(p), /^claude -p --model sonnet --strict-mcp-config /m)
   assert.match(calls(p), /--allowedTools Read Grep Glob Bash\(git diff:\*\) Bash\(git status:\*\) Bash\(git log:\*\) Bash\(git show:\*\) Bash\(git ls-files:\*\) --disallowedTools/)
   const q = project({ yaml: 'reviewer: codex\n' })
   change(q)
