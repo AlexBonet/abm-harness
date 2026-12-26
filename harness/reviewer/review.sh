@@ -117,10 +117,13 @@ run_family() {
   model=${model:-$(default_model "$family" "$size")}
   out="$state/$fp.$family.out"
   log="$state/$fp.$family.log"
+  commands_text=""
+  [ "$family" = claude ] && commands_text="Commands: Bash accepts only git diff, git log, git show, git status and git ls-files, one per call and starting with git. Anything else is refused and wastes a turn: cd, git -C, pipes, ';', '&&', redirections, variables, loops, cat, ls, grep, shasum, test runners and verify.sh. You are already in $PROJECT. Read files with Read, search with Grep, list with Glob, always with absolute paths; for a long diff, ask for one file at a time with git diff $(base) -- <file>. You cannot run tests or checks: for a claim about one, read the output file it names. The Diff: value below is already computed; do not recompute it."
   prompt="You are the Reviewer of this project's ABMH harness, with clean context: you have not seen the coder's reasoning. Read $ABMH_DIR/agents/reviewer.md, $ABMH_DIR/gates/review.md and section 8 of $baseline.
 Task that was asked: $task
 $claims_text
 Review every change in this folder since $(base): run 'git diff $(base) -- .', 'git log --oneline $(base)..HEAD' and 'git status --porcelain -- .', and read new untracked files. Read-only: do not edit anything, and do not read secrets (.env files, credentials, keys, auth or token files).
+$commands_text
 Before the verdict ask two questions: does something already in the project do this job (a new duplicate is a finding)? What in the diff was not asked for and can go (unrequested scope is a finding)?
 Task size: $size. Review depth: the tier of section 8 that fits the change.
 $security_text
