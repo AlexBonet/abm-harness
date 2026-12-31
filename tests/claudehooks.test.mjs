@@ -7,7 +7,7 @@ import { abmh, exists, install, makeRepo, read, removeAll, snapshot } from './he
 const SETTINGS = '.claude/settings.json'
 const guardCommands = (data, event) => (data.hooks?.[event] ?? []).flatMap((group) => group.hooks.map((hook) => hook.command)).filter((command) => command.includes('.abmh/reviewer/guard.sh'))
 
-test('init with Claude installs the review scripts, the reviewer key and the Stop and SessionStart guard', () => {
+test('init with Claude installs the review scripts, the reviewer key and the Stop, SessionStart and UserPromptSubmit guard', () => {
   const dir = makeRepo()
   assert.equal(install(dir).code, 0)
   assert.equal(fs.statSync(path.join(dir, '.abmh/reviewer/review.sh')).mode & 0o111, 0o111)
@@ -15,6 +15,7 @@ test('init with Claude installs the review scripts, the reviewer key and the Sto
   const data = JSON.parse(read(dir, SETTINGS))
   assert.deepEqual(guardCommands(data, 'Stop'), ['sh "$CLAUDE_PROJECT_DIR/.abmh/reviewer/guard.sh" stop'])
   assert.deepEqual(guardCommands(data, 'SessionStart'), ['sh "$CLAUDE_PROJECT_DIR/.abmh/reviewer/guard.sh" session-start'])
+  assert.deepEqual(guardCommands(data, 'UserPromptSubmit'), ['sh "$CLAUDE_PROJECT_DIR/.abmh/reviewer/guard.sh" prompt'])
 })
 
 test('remove takes the guard away and leaves the tree as it was', () => {
