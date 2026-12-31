@@ -45,11 +45,12 @@ Trust goes in this order: first the code itself (architecture, types, lint, test
    | Deploy | Publishing through the existing pipeline | checklist, rollback and your OK for each cloud write |
 
    Always SPEC, from any lane: database schema or migrations, auth and RLS, payments, fiscal rules, contracts between modules, data deletion and cloud or infrastructure.
-3. **Build.** The agent works in the main session. It hands work to subagents only when it splits into sizeable independent pieces or a long build needs a clean context.
-4. **Checks on edit.** If you wire the hook (the installer does not, see [Known limits](#known-limits)), saving a source file runs the fast rules (pure domain, 300 lines, no comments, no `any`, no text outside i18n) and says how to fix a break.
-5. **Prueba gate.** `verify.sh`, tests and rule packs. For interface changes, also the evidence page.
-6. **Revisión gate.** The agent itself launches a reviewer with clean context (Claude Sonnet) that reads the diff, the request and what the agent claims. First REJECTED: fix and ask again. Second REJECTED: stop and tell you.
-7. **Report.** Opens with `En corto:` (what happened, what you must decide, next step) and at most three decisions with the recommended answer.
+3. **Mini plan.** Before the first change, the agent says in 1 to 4 points what it understood, what it will change and what it will not, and waits for your yes. With "sin plan" or "hazlo directo" it starts at once, except for what always goes through a SPEC. If you ask for a review or an opinion, it answers with a proposal and stops.
+4. **Build.** The agent works in the main session. It hands work to subagents only when it splits into sizeable independent pieces or a long build needs a clean context.
+5. **Checks on edit.** If you wire the hook (the installer does not, see [Known limits](#known-limits)), saving a source file runs the fast rules (pure domain, 300 lines, no comments, no `any`, no text outside i18n) and says how to fix a break.
+6. **Prueba gate.** `verify.sh`, tests and rule packs. For interface changes, also the evidence page.
+7. **Revisión gate.** The agent itself launches a reviewer with clean context (Claude Sonnet) that reads the diff, the request and what the agent claims. First REJECTED: fix and ask again. Second REJECTED: stop and tell you.
+8. **Report.** Opens with `En corto:` (what happened, what you must decide, next step) and at most three decisions with the recommended answer.
 
 ### The pieces
 
@@ -58,7 +59,7 @@ Trust goes in this order: first the code itself (architecture, types, lint, test
 - **Rule packs** (`.abmh/packs/` and `.abmh/checks/`): each rule has an id (COD, COM, SEC, MIG, DEP, DSN, SEO) and a script that proves it. `sh .abmh/checks/check.sh prueba` (or `seguridad`, `despliegue`, `diseño`, `seo`) prints PASS, FAIL or NOT RUN per rule. What could not run is NOT RUN and never counts as done.
 - **Reviewer** (`.abmh/reviewer/`): `review.sh` launches the review. First the radar (`radar.sh`) reads the diff: when it touches something sensitive (login, permissions, uploads, SQL from user data, unescaped HTML, personal data, secrets, dependencies, cloud, payments), the reviewer adds a security pass with the questions in `core/protocols/SECURITY-LENS.md` and reviews at tier alto; when it touches nothing, it costs nothing. A stop hook refuses, once, to close the turn while the session's diff has no verdict. It lets the turn close when the last message carries ❓ (waiting for your decision) or a background task is still running. A ❓ question about the review itself ("shall I run the review?") is still blocked: the review is never asked for. A change made by a shell command only counts for the session when it falls inside the folder the session started in, so it does not carry what another session writes in the same repo.
 - **Evidence page** (`.abmh/evidence/`, off by default): screenshots the requested screens before (base branch) and after (your working tree) and builds a local HTML page with both side by side. A cheap model only describes what it sees; you approve by looking.
-- **Git hook** `pre-push`: blocks a push that carries secrets or `.claude/` files, and an agent pushing to `main` or `master`.
+- **Git hook** `pre-push`: blocks a push that carries secrets, `.claude/` files or agent configs a worm could plant (`.gemini/`, `.cursor/`, `.github/setup.js`, a `.vscode/tasks.json` that runs on folder open), and an agent pushing to `main` or `master`.
 - **Agent cards** (`.abmh/agents/`): Coder and Reviewer. What each kind of work needs (design, release, bugs) is in its lane and gates; only the reviewer has its own session.
 - **Project docs** (`00-docs/`): `LEEME`, `STATUS`, `MEMORY`, `GAPS` and `decisions/`, each with its audience and a three-line summary.
 
@@ -66,7 +67,7 @@ The full explanation, for people and agents, is in `harness/core/HOW_IT_WORKS.md
 
 ### What to expect
 
-- Before touching anything, the agent names the lane and the risk. Risky work goes through a SPEC you approve.
+- Before touching anything, the agent names the lane and the risk, shows a mini plan and waits for your yes. Risky work goes through a SPEC you approve.
 - Each task ends with tests that actually ran and the verdict of a reviewer who did not write it.
 - The report starts with what you must decide, and bad news goes up there.
 - The cloud, a hosted database and `main` are not touched without your explicit OK.
@@ -123,7 +124,7 @@ If the project changes between the plan and the acceptance, the installer refuse
 | `.abmh/` | A copy of the harness, `manifest.json` (the record of everything installed) and `harness.yaml` (version, profile, docs folder, packs). |
 | `00-docs/` | `LEEME.md`, `STATUS.md`, `MEMORY.md`, `GAPS.md` and `decisions/` (path with `--docs-dir`). |
 | `.claude/skills/`, `.claude/agents/` | Links to `.abmh/` for Claude Code. |
-| `.claude/settings.json` | The reviewer hooks (session start and turn stop). Whatever you already had is kept. |
+| `.claude/settings.json` | The reviewer hooks (session start and turn stop) and the mini plan reminder with each message. Whatever you already had is kept. |
 | `.agents/skills/` | Links to the skills for Codex, Gemini, Cursor and OpenCode. |
 | `AGENTS.md`, `GEMINI.md` | A block between `<!-- abmh:start -->` and `<!-- abmh:end -->`. Created if missing; your content is never touched. |
 | `.git/config` | `core.hooksPath` pointing to `.abmh/hooks`, only if the repo has no hooks of its own. |
@@ -140,7 +141,7 @@ It touches nothing outside the project, never reads or writes `.env` and never c
 | `--lang es` or `en` | Language of "Summary" and "In short" (default: Spanish). |
 | `--docs-dir <folder>` | Docs root (default `00-docs`). Also valid in `update`. |
 | `--ci` | Also writes `.github/workflows/abmh-ci.yml`. |
-| `--no-hooks` | Skips the git hook and the reviewer hooks in `.claude/settings.json` (you lose the turn-stop guard). |
+| `--no-hooks` | Skips the git hook and the reviewer hooks in `.claude/settings.json` (you lose the turn-stop guard and the mini plan reminder). |
 | `--yes` | Never asks, even in a terminal. |
 | `--root <folder>` | Installs into another folder. |
 | `--accept-plan <id>` | Applies the plan with that id. |

@@ -7,7 +7,7 @@ import { assertEditable } from './paths.mjs'
 
 export const CLAUDE_SETTINGS = '.claude/settings.json'
 const GUARD = '.abmh/reviewer/guard.sh'
-const EVENTS = { SessionStart: 'session-start', Stop: 'stop' }
+const EVENTS = { SessionStart: 'session-start', Stop: 'stop', UserPromptSubmit: 'prompt' }
 
 const guardCommand = (mode) => `sh "$CLAUDE_PROJECT_DIR/${GUARD}" ${mode}`
 const GUARD_COMMANDS = new Set(Object.values(EVENTS).map((mode) => guardCommand(mode)))
@@ -73,7 +73,7 @@ export function claudeHooksActions(root, options, installed) {
     group: 'hooks',
     path: CLAUDE_SETTINGS,
     diskSha: settings.exists ? sha256(settings.text) : null,
-    reason: settings.exists ? 'add the review guard (Stop, SessionStart) to the existing settings' : 'create the settings with the review guard (Stop, SessionStart)',
+    reason: settings.exists ? 'add the review guard and plan reminder (Stop, SessionStart, UserPromptSubmit) to the existing settings' : 'create the settings with the review guard and plan reminder (Stop, SessionStart, UserPromptSubmit)',
   }]
 }
 

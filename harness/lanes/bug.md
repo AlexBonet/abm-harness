@@ -10,11 +10,12 @@
 
 1. Measure the risk first: a fix that touches an always-SPEC item goes to SPEC.
 2. Diagnose with the `diagnose` skill (`{{CORE}}protocols/DIAGNOSE.md`): reproduce, isolate, state the cause in one line.
-3. Write a regression test that fails before the fix.
-4. Make the smallest fix that makes it pass.
-5. Run the Verify Gate.
-6. Launch the Reviewer yourself (Revisión gate): tier `medio`, `alto` if data is involved. A second REJECTED stops and goes to {{OWNER}}.
-7. Deliver the Post-Flight report (`{{CORE}}templates/POST_FLIGHT.template.md`) with the cause in `Decisions:`.
+3. Show the cause and the mini plan of the fix, and wait for {{OWNER}}'s yes (`{{CORE}}AGENT_BASELINE.md` §7, Plan first).
+4. Write a regression test that fails before the fix.
+5. Make the smallest fix that makes it pass.
+6. Run the Verify Gate.
+7. Launch the Reviewer yourself (Revisión gate): tier `medio`, `alto` if data is involved. A second REJECTED stops and goes to {{OWNER}}.
+8. Deliver the Post-Flight report (`{{CORE}}templates/POST_FLIGHT.template.md`) with the cause in `Decisions:`.
 
 ## Ends when
 

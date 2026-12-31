@@ -16,7 +16,7 @@ if [ -f "$TRACKED" ]; then
   found=$(sh "$TRACKED" < /dev/null 2>&1)
   if [ $? -eq 1 ]; then
     echo "$found" >&2
-    echo "ABMS: SEC-04 encontró ficheros de .claude/ en git, push bloqueado. Quítalos del índice con git rm --cached o {{ASK_OWNER}}." >&2
+    echo "ABMS: SEC-04 encontró configuración de agentes en git, push bloqueado. Si es de .claude/, quítala del índice con git rm --cached; si es otra y no la has puesto tú, no abras la carpeta. Si dudas, {{ASK_OWNER}}." >&2
     exit 1
   fi
 fi

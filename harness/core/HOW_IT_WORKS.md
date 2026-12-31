@@ -28,11 +28,12 @@ The Coder shows "it works" with evidence. The Reviewer answers "is it well made 
 
 1. **Risk first.** The agent measures the risk and, when there is work to do, names the lane in the first line of the turn.
 2. **Lane.** The lane fixes the steps and the documents (table in §4).
-3. **Build.** Inline by default; handed to coders only when the work splits into sizeable independent pieces or a long build needs a clean context (`{{CORE}}AGENT_BASELINE.md` §9).
-4. **Checks on edit.** Each edited source file is checked at once by a hook (§6).
-5. **Prueba gate.** `verify.sh`, tests and rule packs; for interface changes, the evidence page (§7).
-6. **Revisión gate.** The agent launches the Reviewer itself. First REJECTED: fix and review again. Second REJECTED: stop and tell {{OWNER}}.
-7. **Report.** Post-Flight report, opened by `En corto:` with what {{OWNER}} must decide.
+3. **Mini plan.** The agent says what it understood and what it will change, and waits for {{OWNER}}'s yes. "sin plan" skips the wait. A hook repeats the rule with each message.
+4. **Build.** Inline by default; handed to coders only when the work splits into sizeable independent pieces or a long build needs a clean context (`{{CORE}}AGENT_BASELINE.md` §9).
+5. **Checks on edit.** Each edited source file is checked at once by a hook (§6).
+6. **Prueba gate.** `verify.sh`, tests and rule packs; for interface changes, the evidence page (§7).
+7. **Revisión gate.** The agent launches the Reviewer itself. First REJECTED: fix and review again. Second REJECTED: stop and tell {{OWNER}}.
+8. **Report.** Post-Flight report, opened by `En corto:` with what {{OWNER}} must decide.
 
 ## 4. Lanes
 

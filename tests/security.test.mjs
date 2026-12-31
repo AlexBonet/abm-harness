@@ -199,6 +199,35 @@ test('SEC-04 fails on a tracked .claude file at any depth and passes when ignore
   assert.match(result.out, /pou\/\.claude\/commands\/review\.md: file under \.claude\//)
 })
 
+test('SEC-04 fails on planted agent config and loaders at any depth', () => {
+  for (const file of ['.github/setup.js', '.github/init.js', 'app/.github/setup.mjs', '.gemini/settings.json', 'web/.cursor/rules/setup.mdc', '.cursor']) {
+    const dirty = gitDir({ 'README.md': 'x', '!\\c.md': 'x', [file]: 'x' })
+    execFileSync('git', ['add', '-A'], { cwd: dirty })
+    const result = sh(dirty, 'sec-04.sh')
+    assert.equal(result.code, 1, file)
+    assert.ok(result.out.includes(`${file}: possible planted agent config`), file)
+  }
+})
+
+test('SEC-04 fails when the agent folder itself is tracked as a symlink', () => {
+  for (const name of ['.claude', '.gemini', '.cursor']) {
+    const dir = gitDir({ 'README.md': 'x', 'other/settings.json': '{}' })
+    fs.symlinkSync('other', path.join(dir, name))
+    execFileSync('git', ['add', '-A'], { cwd: dir })
+    const result = sh(dir, 'sec-04.sh')
+    assert.equal(result.code, 1, name)
+    assert.ok(result.out.startsWith(`${name}: `), name)
+  }
+})
+
+test('SEC-04 fails on a VS Code task only when it runs on folder open', () => {
+  for (const [runOn, code] of [['folderOpen', 1], ['default', 0]]) {
+    const dir = gitDir({ 'web/.vscode/tasks.json': JSON.stringify({ tasks: [{ runOptions: { runOn } }] }), '.github/workflows/ci.yml': 'x', 'src/setup.js': 'x' })
+    execFileSync('git', ['add', '-A'], { cwd: dir })
+    assert.equal(sh(dir, 'sec-04.sh').code, code, runOn)
+  }
+})
+
 test('SEC-04 is NOT RUN outside a git repository', () => {
   assert.equal(sh(project({ git: false, files: { 'a.txt': 'x' } }), 'sec-04.sh').code, 2)
 })

@@ -45,11 +45,12 @@ La confianza se pone en este orden: primero el propio código (arquitectura, tip
    | Deploy | Publicar por el circuito que ya existe | checklist, vuelta atrás y tu OK en cada escritura en la nube |
 
    Va siempre por SPEC, venga del carril que venga: esquema de base de datos o migraciones, auth y RLS, pagos, reglas fiscales, contratos entre módulos, borrado de datos y nube o infraestructura.
-3. **Construir.** El agente trabaja en la sesión principal. Reparte a subagentes solo si el trabajo se parte en piezas grandes e independientes o si una obra larga necesita contexto limpio.
-4. **Checks al editar.** Si conectas el hook (el instalador no lo hace, ver [Límites conocidos](#límites-conocidos)), al guardar un archivo de código el hook pasa las reglas rápidas (dominio puro, 300 líneas, sin comentarios, sin `any`, sin textos fuera de i18n) y dice cómo arreglar lo que falle.
-5. **Peaje Prueba.** `verify.sh`, tests y packs de reglas. En cambios de interfaz, además, la página de evidencias.
-6. **Peaje Revisión.** El propio agente lanza un revisor con contexto limpio (Claude Sonnet), que mira el diff, la petición y lo que el agente dice haber hecho. Primer REJECTED: arregla y vuelve a pedir revisión. Segundo REJECTED: para y te avisa.
-7. **Informe.** Abre con `En corto:` (qué pasó, qué tienes que decidir tú, siguiente paso) y como mucho tres decisiones con la respuesta recomendada.
+3. **Mini plan.** Antes del primer cambio, el agente te dice en 1 a 4 puntos qué ha entendido, qué va a cambiar y qué no, y espera tu sí. Con «sin plan» o «hazlo directo» empieza ya, salvo en lo que va siempre por SPEC. Si pides revisar u opinar, responde con una propuesta y para.
+4. **Construir.** El agente trabaja en la sesión principal. Reparte a subagentes solo si el trabajo se parte en piezas grandes e independientes o si una obra larga necesita contexto limpio.
+5. **Checks al editar.** Si conectas el hook (el instalador no lo hace, ver [Límites conocidos](#límites-conocidos)), al guardar un archivo de código el hook pasa las reglas rápidas (dominio puro, 300 líneas, sin comentarios, sin `any`, sin textos fuera de i18n) y dice cómo arreglar lo que falle.
+6. **Peaje Prueba.** `verify.sh`, tests y packs de reglas. En cambios de interfaz, además, la página de evidencias.
+7. **Peaje Revisión.** El propio agente lanza un revisor con contexto limpio (Claude Sonnet), que mira el diff, la petición y lo que el agente dice haber hecho. Primer REJECTED: arregla y vuelve a pedir revisión. Segundo REJECTED: para y te avisa.
+8. **Informe.** Abre con `En corto:` (qué pasó, qué tienes que decidir tú, siguiente paso) y como mucho tres decisiones con la respuesta recomendada.
 
 ### Las piezas
 
@@ -58,7 +59,7 @@ La confianza se pone en este orden: primero el propio código (arquitectura, tip
 - **Packs de reglas** (`.abmh/packs/` y `.abmh/checks/`): cada regla tiene un id (COD, COM, SEC, MIG, DEP, DSN, SEO) y un script que la prueba. `sh .abmh/checks/check.sh prueba` (o `seguridad`, `despliegue`, `diseño`, `seo`) da PASS, FAIL o NOT RUN por regla. Lo que no se pudo ejecutar sale como NOT RUN y nunca cuenta como hecho.
 - **Revisor** (`.abmh/reviewer/`): `review.sh` lanza la revisión. Antes, el radar (`radar.sh`) mira el diff: si toca algo delicado (entrar, permisos, subidas, SQL con datos del usuario, HTML sin escapar, datos personales, secretos, dependencias, nube, pagos), el revisor añade una pasada de seguridad con las preguntas de `core/protocols/SECURITY-LENS.md` y revisa a nivel alto; si no toca nada, no cuesta nada. Un hook de cierre no deja terminar el turno, una vez, mientras el diff de la sesión no tenga veredicto. Deja parar sin frenar si el último mensaje lleva ❓ (espera tu decisión) o si queda una tarea en segundo plano. Si la pregunta con ❓ trata de la propia revisión («¿lanzo la revisión?»), frena igual: la revisión nunca se pregunta. Un cambio hecho por un comando solo cuenta para la sesión si cae dentro de la carpeta donde empezó, así no carga con lo que escribe otra sesión del mismo repo.
 - **Página de evidencias** (`.abmh/evidence/`, apagada por defecto): hace capturas antes (rama base) y después (tu copia de trabajo) de las pantallas pedidas y monta un HTML local con las dos al lado. Un modelo barato solo describe lo que se ve; quien aprueba eres tú mirando.
-- **Git hook** `pre-push`: bloquea un push con secretos o con archivos de `.claude/`, y que un agente empuje a `main` o `master`.
+- **Git hook** `pre-push`: bloquea un push con secretos, con archivos de `.claude/` o con configuraciones de agentes que un gusano podría plantar (`.gemini/`, `.cursor/`, `.github/setup.js`, un `.vscode/tasks.json` que se ejecuta al abrir la carpeta), y que un agente empuje a `main` o `master`.
 - **Fichas de agente** (`.abmh/agents/`): Coder y Revisor. Lo que pide cada tipo de trabajo (diseño, despliegue, bugs) está en su carril y sus puertas; solo el revisor tiene sesión propia.
 - **Docs del proyecto** (`00-docs/`): `LEEME`, `STATUS`, `MEMORY`, `GAPS` y `decisions/`, cada uno con su lector y un resumen de tres líneas.
 
@@ -66,7 +67,7 @@ La explicación completa, para personas y agentes, está en `harness/core/HOW_IT
 
 ### Qué puedes esperar
 
-- Antes de tocar nada, el agente dice el carril y el riesgo. Lo delicado pasa por un SPEC que apruebas tú.
+- Antes de tocar nada, el agente dice el carril y el riesgo, te enseña un mini plan y espera tu sí. Lo delicado pasa por un SPEC que apruebas tú.
 - Cada tarea acaba con pruebas ejecutadas de verdad y con el veredicto de un revisor que no la escribió.
 - El informe empieza por lo que tienes que decidir, y las malas noticias van ahí arriba.
 - La nube, la base de datos alojada y `main` no se tocan sin tu OK explícito.
@@ -123,7 +124,7 @@ Si el proyecto cambia entre el plan y la aceptación, el instalador se niega (`A
 | `.abmh/` | Copia del arnés, `manifest.json` (registro de todo lo instalado) y `harness.yaml` (versión, perfil, carpeta de docs, packs). |
 | `00-docs/` | `LEEME.md`, `STATUS.md`, `MEMORY.md`, `GAPS.md` y `decisions/` (ruta con `--docs-dir`). |
 | `.claude/skills/`, `.claude/agents/` | Enlaces a `.abmh/` para Claude Code. |
-| `.claude/settings.json` | Los hooks del revisor (inicio de sesión y cierre de turno). Lo que ya tenías se respeta. |
+| `.claude/settings.json` | Los hooks del revisor (inicio de sesión y cierre de turno) y el recordatorio del mini plan en cada mensaje. Lo que ya tenías se respeta. |
 | `.agents/skills/` | Enlaces a las skills para Codex, Gemini, Cursor y OpenCode. |
 | `AGENTS.md`, `GEMINI.md` | Un bloque entre `<!-- abmh:start -->` y `<!-- abmh:end -->`. Si el archivo no existe, se crea; lo tuyo no se toca. |
 | `.git/config` | `core.hooksPath` apuntando a `.abmh/hooks`, solo si el repo no tiene ya hooks propios. |
@@ -140,7 +141,7 @@ No toca nada fuera del proyecto, no lee ni escribe `.env` y nunca hace commit ni
 | `--lang es` o `en` | Idioma de «Resumen» y «En corto» (por defecto, español). |
 | `--docs-dir <carpeta>` | Raíz de los docs (por defecto `00-docs`). También en `update`. |
 | `--ci` | Escribe también `.github/workflows/abmh-ci.yml`. |
-| `--no-hooks` | No instala el git hook ni los hooks del revisor en `.claude/settings.json` (te quedas sin el freno de cierre de turno). |
+| `--no-hooks` | No instala el git hook ni los hooks del revisor en `.claude/settings.json` (te quedas sin el freno de cierre de turno y sin el recordatorio del mini plan). |
 | `--yes` | No pregunta aunque haya terminal. |
 | `--root <carpeta>` | Instala en otra carpeta. |
 | `--accept-plan <id>` | Aplica el plan con ese id. |

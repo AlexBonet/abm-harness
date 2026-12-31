@@ -4,6 +4,11 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 
 input=$(cat)
 [ -n "${ABMH_REVIEWING:-}" ] && exit 0
+if [ "${1:-}" = prompt ]; then
+  case ${CLAUDE_CODE_ENTRYPOINT:-} in sdk*) exit 0 ;; esac
+  printf 'ABMH plan first: if this message asks for a change, reply with a mini plan (1 to 4 points: what you understood, what changes, what stays untouched, rough time), end with %s and stop: no edits before the owner says yes. If it asks to review, look or give an opinion, answer with a proposal and stop. Go on without waiting only when the message approves a plan already shown, says "sin plan" or "hazlo directo", or is an automatic notice inside approved work. Anything outside the approved plan: stop and ask.\n' "$ASK_MARK"
+  exit 0
+fi
 in_git || exit 0
 
 session=$(session_of "$input")
